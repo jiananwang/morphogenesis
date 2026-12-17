@@ -32,7 +32,7 @@
         "max_units": {"$ref": "#/$defs/nonnegativeInteger"},
         "units_used": {"$ref": "#/$defs/nonnegativeInteger"},
         "consecutive_zero_gain_rounds": {"$ref": "#/$defs/nonnegativeInteger"},
-        "max_tokens": {"$ref": "#/$defs/nonnegativeInteger"},
+        "max_tokens": {"type": ["integer", "null"], "minimum": 0, "description": "Optional loose runaway-loop safety fuse only; null or omission disables it. Not a normal stopping rule or experimental cost gate."},
         "tokens_used": {"$ref": "#/$defs/nonnegativeInteger"}
       }
     },
