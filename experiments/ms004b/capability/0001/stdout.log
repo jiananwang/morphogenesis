@@ -1,0 +1,8 @@
+standard provider key present False
+codex True
+openai False
+ollama False
+llama-cli False
+bwrap True
+status return 0 ChatGPT indicated True
+codex-cli 0.172.0-alpha.2
