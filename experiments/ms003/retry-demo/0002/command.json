@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "print(\"synthetic retry\")"
+  ],
+  "cwd": "/workspace/morphogenesis",
+  "previous_attempt": "0001"
+}

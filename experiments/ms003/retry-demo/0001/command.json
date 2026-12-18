@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import sys; print(\"synthetic failure\", file=sys.stderr); sys.exit(7)"
+  ],
+  "cwd": "/workspace/morphogenesis",
+  "previous_attempt": null
+}

@@ -1,0 +1,13 @@
+test_budget (test_integrity.Integrity.test_budget) ... ok
+test_evidence (test_integrity.Integrity.test_evidence) ... ok
+test_identity (test_integrity.Integrity.test_identity) ... ok
+test_measurement (test_integrity.Integrity.test_measurement) ... ok
+test_reopen (test_integrity.Integrity.test_reopen) ... ok
+test_retry (test_integrity.Integrity.test_retry) ... ok
+test_schema (test_integrity.Integrity.test_schema) ... ok
+test_validator (test_integrity.Integrity.test_validator) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.693s
+
+OK

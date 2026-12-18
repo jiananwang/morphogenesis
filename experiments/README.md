@@ -1,4 +1,6 @@
-# Initial Experiments — Proposed, Not Yet Run
+# Initial Experiments
+
+See the [MS003 audit protocol and executable checks](ms003/README.md) for the Exp-01 snapshot profile and the archived Round 0 replay. Controlled rounds remain pending.
 
 These experiments test the open hypotheses in the [project README](../README.md), under the [Law](../LAW.md), [Attractor](../ATTRACTOR.md) and [local evolution protocol](../MORPHOGENESIS.md). Use public, appropriately licensed targets and isolated evaluation environments. The thresholds below are pre-specified experimental warning or falsification lines, not measured results or universal guarantees.
 
@@ -51,4 +53,4 @@ python experiments/schemas/validate_jsonl.py experiments/schemas/evolution.schem
 
 Exit codes: 0 for valid input, 1 for invalid records, 2 for CLI, schema or I/O errors. Specify `is_failure_trace` explicitly; use a null `failure_category` for ordinary events. Schema defaults are annotations, not automatic field insertion. Use null `wake_up_condition` where no wake-up is needed; suspension requires a non-null trigger. `budget.max_tokens` may be omitted or null to disable the optional loose safety fuse; a non-negative integer configures it. The `cost.tokens_in` and `cost.tokens_out` fields remain required telemetry. The schemas enforce record structure, not cross-record identity, referential integrity, budget arithmetic, append-only history, evidence truth or authorization. Those constraints require run-level checks and independent adjudication.
 
-No experiments, runtime implementation or results are included in this plan.
+See the linked milestone for verification results.
