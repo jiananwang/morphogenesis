@@ -33,3 +33,7 @@ Local cognition understands and advances the immediate investigation. External c
 Prefer turning repeated, validated judgments into deterministic tests, generators or executable rules. Keep intelligent exploration available for genuinely new questions. Retire obsolete rules explicitly when their assumptions cease to hold.
 
 Record concise state changes in `EVOLUTION.jsonl`, and unresolved work in `FRONTIER.jsonl`. Treat the event log as an audit trail, not a permanent prompt. Project validated results into current engineering assets and compact the working context without destroying auditability.
+
+## Candidate evolutionary dynamics (research hypothesis)
+
+The six primitives describe the system; dynamical laws describe its transitions. Candidate laws of variation, selection, convergence, inheritance and recursion are proposed for empirical testing, not as new fundamental laws. Reflection may yield no new lesson. A local protocol, coordinator or verification mechanism can itself become an object of evolution, subject to external authority and independent evidence. Internal structures are possible phenotypes rather than required components. See [research hypotheses](docs/research-hypotheses.md) and [Exp-03](experiments/exp-03-minimal-law/PLAN.md). No sufficiency or minimality claim is established.
