@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 from collections import Counter, defaultdict
+from itertools import groupby
 from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
@@ -21,6 +22,24 @@ def records(root, name):
             row = parse_json(line)
             validator.validate(row)
             yield row
+
+
+def gain_streak(events):
+    streak = 0
+    for _, group in groupby(events, key=lambda event: event["round"]):
+        *earlier, final = group
+        require(not any("gain" in e for e in earlier), "premature gain decision")
+        require("gain" in final and final["summary"].strip() and final["evidence_refs"],
+                "missing round judgment, rationale or evidence")
+        if final["gain"] == "unknown":
+            require(final["action"] == "suspend", "unknown gain requires suspension")
+        elif final["gain"] == "material":
+            streak = 0
+        else:
+            streak += 1
+        if streak >= 2:
+            require(final["action"] in ("close", "suspend"), "stop required at boundary")
+    return streak
 
 
 def check(root, previous):
@@ -43,7 +62,7 @@ def check(root, previous):
     ids, cases = set(), set()
     volume = Counter()
     history = defaultdict(list)
-    last_round = 0
+    last_round = 1
     for event in records(root, "EVOLUTION"):
         key, eid, rnd = event["node_id"], event["event_id"], event["round"]
         require(key in nodes and nodes[key]["experiment_id"] == event["experiment_id"], eid)
@@ -90,9 +109,7 @@ def check(root, previous):
         tokens = sum(e["cost"]["tokens_in"] + e["cost"]["tokens_out"] for e in events)
         require(rounds == b["rounds_used"] <= min(3, b["max_rounds"]), "round budget")
         require(units == b["units_used"] <= b["max_units"], "case budget")
-        require(b["consecutive_zero_gain_rounds"] <= min(2, rounds), "gain count")
-        if b["consecutive_zero_gain_rounds"] == 2:
-            require(state in ("closed", "suspended"), "stop required")
+        require(b["consecutive_zero_gain_rounds"] == gain_streak(events), "gain count")
         require(b.get("tokens_used", tokens) == tokens, "token accounting")
         if b.get("max_tokens") is not None and tokens >= b["max_tokens"]:
             require(state == "suspended" and last["failure_category"] == "budget_exhausted",

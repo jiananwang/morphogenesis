@@ -9,7 +9,7 @@ from pathlib import Path
 
 from jsonschema import ValidationError
 
-from attempt import capture
+from attempt import capture, status
 from check_run import check
 from measure import measure
 from validate_jsonl import parse_json
@@ -25,7 +25,7 @@ class Integrity(unittest.TestCase):
         (self.root / "proof").write_bytes(b"public")
         self.event = dict(schema_version="0.1", experiment_id="test", node_id="N-0001",
                           event_id="E-000001", timestamp=STAMP, round=1, primitive="selection",
-                          judge_mode="human", summary="single example only", action="close",
+                          judge_mode="human", gain="material", summary="single example only", action="close",
                           verdict="no_signal", is_failure_trace=False, failure_category=None,
                           cost=dict(model="test", tokens_in=1, tokens_out=2, human_minutes=1),
                           closure=dict(scope="one input", assumptions=["unchanged input"],
@@ -108,7 +108,8 @@ class Integrity(unittest.TestCase):
     def test_reopen(self):
         self.verify()
         frozen = (self.root / "EVOLUTION.jsonl").read_bytes()
-        action = dict(self.event, action="invalidate", event_id="E-000002",
+        self.node["budget"]["rounds_used"] = 2
+        action = dict(self.event, round=2, action="invalidate", event_id="E-000002",
                       reopens="E-000001", summary="new input", verdict=None)
         del action["closure"]
         self.node.update(status="open", last_event_id="E-000002")
@@ -127,7 +128,7 @@ class Integrity(unittest.TestCase):
     def test_limits_and_corrections(self):
         event = dict(self.event, action="record_evidence", verdict=None,
                      is_failure_trace=True, failure_category="other")
-        del event["closure"]
+        del event["closure"], event["gain"]
         second = dict(self.event, event_id="E-000002", corrects="E-000001")
         self.node["last_event_id"] = second["event_id"]
         self.verify([event, second])
@@ -141,9 +142,57 @@ class Integrity(unittest.TestCase):
             self.verify([dict(event, new_cases=["n"+str(i) for i in range(20)]),
                          dict(second, new_cases=["one more"])])
 
+    def test_gain_history(self):
+        first = dict(self.event, action="record_evidence", verdict=None, gain="zero")
+        del first["closure"]
+        second = dict(self.event, event_id="E-000002", round=2, gain="zero")
+        self.node.update(last_event_id="E-000002")
+        budget = self.node["budget"]
+        budget["rounds_used"] = 2
+        with self.assertRaisesRegex(ValueError, "gain count"):
+            self.verify([first, second])
+        self.verify([first, dict(second, gain="material")])
+        budget["consecutive_zero_gain_rounds"] = 2
+        self.verify([first, second])
+        with self.assertRaisesRegex(ValueError, "unknown gain"):
+            self.verify([first, dict(second, gain="unknown")])
+        with self.assertRaisesRegex(ValueError, "missing round judgment"):
+            self.verify([dict(first, evidence_refs=[]), second])
+        self.node["status"] = "open"
+        with self.assertRaisesRegex(ValueError, "stop required"):
+            self.verify([first, dict(first, round=2, event_id="E-000002")])
+
+    def test_historical_stop(self):
+        events = [dict(self.event, gain="zero", round=i, event_id=f"E-{i:06}")
+                  for i in range(1, 4)]
+        for e in events[:2]:
+            del e["closure"]
+            e.update(action="record_evidence", verdict=None)
+        events[-1]["gain"] = "material"
+        self.node.update(last_event_id="E-000003")
+        self.node["budget"]["rounds_used"] = 3
+        with self.assertRaisesRegex(ValueError, "stop required"):
+            self.verify(events)
+
+    def test_interruption(self):
+        path = self.root / "0001"
+        path.mkdir()
+        (path / "stdout.log").write_bytes(b"partial")
+        self.assertEqual(status(path), "INCOMPLETE")
+        capture(self.root, [sys.executable, "-c", "pass"])
+        self.assertEqual(status(self.root / "0002"), "SUCCESS")
+        self.assertFalse((path / "exit.txt").exists())
+        self.assertEqual((path / "stdout.log").read_bytes(), b"partial")
+        (path / "exit.txt").write_bytes(b"0")
+        self.assertEqual(status(path), "INCOMPLETE")
+        self.assertEqual(capture(self.root, [str(self.root / "absent")]), 127)
+        self.assertFalse((self.root / "0003/exit.txt").exists())
+        self.assertEqual(status(self.root / "0003"), "INCOMPLETE")
+
     def test_retry(self):
         capture(self.root, [sys.executable, "-c", "import sys; print('failed',file=sys.stderr); sys.exit(7)"])
         capture(self.root, [sys.executable, "-c", "print('ok')"])
+        self.assertEqual(status(self.root / "0001"), "FAILED")
         self.assertEqual((self.root / "0001/exit.txt").read_text(), "7\n")
         self.assertEqual((self.root / "0001/stderr.log").read_text(), "failed\n")
         self.assertEqual((self.root / "0002/exit.txt").read_text(), "0\n")
@@ -157,6 +206,10 @@ class Integrity(unittest.TestCase):
                     attention=[["p", 0, 60, "operator", "prepare", "setup"],
                                ["p", 60, 180, "evaluator", "triage", "recurring"]])
         review = dict(fixed={"a": "clear", "b": "flag"}, natural={"c": "clear"}, findings=0)
+        self.assertIsNone(measure(fixed, ["c"], data, review)["attention"]["minutes"])
+        review["attention_audit"] = dict(verified=True, reviewer="test")
+        self.assertIsNone(measure(fixed, ["c"], data, review)["attention"]["minutes"])
+        review["attention_audit"]["evidence_ref"] = "test ledger"
         result = measure(fixed, ["c"], data, review)
         self.assertEqual(result["fixed"]["misses"]["rate"], 1)
         self.assertEqual(result["fixed"]["accuracy"]["rate"], .5)

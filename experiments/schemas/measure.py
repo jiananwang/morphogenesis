@@ -72,7 +72,13 @@ def measure(fixed, natural, data, review):
     require(set(fixed).isdisjoint(data["natural"]), "cohort overlap")
     results = {name: score(data[name], data["decisions"][name], review[name])
                for name in ("fixed", "natural")}
-    results["attention"] = attention(data["attention"], data["complete"], review["findings"])
+    require(type(data["complete"]) is bool, "coverage declaration")
+    audit = review.get("attention_audit", {})
+    verified = (audit.get("verified") is True and
+                all(isinstance(audit.get(k), str) and audit[k].strip()
+                    for k in ("reviewer", "evidence_ref")))
+    results["attention"] = attention(data["attention"], data["complete"] and verified,
+                                     review["findings"])
     return results
 
 

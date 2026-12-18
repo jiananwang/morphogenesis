@@ -10,6 +10,7 @@
     "timestamp": {"type": "string", "format": "date-time"},
     "experiment_id": {"type": "string"},
     "node_id": {"type": "string", "pattern": "^N-[0-9]{4,}$"},
+    "gain": {"enum": ["material", "zero", "unknown"]},
     "round": {"$ref": "#/$defs/nonnegativeInteger"},
     "primitive": {"enum": ["law", "attractor", "state", "variation", "selection", "inheritance", "reflection"]},
     "action": {"enum": ["expand", "close", "suspend", "wake_up", "transform", "generalize", "record_evidence", "invalidate"]},

@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "experiments/ms004/verify.py"
+  ],
+  "cwd": "/workspace/morphogenesis",
+  "previous_attempt": null
+}
