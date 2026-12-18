@@ -66,4 +66,20 @@ The initial state files, `FRONTIER.jsonl` and `EVOLUTION.jsonl`, are deliberatel
 
 This repository is intended for independent research. Public experiments should use original, synthetic, or appropriately licensed materials. Do not include employer or customer source code, internal documents, proprietary test data, credentials, or confidential operational information.
 
-Feedback, counterexamples and reproducible experiments are welcome. The initial publication is a research draft; a redistribution and contribution license has not yet been selected.
+Feedback, counterexamples and reproducible experiments are welcome.
+
+## Open research, licensing and attribution
+
+Morphogenesis welcomes academic and commercial use, independent experiments, adaptation and redistribution.
+
+- Original software, scripts, schemas and other repository materials are licensed under [Apache License 2.0](LICENSE), except as specified below.
+- Original research prose in README.md, LAW.md, ATTRACTOR.md, MORPHOGENESIS.md, docs/**/*.md and experiments/**/*.md is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE-CC-BY-4.0). Embedded source code and executable examples remain Apache-2.0.
+- Third-party materials retain their respective licenses. These grants apply only to rights held by the project contributors.
+
+When redistributing software, retain applicable copyright, license and NOTICE statements as required by Apache-2.0. When sharing or adapting research prose, provide appropriate credit, a license link and an indication of changes as required by CC BY 4.0.
+
+If Morphogenesis informs your research, engineering practice, publication or product, please cite the original project using [CITATION.cff](CITATION.cff). This citation request does not impose additional license restrictions on independent implementations or use of abstract ideas.
+
+Suggested citation: Jianan Wang. *Morphogenesis: Evidence-driven, self-evolving software engineering*. GitHub. https://github.com/jiananwang/morphogenesis (identify the version or commit used).
+
+We encourage independent verification, constructive criticism, and publication of both successful and unsuccessful experimental results.
