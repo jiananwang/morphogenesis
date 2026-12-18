@@ -8,6 +8,9 @@ These experiments test the open hypotheses in the [project README](../README.md)
 | --- | --- | --- |
 | [Exp-01 — Parity dumbbell](exp-01-parity-dumbbell/PLAN.md) | Adversarial case generation, deterministic execution and diff judgment | Blind behavioral mutations after Round 3 |
 | [Exp-02 — Horizontal drift](exp-02-horizontal-drift/PLAN.md) | Structurally homologous components and inherited variation rules | Sealed historical fixes and unpublished injected probes |
+| [Exp-03 — Minimum Law Experiment](exp-03-minimal-law/PLAN.md) | Emergent engineering structures and candidate law ablation | Matched controls, held-out tasks and independent structural utility checks |
+
+Exp-03 is a separate draft track; its arm design and thresholds must be frozen before execution. The H1–H4 thresholds below apply to the original experiments unless explicitly adopted in its preregistration.
 
 ## Hypotheses and falsification lines
 
