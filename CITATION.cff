@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use Morphogenesis in your research or engineering practice, please cite this project."
+title: "Morphogenesis: Evidence-driven, self-evolving software engineering"
+type: software
+authors:
+  - family-names: Wang
+    given-names: Jianan
+repository-code: "https://github.com/jiananwang/morphogenesis"
+url: "https://github.com/jiananwang/morphogenesis"
+license: Apache-2.0
