@@ -1,0 +1,28 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------< research.morphogenesis:exp01-csv-runner >---------------
+[INFO] Building exp01-csv-runner 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ exp01-csv-runner ---
+[INFO] skip non existing resourceDirectory /workspace/morphogenesis/experiments/exp-01-parity-dumbbell/runner/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ exp01-csv-runner ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ exp01-csv-runner ---
+[INFO] skip non existing resourceDirectory /workspace/morphogenesis/experiments/exp-01-parity-dumbbell/runner/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ exp01-csv-runner ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ exp01-csv-runner ---
+[INFO] No tests to run.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  9.629 s
+[INFO] Finished at: 2026-12-18T21:03:21Z
+[INFO] ------------------------------------------------------------------------
+EXIT_CODE=0

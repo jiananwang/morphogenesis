@@ -1,0 +1,47 @@
+{
+  "scope": "Exp-01A CSV parsing pilot, Round 0 public happy-path cohort only",
+  "interpretation": "C0 checks compare each raw returned row set to independently supplied expected_rows. Parser agreement is a measurement, not proof of correctness.",
+  "total_cases": 36,
+  "distinct_case_ids": 36,
+  "successfully_executed_cases": 36,
+  "execution_exit_code": 0,
+  "repeat_execution_exit_code": 0,
+  "execution_status": "PASS",
+  "repeat_execution_status": "PASS",
+  "raw_equal_cases": 36,
+  "raw_unequal_cases": 0,
+  "raw_equality_status": "PASS",
+  "fixture_sha256": "7a2089c8d36e6a94a5dc6c95b99a1d54719f7212300f81e21cbf1acbd90a93d8",
+  "expected_fixture_sha256": "7a2089c8d36e6a94a5dc6c95b99a1d54719f7212300f81e21cbf1acbd90a93d8",
+  "fixture_digest_status": "PASS",
+  "per_implementation": {
+    "commons_csv_1_14_1": {
+      "cases_with_observations": 36,
+      "exceptions": 0,
+      "c0_contract_violations": 0,
+      "c0_contract_check_status": "PASS"
+    },
+    "opencsv_5_12_0": {
+      "cases_with_observations": 36,
+      "exceptions": 0,
+      "c0_contract_violations": 0,
+      "c0_contract_check_status": "PASS"
+    }
+  },
+  "reproducibility": {
+    "generator_repeat_byte_identical": true,
+    "generator_repeat_sha256": "7a2089c8d36e6a94a5dc6c95b99a1d54719f7212300f81e21cbf1acbd90a93d8",
+    "repeat_case_count": 36,
+    "structural_observation_match_cases": 36,
+    "observations_byte_identical": true,
+    "observations_sha256": "366fc60da5e762c0a2701ca7795e6b9016b972bea5cec04d7c725f30524a47b8",
+    "repeat_sha256": "366fc60da5e762c0a2701ca7795e6b9016b972bea5cec04d7c725f30524a47b8",
+    "status": "PASS"
+  },
+  "controlled_evolution_rounds": {
+    "status": "NOT_RUN"
+  },
+  "general_correctness_claim": {
+    "status": "UNKNOWN"
+  }
+}
