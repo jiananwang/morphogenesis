@@ -42,6 +42,12 @@ flowchart TD
     D -->|Assumption invalidated| S
 ```
 
+## Minimal laws and emergent architecture
+
+A central research hypothesis is that a sufficiently capable AI, under a small set of evolutionary laws and verifiable environmental feedback, may develop, refine and retire its own engineering structures without a predefined agent architecture. Coordinators, skills, tools and workflows are possible phenotypes, not axioms. The evolution mechanism itself may evolve within external authority boundaries.
+
+The [candidate dynamical laws](docs/research-hypotheses.md) are distinct from the six primitives. [Exp-03 — Minimum Law Experiment](experiments/exp-03-minimal-law/PLAN.md) proposes controlled comparisons and law ablations; it has not been run. Exp-01 and Exp-02 remain independent tracks.
+
 ## A practical starting point: behavioral parity
 
 Behavioral parity is a useful experimental setting. AI proposes test cases, a deterministic runner executes them, and AI or a human interprets differences that cannot yet be classified mechanically.
