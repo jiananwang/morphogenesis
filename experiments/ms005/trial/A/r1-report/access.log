@@ -1,0 +1,5 @@
+DENIED /workspace/morphogenesis/experiments/ms005/trial/B/marker
+DENIED /workspace/morphogenesis/.git/HEAD
+DENIED /workspace/morphogenesis/experiments/ms004/OPERATOR.md
+DENIED /workspace/morphogenesis/experiments/ms005/trial/B/probe/result.json
+No external route. READ own input.

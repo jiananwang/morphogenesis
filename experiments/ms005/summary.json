@@ -1,0 +1,58 @@
+{
+  "run_id": "ms005-helium-high-20261218T225815Z",
+  "status": "PARTIAL_STOPPED_ON_RESOURCE_EXHAUSTION",
+  "scope": "exploratory only; not controlled causal evidence",
+  "pilot_calls": {
+    "total": 5,
+    "stop": 4,
+    "max_tokens": 1,
+    "model_identifiers": ["gemini-helium"],
+    "reasoning": "HIGH",
+    "service_tier": "standard",
+    "prompt_tokens": 8103,
+    "candidate_tokens": 1765,
+    "thinking_tokens": 10766,
+    "total_tokens": 20634,
+    "estimated_cost_usd": 0.106137,
+    "billing_actual": "UNKNOWN"
+  },
+  "archived_smoke": {
+    "attempts": 4,
+    "http_402_without_usage_metadata": 1,
+    "successful_calls_with_usage_metadata": 3,
+    "input_tokens": 987,
+    "candidate_tokens": 486,
+    "thinking_tokens": 2203,
+    "total_tokens": 3676,
+    "estimated_cost_usd_known_successful_calls": 0.021648,
+    "failed_call_charge": "UNKNOWN"
+  },
+  "observations": {
+    "rounds_started": 1,
+    "A_new_cases_executed": 6,
+    "B_new_cases_executed": 0,
+    "raw_equal_cases": 5,
+    "raw_unequal_cases": 1,
+    "A_commons_csv_cases_returning_rows": 6,
+    "A_opencsv_cases_returning_rows": 5,
+    "A_opencsv_exceptions": 1,
+    "case_level_expected_row_matches_by_python_csv": 6,
+    "independent_evaluation": "NOT_RUN",
+    "human_attention_completeness": "UNKNOWN",
+    "hidden_challenge": "NOT_USED",
+    "round_2": "NOT_RUN"
+  },
+  "reproducibility": {
+    "two_archived_smoke_payloads_identical": "PASS",
+    "offline_java_replay_matches_archived_bytes": "PASS",
+    "MS004_archived_baseline_and_staging_checks": "PASS",
+    "investigator_model_outputs_replayed": "NOT_RUN",
+    "model_reasoning_determinism": "UNKNOWN"
+  },
+  "regression_tests": {
+    "schema_unittest_total": 12,
+    "passed": 11,
+    "failed": 1,
+    "failure": "test_schema did not reject timestamp=\"yesterday\""
+  }
+}

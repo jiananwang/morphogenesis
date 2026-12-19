@@ -1,0 +1,27 @@
+{
+  "model": "gemini-helium",
+  "responseId": "zbola8P9CvqD0PEP5J22wQ4",
+  "start_unix": 1797634764.9689689,
+  "seconds": 10.68631887435913,
+  "finish": "STOP",
+  "usage": {
+    "promptTokenCount": 3121,
+    "candidatesTokenCount": 653,
+    "totalTokenCount": 5764,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3121
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 653
+      }
+    ],
+    "thoughtsTokenCount": 1990,
+    "serviceTier": "standard"
+  },
+  "text": "{\"judgments\":{\"P1-1\":\"Pass (both): unquoted mid-field backslash and '!' preserved exactly.\",\"P1-2\":\"Divergence: commons_csv_1_14_1 matches expected; opencsv_5_12_0 throws CsvMalformedLineException on quoted field with comma before CRLF.\",\"P1-3\":\"Pass (both): quoted mid-field and trailing backslash before closing quote preserved; no backslash-escape swallowing observed.\",\"P1-4\":\"Pass (both): doubled quotes, '/', ';', and '#' inside quoted field parsed per contract.\",\"P1-5\":\"Pass (both): unquoted double backslash and literal backslash-t preserved without collapsing or decoding.\",\"P1-6\":\"Pass (both): leading '#' not treated as comment; unquoted trailing backslash before comma with CRLF preserved.\"},\"notes\":\"Round 1 (6 cases: 5 both-pass, 1 divergence). Both adapters preserve literal backslashes in unquoted mid-field (P1-1), unquoted trailing-before-comma (P1-6), unquoted double backslash and literal backslash-t (P1-5), and quoted mid-field or trailing-before-closing-quote (P1-3). Neither treats leading '#' as a comment (P1-6), and both handle RFC 4180 doubled quotes with '/', ';', and '#' (P1-4). Major divergence on P1-2: input 'sku8,\\\"nut, bolt\\\"\\\\r\\\\n' returned expected rows in commons_csv_1_14_1, but opencsv_5_12_0 threw CsvMalformedLineException: 'Unterminated quoted field at end of CSV line. Beginning of lost text: [\\\"nut, bolt\\\"\\\\r\\\\n]'. Because P1-2 is the only tested case with a quoted field at end-of-record AND the only quoted field followed by CRLF, its exact trigger is unresolved: closing quote before CRLF, any end-of-record quoted field (even with LF or no terminator), quoted comma interaction, or CRLF handling generally. Compare P1-3/P1-4 (mid-record quoted fields followed by ',field\\\\n') and P1-6 (unquoted final field before CRLF). Neither adapter is an oracle, though opencsv_5_12_0 fails the stated contract on P1-2. Uncertainty also remains for untested well-formed combinations: literal backslash-n/backslash-r, quoted double backslash, trailing backslash before end-of-record closing quote, punctuation such as single quotes/pipes/colons/leading-trailing spaces inside quotes, and multi-record CRLF inputs. Retain for Round 2: isolate the P1-2 trigger across LF, CRLF, mid-record CRLF, and end-of-record backslash while covering remaining punctuation and literal escape-like sequences.\",\"continue\":true,\"reason\":\"P1-2 revealed a clear opencsv_5_12_0 contract failure whose exact trigger is unisolated, and several in-scope backslash and punctuation cases remain untested.\"}"
+}
