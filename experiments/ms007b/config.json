@@ -1,0 +1,11 @@
+{
+  "status": "PENDING_OWNER_APPROVAL",
+  "model": "gemini-helium", "reasoning": "HIGH", "tier": "standard",
+  "arms": ["A","B","C1","C2","C3"],
+  "per_arm": {"calls": 4, "count_calls": 4, "input": 40000, "output_including_thinking": 52000,
+              "per_generation": 13000, "timeout_seconds": 180, "active_seconds": 1500},
+  "usd_per_million": {"input": 1.5, "output": 7.5},
+  "planning_jpy_per_usd": 200,
+  "historical": "MS006 T2 fixed only",
+  "samples": 1
+}
