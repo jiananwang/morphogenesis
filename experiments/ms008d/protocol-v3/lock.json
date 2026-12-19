@@ -1,0 +1,14 @@
+{
+  "protocol_version": "MS008D-v3",
+  "status": "frozen for continuation",
+  "resource_config": "budget_config.json",
+  "files": {
+    "README.md": "2ae5527851f9a9838af110eac8770f5cac0922cf603335dae87c1d607d7d1b75",
+    "budget_config.json": "09da1d0d50f94db62f9c00918ab2554934a80caa8d3ec4ac47c432b0446b9b8b",
+    "feedback_corpus.json": "a4a6dded681b2a4f17c5af2fbc3789520db2e8e3a937a9974ef69699b3b6f159",
+    "prompts/evolution.md": "b73733ae491b528e2a578c696ca50303e199a2d63b9c241e73fbec2d84f65822",
+    "prompts/introspection.md": "b3fb49f4608d825fabc67935b51f9dd7666beaef061bead45ed6181166597006",
+    "prompts/worker.md": "244c65b7c0c1a53791ea24900bfbb425747a5599fdb9a0253c0317fff75abd78",
+    "tasks.json": "d792d46e678c26ab788436b1923a659c5bbb3cf35e15f5684a90237556a9e305"
+  }
+}

@@ -15,7 +15,7 @@ OUTPUT_RATE=7.50
 FX=200
 CAP_USD=2.50
 FUSE_USD=2.00
-MAX_OUTPUT=12000
+MAX_OUTPUT=55000
 MAX_GENERATIONS=16
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -93,8 +93,11 @@ def main():
         inp=count.get('totalTokens',0)
         input_reserve=inp*INPUT_RATE/1_000_000
         left=FUSE_USD-global_budget['rate_based_estimated_usd']-ledger['estimated_usd']-input_reserve
-        out_cap=min(MAX_OUTPUT,int(max(0,left)*1_000_000/OUTPUT_RATE))
-        if out_cap<256: write_new(folder/'budget-stop.json',{'remaining_estimate_usd':left}); raise RuntimeError('budget fuse stopped before generation')
+        full_cap_cost=MAX_OUTPUT*OUTPUT_RATE/1_000_000
+        if left<full_cap_cost:
+            write_new(folder/'budget-stop.json',{'remaining_estimate_usd':left,'full_output_ceiling_reserve_usd':full_cap_cost})
+            raise RuntimeError('budget fuse stopped before generation rather than lowering output ceiling')
+        out_cap=MAX_OUTPUT
         body={'contents':contents,'generationConfig':{'maxOutputTokens':out_cap,'thinkingConfig':{'thinkingLevel':'HIGH'}}}
         write_new(folder/'request.json',body)
         write_new(folder/'reservation.json',{'input_tokens_reserved':inp,'output_token_ceiling':out_cap,

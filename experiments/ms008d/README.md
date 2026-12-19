@@ -6,9 +6,9 @@ This package adds a column-aware correction to MS007C and prepares a bounded fee
 
 - Offline score correction: complete and reproducible.
 - MS007C Arm B corrected prediction: 8/16 correct, 8/16 UNKNOWN, 0 incorrect. The original score file remains unchanged.
-- Feedback loop: first paid attempt is preserved but suspended after one setup-incomplete boundary; protocol v2 supplies C0 and adapter identities and is frozen for continuation.
-- Provider: Gemini Helium / HIGH generated four responses. Actual billing is UNKNOWN; rate-based estimate is USD 0.2414085 (JPY 48.2817 planning conversion).
-- Budget: owner authorized ¥500 total. Global rate-based fuse is ¥400; the ledger carries prior use forward. More than one feedback boundary remains pending.
+- Feedback loop: the first attempt is preserved as setup-incomplete. The v2 attempt supplied C0 and adapter identities, completed E1 worker/Java work, then hit `MAX_TOKENS` in evolution; its introspection request was interrupted before a response. No knowledge has been published yet.
+- Provider: Gemini Helium / HIGH generated seven completed responses, plus one request with unknown completion. Actual billing is UNKNOWN; rate-based estimate for completed responses is USD 0.405900 (JPY 81.18); the interrupted request retains a USD 0.110081 worst-case reservation.
+- Budget: owner authorized ¥500 total. The ¥400 rate fuse carries estimates and open reservations across attempts. A single continuation with a 55,000-token ceiling is prepared; no smaller-cap retry will be made.
 
 ## Reproduce offline audit
 

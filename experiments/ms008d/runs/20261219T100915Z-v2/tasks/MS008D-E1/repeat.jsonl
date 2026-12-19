@@ -1,0 +1,2 @@
+{"case_id":"E1-1","input":"r91,\"blue sky\"\r\n","commons_csv_1_14_1":{"status":"returned","rows":[["r91","blue sky"]]},"opencsv_5_12_0":{"status":"exception","exception_class":"com.opencsv.exceptions.CsvMalformedLineException","message":"Unterminated quoted field at end of CSV line. Beginning of lost text: [\"blue sky\"\r\n]"},"raw_equal":false}
+{"case_id":"E1-2","input":"\"r,92\",blue\n","commons_csv_1_14_1":{"status":"returned","rows":[["r,92","blue"]]},"opencsv_5_12_0":{"status":"returned","rows":[["r,92","blue"]]},"raw_equal":true}

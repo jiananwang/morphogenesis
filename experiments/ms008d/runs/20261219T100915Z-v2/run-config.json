@@ -1,0 +1,8 @@
+{
+  "protocol_dir": "protocol-v2",
+  "protocol_version": "MS008D-v2",
+  "protocol_lock_sha256": "36998b90897835453e60e3bf6b71cfefcc1f5c7075c5655bcfc6887d2a20cb63",
+  "runner_sha256": "d7e82e4222654223b7a3dcf814a80ab6ea7fed44837b1d5842a5f2878b567cac",
+  "budget_base_generation_calls": 4,
+  "budget_base_estimated_usd": 0.2414085
+}

@@ -43,4 +43,14 @@ class AdapterAwareScoringTests(unittest.TestCase):
             for ref,digest in row['evidence_sha256'].items():
                 self.assertEqual(hashlib.sha256((ROOT/ref).read_bytes()).hexdigest(),digest,ref)
 
+    def test_protocol_v3_lock_and_budget_amendment(self):
+        base=ROOT/'experiments/ms008d/protocol-v3'
+        lock=json.loads((base/'lock.json').read_text())
+        for rel,digest in lock['files'].items():
+            self.assertEqual(hashlib.sha256((base/rel).read_bytes()).hexdigest(),digest,rel)
+        cfg=json.loads((base/'budget_config.json').read_text())
+        self.assertEqual(cfg['max_output_tokens_per_generation_request'],55000)
+        self.assertEqual(cfg['approved_total_jpy'],500)
+        self.assertEqual(cfg['rate_based_fuse_jpy'],400)
+
 if __name__=='__main__':unittest.main()
