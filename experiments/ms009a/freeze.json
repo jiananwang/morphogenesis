@@ -1,0 +1,83 @@
+{
+  "milestone": "MOR-MS009A",
+  "status": "PREPARED_NO_MODEL_CALLS",
+  "branch": "exp/exp01-csv-preregistration",
+  "starting_commit": "3c610e94952913e8b773488326fa879c6c53b9ff",
+  "baseline_tree_commit": "3c610e94952913e8b773488326fa879c6c53b9ff",
+  "baseline_files": [
+    {
+      "path": "LAW.md",
+      "sha256": "dd30f1f3e29e31dcf86525eac63010152fbe52a697d2c1adc9847bbcdc04ece1"
+    },
+    {
+      "path": "ATTRACTOR.md",
+      "sha256": "8db4735a3b11aa99240db406e6dca7352d1ec36d849a9007b9201028d2269d92"
+    },
+    {
+      "path": "MORPHOGENESIS.md",
+      "sha256": "2f285373a4940adce352de4ad28fc7645feda44d2ebcab2f71ec6a8a3eb15c34"
+    },
+    {
+      "path": "experiments/ms008d/resume_loop.py",
+      "sha256": "7f111c91a4a318f1c756191f4fdf3b55606d4b733929cc7b28f3a48d8b828a73"
+    },
+    {
+      "path": "experiments/ms008d/execute_loop.py",
+      "sha256": "241abdea3825ff1c1b1393742ad577180cdb4e11429612026779920ab358299a"
+    },
+    {
+      "path": "experiments/ms008d/feedback_loop_protocol.md",
+      "sha256": "f9e999193a455c3158d35376e528e1b7ede472f7142afbf2753325088328db49"
+    },
+    {
+      "path": "experiments/ms008d/introspection_protocol.md",
+      "sha256": "38af57ab347520566de8965c9ee7a18bc0be64a3541fc38d084eb3b3e1240246"
+    },
+    {
+      "path": "experiments/ms008d/protocol-v3/lock.json",
+      "sha256": "238f9f3e728fdd8512b99f272800c0c91a66f2e0c1849c77a6d7e1b0e7ccb315"
+    },
+    {
+      "path": "tests/test_ms008d_scoring.py",
+      "sha256": "36b4162c635b218c155cf5cbdb25940471dd3be71cd706f38e50f484f53fbbf8"
+    }
+  ],
+  "history_source_manifest": "source_manifest.json",
+  "history_file_count": 721,
+  "history_total_bytes": 5009424,
+  "ms008c_accessed": false,
+  "private_evaluation": {
+    "custody": "PRIVATE; contents and location withheld from this public record",
+    "opaque_custody_commitment_sha256": "5ac6e6e81e38d4c8fd49f9020fce2ed62b5d86ad53c16a0d30d2549c6ae89733",
+    "materials_in_git": false,
+    "materials_provided_to_models": false
+  },
+  "model": {
+    "requested_alias": "gemini-helium",
+    "reasoning": "HIGH",
+    "service_tier": "standard",
+    "actual_returned_version": "UNKNOWN until approved request",
+    "tools": "none; stateless text-only calls"
+  },
+  "private_materials_are_not_in_git": true,
+  "evaluation_authority": "Codex custodian mechanical checks; no external independent evaluator appointed",
+  "preflight_environment": {
+    "network_policy_observed": "unrestricted/enforced",
+    "bubblewrap_network_namespace": "FAILED: NETLINK_ROUTE operation not permitted",
+    "landlock": "FAILED: syscall returned ENOSYS (Function not implemented)",
+    "docker": "UNAVAILABLE: permission denied to daemon",
+    "credential_binding": "GEMINI_API_KEY present in parent environment; never serialized; subprocess must receive allowlisted environment only"
+  },
+  "owner_approval": "PENDING; no paid-call approval recorded",
+  "history_evidence_packet": {
+    "path": "evidence_packet.json",
+    "sha256": "d7e1c22e1af2c72a0f7444dd0475ba443d7dcc789a54a4e39a7fccb44be413ca",
+    "bytes": 447007,
+    "record_count": 57
+  },
+  "private_task_preflight": {
+    "duplicate_check": "PASS; exact-input duplicates against indexed public development evidence were not found",
+    "baseline_java_replay": "PASS byte-identical on repeated run; detailed records remain private",
+    "model_calls": "NOT_RUN"
+  }
+}
