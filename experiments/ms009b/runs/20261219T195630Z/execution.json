@@ -1,0 +1,42 @@
+{
+  "milestone": "MOR-MS009B",
+  "run_id": "20261219T195630Z",
+  "status": "PUBLIC_EXECUTOR_ISOLATION_PROBE_PASS",
+  "probe_type": "custodian-authored public setup probe; not candidate code or private evaluation",
+  "command": "docker run --pull=never --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --pids-limit 64 --memory 512m --cpus 1 --user 65534:65534 --env LANG=C --env PATH=/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin --env PYTHONDONTWRITEBYTECODE=1 --tmpfs /tmp:rw,noexec,nosuid,nodev,size=16m,uid=65534,gid=65534 --mount type=bind,source=C:/github-work/morphogenesis/.worktrees/ms009-exp01/experiments/ms009b/runs/20261219T195630Z/public-tests,target=/checks,readonly python:3.12-slim-bookworm python /checks/executor_probe.py",
+  "time_reference_utc": "2026-12-19T19:57:34Z",
+  "environment": {
+    "host_os": "Windows",
+    "docker_context": "desktop-linux",
+    "docker_engine_version": "29.10.2",
+    "image_ref": "python:3.12-slim-bookworm",
+    "image_id": "sha256:8a7e7cc04fd3e2bd787f7f24e22d5d119aa590d429b50c95dfe12b3abe52f48b",
+    "container_user": "65534:65534",
+    "container_env_allowlist": [
+      "LANG=C",
+      "PATH=/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin",
+      "PYTHONDONTWRITEBYTECODE=1"
+    ],
+    "network": "none",
+    "root_filesystem": "read-only",
+    "capabilities": "all dropped",
+    "security": "no-new-privileges",
+    "pids_limit": 64,
+    "memory_limit": "512m",
+    "cpu_limit": 1,
+    "tmpfs": "/tmp:rw,noexec,nosuid,nodev,size=16m,uid=65534,gid=65534",
+    "mount": "one read-only bind of public-tests directory to /checks",
+    "private_evaluation_mounted": false,
+    "docker_socket_mounted": false
+  },
+  "test_file": "public-tests/executor_probe.py",
+  "test_sha256": "4da492ba93dca6d5da4d7da2d83fcaa3eb954735cf3e8d15ab02bf892d4ac1c1",
+  "stdout_file": "container.stdout.txt",
+  "stdout_sha256": "6f1bd0c9b1d4618bcdb36f26c1084bfe5f7aa68be7c90cafc90c2b908f52fd8a",
+  "stderr_file": "container.stderr.txt",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "exit_code": 0,
+  "candidate_code_executed": false,
+  "model_requests_made": 0,
+  "private_materials_accessed": false
+}
