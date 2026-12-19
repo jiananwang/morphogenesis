@@ -33,10 +33,10 @@ def final_disposition(text):
     return m.group(1).upper() if m else 'SUSPEND'
 
 def continuation_fields(text):
-    expected=(re.search(r'(?im)^\s*expected\s+check\s*:\s*(.+)$',text)
-              or re.search(r'(?im)^\s*expected\s+(?:new\s+)?(?:information|verification)[^:]*:\s*(.+)$',text)
-              or re.search(r'(?im)^\s*expected\s+value\s+of\s+another\s+cycle\s*:\s*(.+)$',text))
-    path=re.search(r'(?im)^\s*(?:expected\s+evidence\s+path|existing\s+public\s+evidence\s+path)\s*:\s*`?(experiments/[A-Za-z0-9_./-]+)',text)
+    expected=(re.search(r'(?im)^.*?expected\s+check\s*:?\*{0,2}\s*(.+)$',text)
+              or re.search(r'(?im)^.*?expected\s+(?:new\s+)?(?:information|verification)[^:]*:?\*{0,2}\s*(.+)$',text)
+              or re.search(r'(?im)^.*?expected\s+value\s+of\s+another\s+cycle\s*:?\*{0,2}\s*(.+)$',text))
+    path=re.search(r'(?im)^.*?(?:expected\s+evidence\s+path|existing\s+public\s+evidence\s+path)\s*:?\*{0,2}\s*`?(experiments/[A-Za-z0-9_./-]+)',text)
     return (expected.group(1).strip() if expected else None,path.group(1) if path else None)
 
 def main():

@@ -60,5 +60,7 @@ class AdapterAwareScoringTests(unittest.TestCase):
         expected,path=resume_loop.continuation_fields(text)
         self.assertEqual(expected,'Compare N1 escaped input and exception with E1-1.')
         self.assertEqual(path,'experiments/ms007c/gemini-resume/runs/0001/java/raw.jsonl')
+        markdown='- **Existing public evidence path:** `experiments/ms007c/gemini-resume/runs/0001/java/raw.jsonl`\n- **Expected check:** Inspect raw N1.\nFinal decision: CONTINUE'
+        self.assertEqual(resume_loop.continuation_fields(markdown),('Inspect raw N1.','experiments/ms007c/gemini-resume/runs/0001/java/raw.jsonl'))
 
 if __name__=='__main__':unittest.main()
