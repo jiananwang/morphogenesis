@@ -5,8 +5,8 @@ from collections import Counter, defaultdict
 from itertools import groupby
 from pathlib import Path
 
-from jsonschema import Draft202012Validator, FormatChecker
-from validate_jsonl import parse_json
+from jsonschema import Draft202012Validator
+from validate_jsonl import parse_json, required_formats
 
 
 def require(condition, message):
@@ -16,7 +16,7 @@ def require(condition, message):
 
 def records(root, name):
     schema = Path(__file__).with_name(name.lower() + ".schema.json")
-    validator = Draft202012Validator(parse_json(schema.read_text()), format_checker=FormatChecker())
+    validator = Draft202012Validator(parse_json(schema.read_text()), format_checker=required_formats())
     with (root / (name + ".jsonl")).open(encoding="utf-8") as stream:
         for line in stream:
             row = parse_json(line)

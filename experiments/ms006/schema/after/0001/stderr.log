@@ -1,0 +1,23 @@
+test_integrity (unittest.loader._FailedTest.test_integrity) ... ERROR
+
+======================================================================
+ERROR: test_integrity (unittest.loader._FailedTest.test_integrity)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_integrity
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/workspace/morphogenesis/experiments/schemas/test_integrity.py", line 14, in <module>
+    from check_run import check
+  File "/workspace/morphogenesis/experiments/schemas/check_run.py", line 9, in <module>
+    from validate_jsonl import parse_json, required_formats
+ImportError: cannot import name 'required_formats' from 'validate_jsonl' (/workspace/morphogenesis/experiments/schemas/validate_jsonl.py)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

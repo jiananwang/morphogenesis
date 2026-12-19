@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from jsonschema import ValidationError
@@ -12,7 +13,7 @@ from jsonschema import ValidationError
 from attempt import capture, status
 from check_run import check
 from measure import measure
-from validate_jsonl import parse_json
+from validate_jsonl import parse_json, required_formats
 
 STAMP = "2026-12-18T00:00:00Z"
 
@@ -46,6 +47,12 @@ class Integrity(unittest.TestCase):
             (self.root / (name + ".jsonl")).write_text(
                 "".join(json.dumps(row) + "\n" for row in rows))
         check(self.root, previous)
+
+    def test_missing_format_dependency(self):
+        with patch("validate_jsonl.FormatChecker") as factory:
+            factory.return_value.checkers = {}
+            with self.assertRaisesRegex(RuntimeError, "date-time"):
+                required_formats()
 
     def test_schema(self):
         self.verify()
