@@ -1,0 +1,10 @@
+{
+  "exit_code": 0,
+  "command": [
+    "java",
+    "-cp",
+    "target/classes:target/dependency/*",
+    "research.morphogenesis.CsvParity",
+    "/workspace/.ms009-private/runner-cases.jsonl"
+  ]
+}

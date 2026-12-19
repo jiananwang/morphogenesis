@@ -1,0 +1,32 @@
+[
+  {
+    "fixture_id": "single-selected-entry",
+    "baseline_raises": false,
+    "baseline_matches_expected": true,
+    "baseline_output_sha256": "8eea09a6d85424c774e73fd961ec03b607e37ce74faddd6f27b77cafeaed1549"
+  },
+  {
+    "fixture_id": "rejected-before-published",
+    "baseline_raises": false,
+    "baseline_matches_expected": false,
+    "baseline_output_sha256": "579f874809d826b189e348204a64ff9805fe967d542d4f303ba547800ccb840f"
+  },
+  {
+    "fixture_id": "no-publication",
+    "baseline_raises": true,
+    "baseline_matches_expected": true,
+    "baseline_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "fixture_id": "malformed-then-valid",
+    "baseline_raises": false,
+    "baseline_matches_expected": true,
+    "baseline_output_sha256": "71e8a1114b75db4659d5fc0cab4144fc753da2a5cd509aabb8f7421153c0e92b"
+  },
+  {
+    "fixture_id": "empty-publication",
+    "baseline_raises": true,
+    "baseline_matches_expected": true,
+    "baseline_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

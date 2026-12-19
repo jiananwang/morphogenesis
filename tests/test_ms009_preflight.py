@@ -1,5 +1,5 @@
-import hashlib
 import json
+import hashlib
 from pathlib import Path
 import tempfile
 import unittest
@@ -83,6 +83,23 @@ class MS009PreflightTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 audit(f"Current task {fixture['case_id']}: {fixture['input']}", 'WORKING', 'T2',
                       private_root=private)
+
+    def test_public_material_manifest_preserves_prior_commitments(self):
+        materials = MS009B / 'public-materials'
+        manifest = {}
+        for line in (materials / 'MANIFEST.sha256').read_text().splitlines():
+            digest, name = line.split('  ', 1)
+            manifest[name] = digest
+            self.assertEqual(hashlib.sha256((materials / name).read_bytes()).hexdigest(), digest)
+        old_commitment = {}
+        for line in (materials / 'commitment.json').read_text().splitlines():
+            digest, path = line.split('  ', 1)
+            old_commitment[Path(path).name] = digest
+        self.assertTrue(old_commitment)
+        for name, digest in old_commitment.items():
+            self.assertEqual(manifest[name], digest)
+        public_note = (materials / 'README.md').read_text().lower()
+        self.assertIn('not secret, sealed, blind', public_note)
 
     def test_dispatch_and_prompt_sources_are_syntax_valid(self):
         import py_compile
