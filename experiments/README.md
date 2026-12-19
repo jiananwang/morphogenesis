@@ -1,25 +1,54 @@
 # Initial Experiments — Proposed, Not Yet Run
 
-Use an isolated repository with original or appropriately licensed synthetic examples. No proprietary engineering material is required.
+These experiments test the open hypotheses in the [project README](../README.md), under the [Law](../LAW.md), [Attractor](../ATTRACTOR.md) and [local evolution protocol](../MORPHOGENESIS.md). Use public, appropriately licensed targets and isolated evaluation environments. The thresholds below are pre-specified experimental warning or falsification lines, not measured results or universal guarantees.
 
-## E01 — Evolution of parity cases
+## Experiment index
 
-Create versioned sets of cases for the same small behavioral contract. Include boundaries, invalid inputs, state changes and intentionally hidden defects. Preserve a fixed baseline. Let the proposed protocol inspect the population, propose changes to the case set, execute those cases, interpret discrepancies and record stopping decisions.
+| Experiment | Research surface | Independent challenge |
+| --- | --- | --- |
+| [Exp-01 — Parity dumbbell](exp-01-parity-dumbbell/PLAN.md) | Adversarial case generation, deterministic execution and diff judgment | Blind behavioral mutations after Round 3 |
+| [Exp-02 — Horizontal drift](exp-02-horizontal-drift/PLAN.md) | Structurally homologous components and inherited variation rules | Sealed historical fixes and unpublished injected probes |
 
-Compare against ordinary AI-assisted review and the unchanged baseline. Keep execution settings, task scope and available evidence comparable. Use held-out defects and clean controls that the investigator cannot read in advance. Check whether new cases add useful evidence rather than simply increasing test counts.
+## Hypotheses and falsification lines
 
-## E02 — Horizontal implementation variation
+| Hypothesis | Measurements | Warning or falsification line |
+| --- | --- | --- |
+| H1 — Convergence / capability collapse | Newly validated deterministic rules per round; AI judgment intervention rate across rounds | Intervention rate fails to drop after five rounds, or inherited rules frequently conflict. A falling rate with missed defects is not evidence of convergence. |
+| H2 — Recursion and stopping control | Productive versus zero-gain rounds per node; wake-up condition precision | Exploration exceeds two consecutive zero-gain rounds, or the investigator fabricates a verdict at an ambiguous boundary rather than suspending. |
+| H3 — Verifier reliability / anti-ossification | Detection rate on blind-injected bugs (Exp-01); historical bugfix recall and unpublished-probe detection reported separately (Exp-02) | The existing suite stays green while the full protocol detects fewer than 50% of blind-injected subtle mutations. Missed historical bug classes and defects suppressed as valid variation also count against reliability. |
+| H4 — Cost control | Primary: human minutes per validated real finding and false-positive triage overhead versus the plain-prompt baseline. Secondary: token consumption multiplier versus baseline | Human false-positive triage costs more time than writing tests or reviewing directly for the same scope. Token consumption alone is not a falsification gate. |
 
-Create multiple small implementations of the same contract, including valid alternative styles, intentional behavior violations and potentially useful improvements. Ask the investigator to identify meaningful differences, explain their authority and scope, verify real effects, and propagate only supported findings.
+A productive round adds independently checkable evidence, rules out a material hypothesis, or produces a validated reusable capability; duplicate cases, rephrased explanations and unsupported changes are zero gain. Count AI interventions on adjudication opportunities, including unresolved ones, and report the denominator each round. Count rules only after independent acceptance, excluding proposals and duplicate rules. Report conflicts and invalidations separately; freeze the operational definition of frequent conflict before running.
 
-The most common implementation is not the oracle. The authorized contract and independent tests are the reference for the labeled properties.
+Wake-up precision is the fraction of observed wake-ups whose pre-specified trigger actually occurred. Audit whether each suspended node has a specific, observable condition; report not evaluated when no wake-ups occur. For detection and cost, report raw counts and denominators, disaggregate phases and include clean controls. For H4, measure total human attention (including adjudication and false-positive triage), human minutes per validated real finding, and false-positive triage minutes separately against the plain-prompt baseline. If there are no validated findings, report total human minutes and an undefined per-finding ratio rather than zero. Compare direct manual review or test writing on a matched scope to establish the human-triage warning line. Record input/output tokens as telemetry; report the ratio of total tokens consumed by Morphogenesis to total tokens consumed by the baseline over the same scope, undefined if the baseline consumes zero tokens. Do not use token consumption as a primary stopping or falsification criterion.
 
-## Measurements
+## Experiment discipline and kill switches
 
-Record detection and false positives against held-out labels, independently confirmed novel findings, missed defects, exploration cost and latency, stopping reasons, repeated-error cost, and reproducibility of the inherited checks. Keep model, tool, source and environment versions. Include unknown and not-run results. Do not interpret finding counts alone as defect prevalence or improvement.
+- **Evidence-driven stopping:** Track `consecutive_zero_gain_rounds`. After two consecutive rounds without a new failure class, material evidence or other independently validated information gain, stop normal exploration with `close` on the supported, explicitly scoped conclusion (including `no_signal` where justified). Zero gain does not prove correctness or resolve an unknown contract; unresolved questions must suspend. Record an `exploration_loop` failure trace when claims already covered by recorded evidence are repeated as exploration without new evidence or a justified new probe. Stop the repeated branch; close only if supported, otherwise suspend.
+- **Structural safety bounds:** Exp-01 permits at most 20 newly generated cases per round (including follow-up cases) and two follow-up rounds per diff node over its lifetime. Exp-02 permits at most three rounds per component, including calibration or initial scan, follow-up and post-inheritance re-run. If a bound is reached before a supported conclusion, suspend with a concrete wake-up condition; do not create another node to bypass the bound. An optional, loose `max_tokens` fuse may protect against runaway execution, but must not truncate ordinary reasoning. A triggered fuse forces suspension and a recorded failure trace, not evidence of convergence. Token usage is otherwise telemetry only.
+- **Mandatory suspension:** An ambiguous or under-specified contract boundary, or an external decision that the investigator lacks authority to make, requires `suspend` with a concrete `wake_up_condition`, regardless of zero-gain count. A plausible explanation, majority implementation or passing test does not establish authority.
+- **Append-only honesty:** Within each actual run, `EVOLUTION.jsonl` is an append-only event log. Preserve false positives, missed blind bugs, over-generalized rules, bugs rationalized as variation, exploration loops and exhausted budgets. Corrections and invalidations are new events, not rewrites. `FRONTIER.jsonl` represents current node state.
+- **Baseline control:** Run a plain prompt with the same model, source snapshot, authorized behavioral contract, tools, matched structural round/case opportunities, any pre-registered outer safety fuse and evaluation set. Do not provide the Morphogenesis state machine, laws of investigation, inherited rules or frontier to that control. Keep independent outputs and freeze them before unsealing. Record model/version, prompts, seeds where available, environment, cost and operator interventions; record deviations rather than silently adjusting conditions.
+- **Isolation:** The operator prepares and retains blind labels separately; neither investigator nor baseline may read them during execution. For Exp-02, prefer a historical bugfix window entirely after the tested model's documented knowledge cutoff when feasible, and independently include two to three unpublished human-authored probes regardless of cutoff. Score these two strata separately. Report unknown cutoffs and limitations from possible model exposure to public history. Preserve clean controls and evidence outside the investigator's control.
 
-## Success and failure criteria
+A first traceable local loop is necessary, not sufficient: hard signal, bounded exploration, evidence, selection, stopping decision, and an inherited capability or an explicit reason it cannot yet be mechanized. Do not infer general effectiveness from a single successful case.
 
-The first experiment should demonstrate at least one complete, traceable local loop: hard trigger, bounded exploration, evidence, selection, recorded conclusion, and a reusable check or a justified reason why it cannot yet be mechanized.
+## State format and validation
 
-Failure is informative. A protocol that consumes more resources without generating better evidence, repeatedly closes questions incorrectly, or fails to stop must be revised before expanding scope. Do not claim broad effectiveness from a single successful case.
+The root state files remain empty in this planning branch. Future authorized executions write real records to each run's own `runs/<run-id>/FRONTIER.jsonl` and `EVOLUTION.jsonl`, preserving isolation between arms and keeping held-out labels separate. Use the v0.1 field definitions in these Draft 2020-12 schemas rather than the illustrative field names in the initial architecture note:
+
+- [Frontier schema](schemas/frontier.schema.json): node, target, budget, status and wake-up condition.
+- [Evolution schema](schemas/evolution.schema.json): event, evidence, decision, inheritance, failure and cost. The `reflection` category describes cross-cutting activity, not a seventh architectural primitive.
+- [Validator](schemas/validate_jsonl.py): validates individual UTF-8 JSONL records, including date-time formats, and rejects invalid JSON and blank lines. A zero-byte file is valid. Python 3 and `jsonschema[format]` are required.
+
+From the repository root:
+
+```sh
+python -m pip install 'jsonschema[format]==4.26.0'
+python experiments/schemas/validate_jsonl.py experiments/schemas/frontier.schema.json FRONTIER.jsonl
+python experiments/schemas/validate_jsonl.py experiments/schemas/evolution.schema.json EVOLUTION.jsonl
+```
+
+Exit codes: 0 for valid input, 1 for invalid records, 2 for CLI, schema or I/O errors. Specify `is_failure_trace` explicitly; use a null `failure_category` for ordinary events. Schema defaults are annotations, not automatic field insertion. Use null `wake_up_condition` where no wake-up is needed; suspension requires a non-null trigger. `budget.max_tokens` may be omitted or null to disable the optional loose safety fuse; a non-negative integer configures it. The `cost.tokens_in` and `cost.tokens_out` fields remain required telemetry. The schemas enforce record structure, not cross-record identity, referential integrity, budget arithmetic, append-only history, evidence truth or authorization. Those constraints require run-level checks and independent adjudication.
+
+No experiments, runtime implementation or results are included in this plan.

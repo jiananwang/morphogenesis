@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Morphogenesis Frontier Record v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "node_id", "experiment_id", "track", "direction", "status", "target", "question", "budget", "wake_up_condition", "updated_at"],
+  "properties": {
+    "schema_version": {"const": "0.1"},
+    "node_id": {"$ref": "#/$defs/nodeId"},
+    "parent_node_id": {"anyOf": [{"$ref": "#/$defs/nodeId"}, {"type": "null"}]},
+    "experiment_id": {"type": "string"},
+    "track": {"enum": ["parity_dumbbell", "horizontal_drift"]},
+    "direction": {"enum": ["downward", "upward", "horizontal"]},
+    "status": {"enum": ["open", "suspended", "closed", "transformed", "generalized"]},
+    "target": {
+      "type": "object", "additionalProperties": false,
+      "required": ["repo", "commit_sha", "subject"],
+      "properties": {
+        "repo": {"type": "string", "minLength": 1},
+        "commit_sha": {"type": "string", "pattern": "^[0-9a-fA-F]{7,40}$"},
+        "subject": {"type": "string", "minLength": 1}
+      }
+    },
+    "question": {"type": "string", "minLength": 1},
+    "assumptions": {"type": "array", "items": {"type": "string"}},
+    "budget": {
+      "type": "object", "additionalProperties": false,
+      "required": ["max_rounds", "rounds_used", "max_units", "units_used", "consecutive_zero_gain_rounds"],
+      "properties": {
+        "max_rounds": {"$ref": "#/$defs/nonnegativeInteger"},
+        "rounds_used": {"$ref": "#/$defs/nonnegativeInteger"},
+        "max_units": {"$ref": "#/$defs/nonnegativeInteger"},
+        "units_used": {"$ref": "#/$defs/nonnegativeInteger"},
+        "consecutive_zero_gain_rounds": {"$ref": "#/$defs/nonnegativeInteger"},
+        "max_tokens": {"type": ["integer", "null"], "minimum": 0, "description": "Optional loose runaway-loop safety fuse only; null or omission disables it. Not a normal stopping rule or experimental cost gate."},
+        "tokens_used": {"$ref": "#/$defs/nonnegativeInteger"}
+      }
+    },
+    "wake_up_condition": {"anyOf": [{"$ref": "#/$defs/wakeUp"}, {"type": "null"}]},
+    "last_event_id": {"type": ["string", "null"], "pattern": "^E-[0-9]{6,}$"},
+    "tags": {"type": "array", "items": {"type": "string"}},
+    "updated_at": {"type": "string", "format": "date-time"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "suspended"}}, "required": ["status"]},
+      "then": {"required": ["wake_up_condition"], "properties": {"wake_up_condition": {"$ref": "#/$defs/wakeUp"}}}
+    }
+  ],
+  "$defs": {
+    "nodeId": {"type": "string", "pattern": "^N-[0-9]{4,}$"},
+    "nonnegativeInteger": {"type": "integer", "minimum": 0},
+    "wakeUp": {
+      "type": "object", "additionalProperties": false,
+      "required": ["trigger_type", "condition"],
+      "properties": {
+        "trigger_type": {"enum": ["contract_clarification", "budget_renewal", "assumption_invalidated", "new_evidence_available", "upstream_change"]},
+        "condition": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}
