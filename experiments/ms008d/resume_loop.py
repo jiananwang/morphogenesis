@@ -28,6 +28,17 @@ def visible(data):
     c=(data.get('candidates') or [{}])[0]
     return ''.join(x.get('text','') for x in c.get('content',{}).get('parts',[]) if not x.get('thought'))
 
+def final_disposition(text):
+    m=re.search(r'(?im)^\s*final\s+decision\s*:\s*(CONTINUE|PUBLISH|SUSPEND|DISCARD)\b',text)
+    return m.group(1).upper() if m else 'SUSPEND'
+
+def continuation_fields(text):
+    expected=(re.search(r'(?im)^\s*expected\s+check\s*:\s*(.+)$',text)
+              or re.search(r'(?im)^\s*expected\s+(?:new\s+)?(?:information|verification)[^:]*:\s*(.+)$',text)
+              or re.search(r'(?im)^\s*expected\s+value\s+of\s+another\s+cycle\s*:\s*(.+)$',text))
+    path=re.search(r'(?im)^\s*(?:expected\s+evidence\s+path|existing\s+public\s+evidence\s+path)\s*:\s*`?(experiments/[A-Za-z0-9_./-]+)',text)
+    return (expected.group(1).strip() if expected else None,path.group(1) if path else None)
+
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--approved-cap-jpy',type=int,required=True);args=ap.parse_args()
     if args.approved_cap_jpy!=500:raise SystemExit('Approved cap mismatch; no calls made.')
@@ -43,7 +54,9 @@ def main():
     config={'protocol':'MS008D-v3','protocol_lock_sha256':hashlib.sha256((protocol/'lock.json').read_bytes()).hexdigest(),
         'starting_generate_calls_used':g['generate_calls_used'],'starting_estimated_usd':g['rate_based_estimated_usd'],
         'starting_reserved_usd':g.get('reserved_usd',0),'resume_code_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
-    write_new(run/'resume-config.json',config)
+    cfg_no=1
+    while (run/f'resume-config-{cfg_no:02d}.json').exists():cfg_no+=1
+    write_new(run/f'resume-config-{cfg_no:02d}.json',config)
 
     def gen(role,prompt):
         nonlocal next_index,g
@@ -103,35 +116,41 @@ def main():
         'finish_reason':'MAX_TOKENS','complete':False,'do_not_treat_as_final_proposal':True}
     e1={'task_id':'MS008D-E1','worker':w1,'java_output':java1,'prior_partial_evolution':partial,'incomplete_attempt_record':incomplete}
     evolution_prompt=ctext+'\n\nPUBLIC DEVELOPMENT CORPUS\n'+json.dumps(corpus,ensure_ascii=False)+'\n\nVALID E1 WORKER FEEDBACK AND JAVA OUTPUT\n'+json.dumps({'worker':w1,'java_output':java1},ensure_ascii=False)+'\n\nPRIOR EVOLUTION RESPONSE (INCOMPLETE; DO NOT TREAT AS ACCEPTED)\n'+partial+'\n\nComplete this analysis without repeating prior sections. Return a compact complete candidate decision or no-change result, retain evidence scope and exceptions, and end with `Evolution disposition: CANDIDATE` or `NO_CHANGE`. Keep the visible response concise (target <=2500 tokens); no need to restate corpus.'
-    continuation=gen('e1-evolution-continuation',evolution_prompt)
-    continuation_parts=[continuation]
-    intro_prompt=itext+'\n\nE1 OBSERVATIONS\n'+json.dumps({'worker':w1,'java':java1},ensure_ascii=False)+'\n\nTRUNCATED PRIOR DRAFT\n'+partial+'\n\nCOMPLETE EVOLUTION CONTINUATION\n'+continuation+'\n\nEvaluate the continuation, not the partial draft. End with `Final decision: CONTINUE|PUBLISH|SUSPEND|DISCARD`. For CONTINUE name one existing public evidence path and expected check. Keep response concise.'
-    decision=gen('e1-evolution-introspection',intro_prompt)
-    (run/'evolution/MS008D-E1/cycle-resume').mkdir(parents=True,exist_ok=False)
     ddir=run/'evolution/MS008D-E1/cycle-resume'
-    write_new(ddir/'continuation.json',{'partial_response_status':'MAX_TOKENS','completed_continuation':continuation})
-    write_new(ddir/'introspection.json',{'text':decision})
-    dm=re.search(r'(?im)^\s*final\s+decision\s*:\s*(CONTINUE|PUBLISH|SUSPEND|DISCARD)\b',decision)
-    status=dm.group(1).upper() if dm else 'SUSPEND'
-    write_new(ddir/'disposition.json',{'decision':status,'parser':'Final decision line only'})
-    for depth in range(2,4):
+    if (ddir/'introspection.json').exists():
+        continuation=json.loads((ddir/'continuation.json').read_text())['completed_continuation']
+        decision=json.loads((ddir/'introspection.json').read_text())['text']
+        status=json.loads((ddir/'disposition.json').read_text())['decision']
+    else:
+        continuation=gen('e1-evolution-continuation',evolution_prompt)
+        ddir.mkdir(parents=True,exist_ok=False)
+        write_new(ddir/'continuation.json',{'partial_response_status':'MAX_TOKENS','completed_continuation':continuation})
+        intro_prompt=itext+'\n\nE1 OBSERVATIONS\n'+json.dumps({'worker':w1,'java':java1},ensure_ascii=False)+'\n\nTRUNCATED PRIOR DRAFT\n'+partial+'\n\nCOMPLETE EVOLUTION CONTINUATION\n'+continuation+'\n\nEvaluate the continuation, not the partial draft. End with `Final decision: CONTINUE|PUBLISH|SUSPEND|DISCARD`. For CONTINUE name one existing public evidence path and expected check. Keep response concise.'
+        decision=gen('e1-evolution-introspection',intro_prompt)
+        write_new(ddir/'introspection.json',{'text':decision})
+        status=final_disposition(decision)
+        write_new(ddir/'disposition.json',{'decision':status,'parser':'Final decision line only'})
+    continuation_parts=[continuation]
+    for depth in range(2,3):
         if status!='CONTINUE':break
-        expected=re.search(r'(?im)^\s*expected\s+(?:new\s+)?(?:information|verification)[^:]*:\s*(.+)$',decision)
-        ep=re.search(r'(?im)^\s*expected\s+evidence\s+path\s*:\s*(experiments/[A-Za-z0-9_./-]+)',decision)
-        if not expected or not ep:raise RuntimeError('CONTINUE lacked expected verifiable information/path; suspend')
-        ref=ep.group(1)
+        expected_text,ref=continuation_fields(decision)
+        if not expected_text or not ref:raise RuntimeError('CONTINUE lacked expected verifiable information/path; suspend')
         if ref.startswith(('experiments/ms008b/','experiments/ms008c/')) or not (REPO/ref).is_file():raise RuntimeError('CONTINUE evidence path unavailable or reserved')
         evidence=(REPO/ref).read_text(errors='replace')
-        next_prompt=ctext+'\n\nPUBLIC CORPUS\n'+json.dumps(corpus,ensure_ascii=False)+'\n\nE1 WORKER/JAVA RECORD\n'+json.dumps({'worker':w1,'java':java1},ensure_ascii=False)+'\n\nPRIOR EVOLUTION AND INTROSPECTION\n'+json.dumps({'proposal':'\n\n'.join(continuation_parts),'decision':decision},ensure_ascii=False)+'\n\nREQUESTED NEW CHECK\n'+expected.group(1)+'\n\nRETRIEVED EVIDENCE '+ref+'\n'+evidence[:20000]+'\n\nReassess only the requested check, then give a compact disposition and candidate delta. Do not reprint the prior record.'
+        nextdir=run/f'evolution/MS008D-E1/cycle-{depth}';nextdir.mkdir(parents=True,exist_ok=False)
+        retrieval={'path':ref,'sha256':hashlib.sha256((REPO/ref).read_bytes()).hexdigest(),'text':evidence}
+        write_new(nextdir/'retrieved-evidence.json',retrieval)
+        remaining_calls=MAX_CALLS-g['generate_calls_used']
+        next_prompt=ctext+'\n\nPUBLIC CORPUS\n'+json.dumps(corpus,ensure_ascii=False)+'\n\nE1 WORKER/JAVA RECORD\n'+json.dumps({'worker':w1,'java':java1},ensure_ascii=False)+'\n\nPRIOR EVOLUTION AND INTROSPECTION\n'+json.dumps({'proposal':'\n\n'.join(continuation_parts),'decision':decision},ensure_ascii=False)+'\n\nREQUESTED NEW CHECK\n'+expected_text+'\n\nRETRIEVED EVIDENCE '+ref+'\n'+evidence[:20000]+'\n\nRESOURCE STATUS\n'+json.dumps({'generation_attempts_remaining_before_this_cycle':remaining_calls,'this_cycle_calls':2,'after_this_cycle_calls':remaining_calls-2,'fresh_E2_boundary_calls_reserved':4,'total_rate_fuse_usd':FUSE_USD,'estimated_spend_usd':g['rate_based_estimated_usd'],'open_reservations_usd':g.get('reserved_usd',0)},ensure_ascii=False)+'\n\nReassess only the requested check, then give a compact disposition and candidate delta. Do not reprint the prior record. If more cycles would prevent the frozen E2 feedback boundary from completing within the cap, use PUBLISH, DISCARD, or SUSPEND rather than CONTINUE.'
         continuation=gen(f'e1-evolution-cycle-{depth}',next_prompt)
         continuation_parts.append(continuation)
-        decision=gen(f'e1-introspection-cycle-{depth}',itext+'\n\nPrior evidence and operation\n'+json.dumps({'worker':w1,'java':java1,'proposal':continuation},ensure_ascii=False)+'\n\nAssess the new cycle; end with Final decision: CONTINUE|PUBLISH|SUSPEND|DISCARD. If CONTINUE, name expected verification and an existing public path.')
-        nextdir=run/f'evolution/MS008D-E1/cycle-{depth}';nextdir.mkdir(parents=True,exist_ok=False)
+        decision=gen(f'e1-introspection-cycle-{depth}',itext+'\n\nPrior evidence and operation\n'+json.dumps({'worker':w1,'java':java1,'proposal':continuation},ensure_ascii=False)+'\n\nResource status: '+str(MAX_CALLS-g['generate_calls_used'])+' generation attempts remain after this response; four are required for E2. End with Final decision: CONTINUE|PUBLISH|SUSPEND|DISCARD. If CONTINUE, name expected verification and an existing public path.')
         write_new(nextdir/'proposal.json',{'text':continuation});write_new(nextdir/'introspection.json',{'text':decision})
-        dm=re.search(r'(?im)^\s*final\s+decision\s*:\s*(CONTINUE|PUBLISH|SUSPEND|DISCARD)\b',decision)
-        status=dm.group(1).upper() if dm else 'SUSPEND'
+        status=final_disposition(decision)
         write_new(nextdir/'disposition.json',{'decision':status,'cycle':depth})
-    if status=='CONTINUE':raise RuntimeError('E1 requested continuation beyond three bounded cycles; stop and preserve state')
+    if status=='CONTINUE':
+        write_new(run/'evolution/MS008D-E1/resource-stop.json',{'decision':'SUSPEND_RESOURCE_LIMIT','reason':'A third E1 cycle would consume the generation calls reserved for the fresh E2 boundary. The requested E1 check and two bounded cycles are preserved.','generation_calls_remaining':MAX_CALLS-g['generate_calls_used']})
+        raise RuntimeError('E1 requested another cycle, but remaining global call budget is reserved for the fresh E2 boundary')
     active=''
     if status=='SUSPEND':raise RuntimeError('E1 introspection suspended; preserve state and stop')
     if status=='PUBLISH':
@@ -177,18 +196,18 @@ def main():
     dm2=re.search(r'(?im)^\s*final\s+decision\s*:\s*(CONTINUE|PUBLISH|SUSPEND|DISCARD)\b',intro2)
     status2=dm2.group(1).upper() if dm2 else 'SUSPEND'
     if status2=='CONTINUE':
-        expected2=re.search(r'(?im)^\s*expected\s+(?:new\s+)?(?:information|verification)[^:]*:\s*(.+)$',intro2)
-        ep2=re.search(r'(?im)^\s*expected\s+evidence\s+path\s*:\s*(experiments/[A-Za-z0-9_./-]+)',intro2)
-        if not expected2 or not ep2 or ep2.group(1).startswith(('experiments/ms008b/','experiments/ms008c/')) or not (REPO/ep2.group(1)).is_file():
+        expected2,ref2=continuation_fields(intro2)
+        if g['generate_calls_used']+2>MAX_CALLS or not expected2 or not ref2 or ref2.startswith(('experiments/ms008b/','experiments/ms008c/')) or not (REPO/ref2).is_file():
             status2='SUSPEND'
         else:
-            ref2=ep2.group(1);ev2=(REPO/ref2).read_text(errors='replace')
-            evo3=gen('e2-evolution-cycle-2',ctext+'\n\nCORPUS\n'+json.dumps(corpus,ensure_ascii=False)+'\n\nE1/E2 FEEDBACK\n'+json.dumps(feedback,ensure_ascii=False)+'\n\nPRIOR E2 EVOLUTION\n'+evo2+'\n\nREQUESTED CHECK\n'+expected2.group(1)+'\n\nEVIDENCE '+ref2+'\n'+ev2[:20000]+'\n\nReturn only findings about this check and candidate delta, compactly.')
+            ev2=(REPO/ref2).read_text(errors='replace')
+            evo3=gen('e2-evolution-cycle-2',ctext+'\n\nCORPUS\n'+json.dumps(corpus,ensure_ascii=False)+'\n\nE1/E2 FEEDBACK\n'+json.dumps(feedback,ensure_ascii=False)+'\n\nPRIOR E2 EVOLUTION\n'+evo2+'\n\nREQUESTED CHECK\n'+expected2+'\n\nEVIDENCE '+ref2+'\n'+ev2[:20000]+'\n\nReturn only findings about this check and candidate delta, compactly.')
             intro3=gen('e2-introspection-cycle-2',itext+'\n\nPrior E2 introspection\n'+intro2+'\n\nNew evidence and evolution check\n'+evo3+'\n\nEnd with Final decision: CONTINUE|PUBLISH|SUSPEND|DISCARD.')
             evo2+='\n\nRecursive check:\n'+evo3;intro2+='\n\nRecursive introspection:\n'+intro3
             dm3=re.search(r'(?im)^\s*final\s+decision\s*:\s*(CONTINUE|PUBLISH|SUSPEND|DISCARD)\b',intro3)
             status2=dm3.group(1).upper() if dm3 else 'SUSPEND'
     write_new(run/'evolution/MS008D-E2-result.json',{'proposal':evo2,'introspection':intro2,'decision':status2,
+        'suspension_reason':'Insufficient global generation-call capacity for another complete E2 evolution/introspection cycle.' if status2=='SUSPEND' and 'CONTINUE' in intro2 else None,
         'post_cycle_action':'STOP after at most one further E2 cycle in this continuation; any additional cycle is subject to the hard global call cap.'})
     write_new(run/'resume-completion.json',{'feedback_boundaries_completed':1+(1 if w2 else 0),'generation_requests_this_resume':len(ledger['calls']),'rate_based_estimated_usd_this_resume':sum(x['rate_based_estimated_usd'] for x in ledger['calls']),'cumulative_estimated_usd':g['rate_based_estimated_usd'],'reserved_usd_unknown_completion':g.get('reserved_usd',0),'actual_billed_cost':'UNKNOWN','human_attention':'UNKNOWN','interpretation':'Exploratory only; inspect dispositions and do not claim causality or independent evaluation.'})
     print('Resume calls complete; cumulative estimated JPY',round(g['rate_based_estimated_usd']*FX,2),'reserved JPY',round(g.get('reserved_usd',0)*FX,2),'actual billing UNKNOWN')

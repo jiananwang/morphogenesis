@@ -34,12 +34,12 @@
       "evidence": "runs/20261219T100915Z-v2/attempt-summary.json"
     }
   ],
-  "generate_calls_used": 8,
-  "rate_based_estimated_usd": 0.40590000000000004,
-  "rate_based_estimated_jpy": 81.18,
+  "generate_calls_used": 10,
+  "rate_based_estimated_usd": 0.5332515,
+  "rate_based_estimated_jpy": 106.6503,
   "actual_billed_cost": "UNKNOWN",
   "human_attention": "UNKNOWN",
   "latest_run_id": "20261219T100915Z-v2",
-  "reserved_usd": 0.1100805,
-  "reserved_jpy": 22.016099999999998
+  "reserved_usd": 0.11008050000000008,
+  "reserved_jpy": 22.016100000000016
 }

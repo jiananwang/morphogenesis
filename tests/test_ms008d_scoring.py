@@ -4,6 +4,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'experiments/ms008d'))
 import audit_scoring as audit
+import resume_loop
 
 class AdapterAwareScoringTests(unittest.TestCase):
     def test_reordered_columns_map_by_header(self):
@@ -52,5 +53,12 @@ class AdapterAwareScoringTests(unittest.TestCase):
         self.assertEqual(cfg['max_output_tokens_per_generation_request'],55000)
         self.assertEqual(cfg['approved_total_jpy'],500)
         self.assertEqual(cfg['rate_based_fuse_jpy'],400)
+
+    def test_continuation_decision_formats(self):
+        text='''Expected value of another cycle: High.\nExisting public evidence path: `experiments/ms007c/gemini-resume/runs/0001/java/raw.jsonl`\nExpected check: Compare N1 escaped input and exception with E1-1.\nFinal decision: CONTINUE'''
+        self.assertEqual(resume_loop.final_disposition(text),'CONTINUE')
+        expected,path=resume_loop.continuation_fields(text)
+        self.assertEqual(expected,'Compare N1 escaped input and exception with E1-1.')
+        self.assertEqual(path,'experiments/ms007c/gemini-resume/runs/0001/java/raw.jsonl')
 
 if __name__=='__main__':unittest.main()
