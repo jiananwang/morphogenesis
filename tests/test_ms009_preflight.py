@@ -56,7 +56,7 @@ class MS009PreflightTests(unittest.TestCase):
         self.assertIn("no request sent", code)
         self.assertIn("automatic_retry", code)
 
-    def test_approved_budget_has_scoped_executor_attestation(self):
+    def test_approved_budget_retains_attestation_and_suspends_after_incomplete_call(self):
         approval = json.loads((MS009B / 'OWNER_APPROVAL.json').read_text())
         self.assertEqual(approval['approved_total_cap_jpy'], 1600)
         self.assertEqual(approval['approved_rate_fuse_jpy'], 1280)
@@ -64,7 +64,8 @@ class MS009PreflightTests(unittest.TestCase):
         self.assertEqual(approval['maximum_output_tokens_per_request'], 55000)
         self.assertEqual(approval['approved_model_alias'], 'gemini-helium')
         self.assertEqual(approval['reasoning'], 'HIGH')
-        self.assertEqual(approval['activation_status'], 'READY')
+        self.assertEqual(approval['activation_status'], 'SUSPENDED_AFTER_INCOMPLETE_REQUEST')
+        self.assertIn('HTTP 503', approval['suspension_reason'])
         attestation = approval['candidate_executor_attestation']
         for field in ('filesystem_isolated', 'network_disabled', 'credentials_absent',
                       'private_evaluation_absent'):

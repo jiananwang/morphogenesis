@@ -1,0 +1,32 @@
+{
+  "approved_total_cap_jpy": 1600,
+  "rate_fuse_jpy": 1280,
+  "planning_fx_jpy_per_usd": 200,
+  "generation_calls_used": 1,
+  "input_tokens_reserved": 147655,
+  "output_tokens_reserved": 55000,
+  "estimated_usd": 0.0,
+  "reserved_usd": 0.6339825,
+  "actual_billed_cost": "UNKNOWN",
+  "calls": [
+    {
+      "call_id": "01-evolution-initial",
+      "arm": "PROCESS",
+      "role": "evolution-initial",
+      "status": "RESERVED",
+      "actual_billed_cost": "UNKNOWN"
+    }
+  ],
+  "arms": {
+    "A": {
+      "calls": 0,
+      "input_tokens_reserved": 0,
+      "output_tokens_reserved": 0
+    },
+    "B": {
+      "calls": 1,
+      "input_tokens_reserved": 147655,
+      "output_tokens_reserved": 55000
+    }
+  }
+}

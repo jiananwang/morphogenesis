@@ -1,0 +1,33 @@
+test_c1_c3_case_level_comparison_is_exact (test_ms008a.MS008ARegressionTests.test_c1_c3_case_level_comparison_is_exact) ... ok
+test_evidence_reconstruction_and_denominators (test_ms008a.MS008ARegressionTests.test_evidence_reconstruction_and_denominators) ... ok
+test_historical_artifacts_immutable_by_manifest (test_ms008a.MS008ARegressionTests.test_historical_artifacts_immutable_by_manifest) ... ok
+test_historical_scores_reconcile (test_ms008a.MS008ARegressionTests.test_historical_scores_reconcile) ... ok
+test_knowledge_ids_unique_and_source_exists (test_ms008a.MS008ARegressionTests.test_knowledge_ids_unique_and_source_exists) ... ok
+test_metrics_boundaries_and_zero_denominators (test_ms008a.MS008ARegressionTests.test_metrics_boundaries_and_zero_denominators) ... ok
+test_mutation_traceability (test_ms008a.MS008ARegressionTests.test_mutation_traceability) ... ok
+test_no_holdout_answers_in_prepared_protocol (test_ms008a.MS008ARegressionTests.test_no_holdout_answers_in_prepared_protocol) ... ok
+test_unknown_not_scored_correct_or_zero (test_ms008a.MS008ARegressionTests.test_unknown_not_scored_correct_or_zero) ... ok
+test_all_ms007c_predictions_and_reviews_audited (test_ms008d_scoring.AdapterAwareScoringTests.test_all_ms007c_predictions_and_reviews_audited) ... ok
+test_continuation_decision_formats (test_ms008d_scoring.AdapterAwareScoringTests.test_continuation_decision_formats) ... ok
+test_duplicate_adapter_headers_rejected (test_ms008d_scoring.AdapterAwareScoringTests.test_duplicate_adapter_headers_rejected) ... ok
+test_feedback_corpus_evidence_digests (test_ms008d_scoring.AdapterAwareScoringTests.test_feedback_corpus_evidence_digests) ... ok
+test_incomplete_adapter_mapping_rejected (test_ms008d_scoring.AdapterAwareScoringTests.test_incomplete_adapter_mapping_rejected) ... ok
+test_ms007c_arm_b_additive_correction (test_ms008d_scoring.AdapterAwareScoringTests.test_ms007c_arm_b_additive_correction) ... ok
+test_protocol_v3_lock_and_budget_amendment (test_ms008d_scoring.AdapterAwareScoringTests.test_protocol_v3_lock_and_budget_amendment) ... ok
+test_reordered_columns_map_by_header (test_ms008d_scoring.AdapterAwareScoringTests.test_reordered_columns_map_by_header) ... ok
+test_worker_payload_extracts_only_declared_entries (test_ms008d_scoring.AdapterAwareScoringTests.test_worker_payload_extracts_only_declared_entries) ... ok
+test_worker_payload_rejects_unstructured_proposal (test_ms008d_scoring.AdapterAwareScoringTests.test_worker_payload_rejects_unstructured_proposal) ... ok
+test_approved_budget_retains_attestation_and_suspends_after_incomplete_call (test_ms009_preflight.MS009PreflightTests.test_approved_budget_retains_attestation_and_suspends_after_incomplete_call) ... ok
+test_baseline_freeze_points_to_requested_start (test_ms009_preflight.MS009PreflightTests.test_baseline_freeze_points_to_requested_start) ... ok
+test_dispatch_and_prompt_sources_are_syntax_valid (test_ms009_preflight.MS009PreflightTests.test_dispatch_and_prompt_sources_are_syntax_valid) ... ok
+test_dispatch_fails_closed_without_owner_approval (test_ms009_preflight.MS009PreflightTests.test_dispatch_fails_closed_without_owner_approval) ... ok
+test_evidence_packet_is_hashed_and_contains_no_future_fixture_ids (test_ms009_preflight.MS009PreflightTests.test_evidence_packet_is_hashed_and_contains_no_future_fixture_ids) ... ok
+test_historical_source_inventory_excludes_reserved_material (test_ms009_preflight.MS009PreflightTests.test_historical_source_inventory_excludes_reserved_material) ... ok
+test_prompt_audit_rejects_private_fixture_and_allows_task_scoped_worker (test_ms009_preflight.MS009PreflightTests.test_prompt_audit_rejects_private_fixture_and_allows_task_scoped_worker) ... ok
+test_public_material_manifest_preserves_prior_commitments (test_ms009_preflight.MS009PreflightTests.test_public_material_manifest_preserves_prior_commitments) ... ok
+test_resource_envelope_math_and_full_output_no_retry (test_ms009_preflight.MS009PreflightTests.test_resource_envelope_math_and_full_output_no_retry) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 1.166s
+
+OK

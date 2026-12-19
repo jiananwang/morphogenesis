@@ -1,0 +1,23 @@
+{
+  "run_id": "20261219T204214Z",
+  "role": "EVOLUTION",
+  "task_inputs_included": false,
+  "expected_c0_included": false,
+  "mechanism_evaluation_answers_included": false,
+  "baseline_commit": "3c610e94952913e8b773488326fa879c6c53b9ff",
+  "source_files": [
+    "experiments/ms009b/prompts/evolution-initial.md",
+    "LAW.md",
+    "ATTRACTOR.md",
+    "MORPHOGENESIS.md",
+    "experiments/ms009a/protocol.md",
+    "experiments/ms009a/history_synthesis.md",
+    "experiments/ms009a/evidence_packet.json",
+    "experiments/ms008d/resume_loop.py",
+    "experiments/ms008d/execute_loop.py"
+  ],
+  "prompt_file": "prompts/evolution-initial.txt",
+  "prompt_sha256": "97d8843650e2e21cfc1faf937eb58b44225d2940b0b4ff6fd308f0c923a9d229",
+  "characters": 506067,
+  "model_requests_made": 0
+}
