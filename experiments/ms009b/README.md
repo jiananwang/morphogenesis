@@ -10,4 +10,6 @@ The MS009A freeze records an opaque commitment to non-public evaluation material
 
 The current managed environment cannot certify the required candidate sandbox: Bubblewrap network namespace setup failed, Landlock returned ENOSYS, and Docker access is denied. Do not run Development output until a suitable execution sandbox is available. See `experiments/ms009a/environment-preflight.json`.
 
+Use [`EXECUTOR_SETUP.md`](EXECUTOR_SETUP.md) for the concrete isolated-executor requirements and a ready-to-send administrator request.
+
 No independent external evaluator is appointed. The Codex custodian performs frozen mechanical evaluation and remains aware of all private evaluator data. This is a role-separated exploratory pilot, not an independent blind audit or causal validation.
