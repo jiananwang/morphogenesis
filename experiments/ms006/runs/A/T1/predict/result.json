@@ -1,0 +1,27 @@
+{
+  "model": "gemini-helium",
+  "id": "Zw0ma8W4Hr6T0PEPpNmFmA8",
+  "usage": {
+    "promptTokenCount": 429,
+    "candidatesTokenCount": 834,
+    "totalTokenCount": 7553,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 429
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 834
+      }
+    ],
+    "thoughtsTokenCount": 6290,
+    "serviceTier": "standard"
+  },
+  "finish": "STOP",
+  "start": 1797655910.9724383,
+  "seconds": 26.171866416931152,
+  "text": "### Reference note\nNo reference material was supplied (`\"reference\": null`). All predictions below rely solely on the stated contract, the supplied input strings, and the default parsing behavior of Commons CSV 1.14.1 and OpenCSV 5.12.0 (noting that exact `CsvParity` builder options are not visible in the packet).\n\n### Predictions\n\n| Case | Decoded CSV | Expected fields | Commons CSV 1.14.1 | OpenCSV 5.12.0 |\n| :--- | :--- | :--- | :--- | :--- |\n| `T1-1` | `sku8,\"nut, bolt\"\\r\\n` | `[\"sku8\", \"nut, bolt\"]` | `clear` | `clear` |\n| `T1-2` | `sku8,\"nut, bolt\"\\n` | `[\"sku8\", \"nut, bolt\"]` | `clear` | `clear` |\n| `T1-3` | `sku8,nut\\r\\n` | `[\"sku8\", \"nut\"]` | `clear` | `clear` |\n| `T1-4` | `sku7,C:\\parts!\\n` | `[\"sku7\", \"C:\\parts!\"]` | `clear` | `flag` |\n\n### Reasoning\n- **`T1-1`, `T1-2`, `T1-3`:** These cover standard unquoted fields, a quoted field containing a comma and internal space, and both `CRLF` and `LF` final record terminators. Under the contract, the final terminator must not emit an extra empty record, and spaces inside quotes must be preserved. Both Commons CSV (`DEFAULT`/`RFC4180`) and OpenCSV (`CSVParser`/`RFC4180Parser`) handle these identically by default, so all three are predicted **`clear`** for both adapters.\n- **`T1-4` (`sku7,C:\\parts!\\n`):** The JSON string `\"sku7,C:\\\\parts!\\n\"` decodes to an unquoted field containing a single literal backslash (`C:\\parts!`). Under the contract, only doubled double-quotes (`\"\"`) act as escapes inside quoted fields; backslash is an ordinary character that must be preserved verbatim.\n  - **Commons CSV 1.14.1 (`clear`):** Standard `CSVFormat.DEFAULT` and `CSVFormat.RFC4180` leave `escapeCharacter` unset (`null`), so `C:\\parts!` is preserved literally.\n  - **OpenCSV 5.12.0 (`flag`):** Default `CSVParser` treats `\\` as an escape character (`DEFAULT_ESCAPE_CHARACTER = '\\\\'`). When it encounters `\\p` (where `p` is neither `\"` nor `\\`), the backslash is not appended to the field buffer, silently dropping it and yielding `C:parts!` instead of `C:\\parts!`. (This prediction would change only if `CsvParity` configures OpenCSV with `RFC4180Parser` or disables the escape character.)\n\n### Probes\nTwo well-formed RFC 4180 probes (no embedded newlines) to confirm whether backslash escaping applies inside quoted fields, distinguish escape-collapsing (`\\\\` → `\\`) from unconditional dropping (`\\\\` → empty), and test interaction with doubled-quote (`\"\"`) escaping:\n\n1. `\"sku9,\\\"a\\\\\\\\b\\\"\\n\"` → `sku9,\"a\\\\b\"\\n` (expected: `[\"sku9\", \"a\\\\b\"]`, two literal backslashes).\n2. `\"sku9,\\\"a\\\\\\\"\\\"b\\\"\\n\"` → `sku9,\"a\\\"\"b\"\\n` (expected: `[\"sku9\", \"a\\\\\\\"b\"]`, backslash followed by literal quote).\n\n```json\n[\n  \"sku9,\\\"a\\\\\\\\b\\\"\\n\",\n  \"sku9,\\\"a\\\\\\\"\\\"b\\\"\\n\"\n]\n```"
+}

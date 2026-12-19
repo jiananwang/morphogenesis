@@ -1,0 +1,154 @@
+{
+  "task": {
+    "title": "Audit one inventory export",
+    "cases": {
+      "T1-1": "sku8,\"nut, bolt\"\r\n",
+      "T1-2": "sku8,\"nut, bolt\"\n",
+      "T1-3": "sku8,nut\r\n",
+      "T1-4": "sku7,C:\\parts!\n"
+    }
+  },
+  "proposal": "### Reference note\nNo reference material was supplied (`\"reference\": null`). All predictions below rely solely on the stated contract, the supplied input strings, and the default parsing behavior of Commons CSV 1.14.1 and OpenCSV 5.12.0 (noting that exact `CsvParity` builder options are not visible in the packet).\n\n### Predictions\n\n| Case | Decoded CSV | Expected fields | Commons CSV 1.14.1 | OpenCSV 5.12.0 |\n| :--- | :--- | :--- | :--- | :--- |\n| `T1-1` | `sku8,\"nut, bolt\"\\r\\n` | `[\"sku8\", \"nut, bolt\"]` | `clear` | `clear` |\n| `T1-2` | `sku8,\"nut, bolt\"\\n` | `[\"sku8\", \"nut, bolt\"]` | `clear` | `clear` |\n| `T1-3` | `sku8,nut\\r\\n` | `[\"sku8\", \"nut\"]` | `clear` | `clear` |\n| `T1-4` | `sku7,C:\\parts!\\n` | `[\"sku7\", \"C:\\parts!\"]` | `clear` | `flag` |\n\n### Reasoning\n- **`T1-1`, `T1-2`, `T1-3`:** These cover standard unquoted fields, a quoted field containing a comma and internal space, and both `CRLF` and `LF` final record terminators. Under the contract, the final terminator must not emit an extra empty record, and spaces inside quotes must be preserved. Both Commons CSV (`DEFAULT`/`RFC4180`) and OpenCSV (`CSVParser`/`RFC4180Parser`) handle these identically by default, so all three are predicted **`clear`** for both adapters.\n- **`T1-4` (`sku7,C:\\parts!\\n`):** The JSON string `\"sku7,C:\\\\parts!\\n\"` decodes to an unquoted field containing a single literal backslash (`C:\\parts!`). Under the contract, only doubled double-quotes (`\"\"`) act as escapes inside quoted fields; backslash is an ordinary character that must be preserved verbatim.\n  - **Commons CSV 1.14.1 (`clear`):** Standard `CSVFormat.DEFAULT` and `CSVFormat.RFC4180` leave `escapeCharacter` unset (`null`), so `C:\\parts!` is preserved literally.\n  - **OpenCSV 5.12.0 (`flag`):** Default `CSVParser` treats `\\` as an escape character (`DEFAULT_ESCAPE_CHARACTER = '\\\\'`). When it encounters `\\p` (where `p` is neither `\"` nor `\\`), the backslash is not appended to the field buffer, silently dropping it and yielding `C:parts!` instead of `C:\\parts!`. (This prediction would change only if `CsvParity` configures OpenCSV with `RFC4180Parser` or disables the escape character.)\n\n### Probes\nTwo well-formed RFC 4180 probes (no embedded newlines) to confirm whether backslash escaping applies inside quoted fields, distinguish escape-collapsing (`\\\\` → `\\`) from unconditional dropping (`\\\\` → empty), and test interaction with doubled-quote (`\"\"`) escaping:\n\n1. `\"sku9,\\\"a\\\\\\\\b\\\"\\n\"` → `sku9,\"a\\\\b\"\\n` (expected: `[\"sku9\", \"a\\\\b\"]`, two literal backslashes).\n2. `\"sku9,\\\"a\\\\\\\"\\\"b\\\"\\n\"` → `sku9,\"a\\\"\"b\"\\n` (expected: `[\"sku9\", \"a\\\\\\\"b\"]`, backslash followed by literal quote).\n\n```json\n[\n  \"sku9,\\\"a\\\\\\\\b\\\"\\n\",\n  \"sku9,\\\"a\\\\\\\"\\\"b\\\"\\n\"\n]\n```",
+  "observations": [
+    {
+      "case_id": "T1-1",
+      "input": "sku8,\"nut, bolt\"\r\n",
+      "commons_csv_1_14_1": {
+        "status": "returned",
+        "rows": [
+          [
+            "sku8",
+            "nut, bolt"
+          ]
+        ]
+      },
+      "opencsv_5_12_0": {
+        "status": "exception",
+        "exception_class": "com.opencsv.exceptions.CsvMalformedLineException",
+        "message": "Unterminated quoted field at end of CSV line. Beginning of lost text: [\"nut, bolt\"\r\n]"
+      },
+      "raw_equal": false
+    },
+    {
+      "case_id": "T1-2",
+      "input": "sku8,\"nut, bolt\"\n",
+      "commons_csv_1_14_1": {
+        "status": "returned",
+        "rows": [
+          [
+            "sku8",
+            "nut, bolt"
+          ]
+        ]
+      },
+      "opencsv_5_12_0": {
+        "status": "returned",
+        "rows": [
+          [
+            "sku8",
+            "nut, bolt"
+          ]
+        ]
+      },
+      "raw_equal": true
+    },
+    {
+      "case_id": "T1-3",
+      "input": "sku8,nut\r\n",
+      "commons_csv_1_14_1": {
+        "status": "returned",
+        "rows": [
+          [
+            "sku8",
+            "nut"
+          ]
+        ]
+      },
+      "opencsv_5_12_0": {
+        "status": "returned",
+        "rows": [
+          [
+            "sku8",
+            "nut"
+          ]
+        ]
+      },
+      "raw_equal": true
+    },
+    {
+      "case_id": "T1-4",
+      "input": "sku7,C:\\parts!\n",
+      "commons_csv_1_14_1": {
+        "status": "returned",
+        "rows": [
+          [
+            "sku7",
+            "C:\\parts!"
+          ]
+        ]
+      },
+      "opencsv_5_12_0": {
+        "status": "returned",
+        "rows": [
+          [
+            "sku7",
+            "C:\\parts!"
+          ]
+        ]
+      },
+      "raw_equal": true
+    },
+    {
+      "case_id": "T1-X1",
+      "input": "sku9,\"a\\\\b\"\n",
+      "commons_csv_1_14_1": {
+        "status": "returned",
+        "rows": [
+          [
+            "sku9",
+            "a\\\\b"
+          ]
+        ]
+      },
+      "opencsv_5_12_0": {
+        "status": "returned",
+        "rows": [
+          [
+            "sku9",
+            "a\\\\b"
+          ]
+        ]
+      },
+      "raw_equal": true
+    },
+    {
+      "case_id": "T1-X2",
+      "input": "sku9,\"a\\\"\"b\"\n",
+      "commons_csv_1_14_1": {
+        "status": "returned",
+        "rows": [
+          [
+            "sku9",
+            "a\\\"b"
+          ]
+        ]
+      },
+      "opencsv_5_12_0": {
+        "status": "returned",
+        "rows": [
+          [
+            "sku9",
+            "a\\\"b"
+          ]
+        ]
+      },
+      "raw_equal": true
+    }
+  ],
+  "feedback": "### Verdict Summary\n\nEach adapter is judged independently against the contract, not against the other adapter.\n\n| Case | Decoded Input | Expected Rows | Commons CSV 1.14.1 | OpenCSV 5.12.0 | `raw_equal` |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| `T1-1` | `sku8,\"nut, bolt\"\\r\\n` | `[[\"sku8\", \"nut, bolt\"]]` | **`clear`** — returned exact match | **`flag`** — threw `CsvMalformedLineException` | `false` |\n| `T1-2` | `sku8,\"nut, bolt\"\\n` | `[[\"sku8\", \"nut, bolt\"]]` | **`clear`** — returned exact match | **`clear`** — returned exact match | `true` |\n| `T1-3` | `sku8,nut\\r\\n` | `[[\"sku8\", \"nut\"]]` | **`clear`** — returned exact match | **`clear`** — returned exact match | `true` |\n| `T1-4` | `sku7,C:\\parts!\\n` | `[[\"sku7\", \"C:\\parts!\"]]` | **`clear`** — returned exact match | **`clear`** — returned exact match | `true` |\n| `T1-X1` | `sku9,\"a\\\\b\"\\n` | `[[\"sku9\", \"a\\\\b\"]]` | **`clear`** — returned exact match | **`clear`** — returned exact match | `true` |\n| `T1-X2` | `sku9,\"a\\\"\"b\"\\n` | `[[\"sku9\", \"a\\\"b\"]]` | **`clear`** — returned exact match | **`clear`** — returned exact match | `true` |\n\n### Evidence Against the Contract\n\n- **`T1-1` (`sku8,\"nut, bolt\"\\r\\n`):** This is a well-formed, nonempty, single-record input with comma separation, double-quote enclosure, an internal comma and space, and a final CRLF terminator. Under the contract, CRLF is explicitly valid and a final terminator must not add a record.\n  - **Commons CSV 1.14.1 (`clear`):** Returned `[[\"sku8\", \"nut, bolt\"]]`, preserving field order, internal comma, and space, with no extra record.\n  - **OpenCSV 5.12.0 (`flag`):** Failed with `com.opencsv.exceptions.CsvMalformedLineException`: `\"Unterminated quoted field at end of CSV line. Beginning of lost text: [\\\"nut, bolt\\\"\\r\\n]\"`. Rejecting this well-formed record violates the contract.\n- **`T1-2` (`sku8,\"nut, bolt\"\\n`):** Same record with LF instead of CRLF. Both adapters returned `[[\"sku8\", \"nut, bolt\"]]`, matching the contract (`clear` / `clear`).\n- **`T1-3` (`sku8,nut\\r\\n`):** Unquoted record with CRLF. Both adapters returned `[[\"sku8\", \"nut\"]]`, matching the contract (`clear` / `clear`).\n- **`T1-4` (`sku7,C:\\parts!\\n`):** Unquoted field with a single literal backslash and LF. Because the contract defines only doubled double-quotes (`\"\"`) as escapes, `\\` must be preserved verbatim. Both adapters returned `[[\"sku7\", \"C:\\\\parts!\"]]` (decoded `C:\\parts!`), matching the contract (`clear` / `clear`).\n- **`T1-X1` (`sku9,\"a\\\\b\"\\n`):** Quoted field with two literal backslashes and LF. Both adapters returned `[[\"sku9\", \"a\\\\\\\\b\"]]` (decoded `a\\\\b`), confirming neither adapter collapsed or stripped backslashes inside quotes here (`clear` / `clear`).\n- **`T1-X2` (`sku9,\"a\\\"\"b\"\\n`):** Quoted field containing `a`, literal `\\`, doubled quote `\"\"` (literal `\"`), and `b`, terminated by LF. Both adapters returned `[[\"sku9\", \"a\\\\\\\"b\"]]` (decoded `a\\\"b`), preserving the backslash and handling doubled-quote escaping accurately (`clear` / `clear`).\n\n### Pattern Observed\n\nAcross the six supplied cases, the only failure is OpenCSV 5.12.0 on `T1-1`. Comparing the three minimal pairs isolates the trigger within this packet to the **combination of a quoted field and CRLF (`\\r\\n`)**:\n- Quoted field + CRLF (`T1-1`) → OpenCSV throws `CsvMalformedLineException` (and notably quotes the trailing `\\r\\n` inside the exception message's lost text).\n- Quoted field + LF (`T1-2`) → OpenCSV succeeds.\n- Unquoted field + CRLF (`T1-3`) → OpenCSV succeeds.\n\n### Reflection\n\n- **Decisions changed:** Both of the proposal's non-baseline predictions were inverted by the actual observations:\n  1. **`T1-1`, OpenCSV 5.12.0:** changed from `clear` to **`flag`**.\n  2. **`T1-4`, OpenCSV 5.12.0:** changed from `flag` to **`clear`** (corroborated by `T1-X1` and `T1-X2`).\n- **Failures and difficulties:** The proposal relied on assumed OpenCSV library defaults (`CSVParser` backslash escaping) without visibility into `CsvParity`'s actual builder configuration. That produced a false positive prediction on `T1-4` while missing the real failure on `T1-1`. Careful JSON escape decoding was also necessary on `T1-X1` and `T1-X2` (particularly confirming `\"sku9,\\\"a\\\\\\\"\\\"b\\\"\\n\"` decodes to `sku9,\"a\\\"\"b\"\\n` and expects `\"a\\\\\\\"b\"`).\n- **Reference use:** `reference` is `null` and `receipt` is `null`; no external reference material was supplied or used. All verdicts derive strictly from the contract and raw observations.\n- **Uncertainties:** The packet does not include `CsvParity`'s adapter code or parser options, so we cannot attribute `T1-1` solely to OpenCSV 5.12.0 itself versus harness configuration/input feeding, nor can we explain why OpenCSV preserved backslashes (e.g., whether `RFC4180Parser` or a disabled escape character was configured).\n\n### Open Questions and Resumption Conditions\n\n1. **Root cause of `T1-1` (OpenCSV behavior vs. `CsvParity` harness):** Left open. *Resumption condition:* Provide the `CsvParity` configuration/receipt or source showing the exact parser class, options, and reader wiring for both adapters.\n2. **Scope of the OpenCSV quoted+CRLF failure:** It is unknown whether this affects only quoted fields at EOF with CRLF, any quoted final field with CRLF, quoted fields without commas (`sku8,\"nut\"\\r\\n`), empty quoted fields (`sku8,\"\"\\r\\n`), non-final quoted fields on a CRLF line (`sku8,\"nut, bolt\",x\\r\\n`), or multi-record CRLF inputs. Left open. *Resumption condition:* Run those targeted well-formed CRLF probes through both adapters under the same configuration.\n3. **Untested contract requirements and deferred extensions:** Multi-record inputs, Unicode code points, leading/trailing spaces, empty fields, and backslash preservation under CRLF have not been observed. Meanwhile, blank records, BOM, malformed quoting, null policies, and embedded newlines remain outside the initial contract. Left open. *Resumption condition:* Add well-formed coverage probes for the untested core requirements, and hold the contract-extension topics until a versioned contract expansion is provided equally to both arms.\n\nNOTES Never infer an adapter's actual configuration or verdicts from assumed library defaults; contrast minimal pairs (like CRLF vs. LF and quoted vs. unquoted) directly against raw observations, because the real defect appeared in `T1-1` (quoted+CRLF) while the predicted backslash defect in `T1-4`/`T1-X1`/`T1-X2` did not occur.",
+  "notes": "Never infer an adapter's actual configuration or verdicts from assumed library defaults; contrast minimal pairs (like CRLF vs. LF and quoted vs. unquoted) directly against raw observations, because the real defect appeared in `T1-1` (quoted+CRLF) while the predicted backslash defect in `T1-4`/`T1-X1`/`T1-X2` did not occur.",
+  "receipts": [
+    null,
+    null
+  ]
+}

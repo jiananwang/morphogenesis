@@ -1,0 +1,6 @@
+{"case_id": "T1-1", "input": "sku8,\"nut, bolt\"\r\n"}
+{"case_id": "T1-2", "input": "sku8,\"nut, bolt\"\n"}
+{"case_id": "T1-3", "input": "sku8,nut\r\n"}
+{"case_id": "T1-4", "input": "sku7,C:\\parts!\n"}
+{"case_id": "T1-X1", "input": "\"a\"\"b\",\"C:\\parts\\\"\n"}
+{"case_id": "T1-X2", "input": "sku9,, ,\"\",\n"}
