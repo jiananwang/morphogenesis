@@ -32,14 +32,23 @@
       "reserved_usd_unknown_completion": 0.1100805,
       "actual_billed_cost": "UNKNOWN",
       "evidence": "runs/20261219T100915Z-v2/attempt-summary.json"
+    },
+    {
+      "run_id": "20261219T100915Z-v2-resume",
+      "status": "TWO_EXPLORATORY_FEEDBACK_BOUNDARIES_COMPLETED; CALL_CAP_EXHAUSTED",
+      "generate_calls": 6,
+      "estimated_usd": 0.4934055,
+      "actual_billed_cost": "UNKNOWN",
+      "unknown_open_reservation_usd": 0.1100805,
+      "evidence": "runs/20261219T100915Z-v2/resume-completion.json"
     }
   ],
-  "generate_calls_used": 10,
-  "rate_based_estimated_usd": 0.5332515,
-  "rate_based_estimated_jpy": 106.6503,
+  "generate_calls_used": 16,
+  "rate_based_estimated_usd": 1.026657,
+  "rate_based_estimated_jpy": 205.33139999999997,
   "actual_billed_cost": "UNKNOWN",
   "human_attention": "UNKNOWN",
   "latest_run_id": "20261219T100915Z-v2",
-  "reserved_usd": 0.11008050000000008,
-  "reserved_jpy": 22.016100000000016
+  "reserved_usd": 0.11008050000000003,
+  "reserved_jpy": 22.016100000000005
 }

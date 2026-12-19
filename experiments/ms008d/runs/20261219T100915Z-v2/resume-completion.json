@@ -1,0 +1,10 @@
+{
+  "feedback_boundaries_completed": 2,
+  "generation_requests_this_resume": 6,
+  "rate_based_estimated_usd_this_resume": 0.4934055,
+  "cumulative_estimated_usd": 1.026657,
+  "reserved_usd_unknown_completion": 0.11008050000000003,
+  "actual_billed_cost": "UNKNOWN",
+  "human_attention": "UNKNOWN",
+  "interpretation": "Exploratory only; inspect dispositions and do not claim causality or independent evaluation."
+}

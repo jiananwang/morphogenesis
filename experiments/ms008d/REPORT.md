@@ -1,5 +1,15 @@
 # MOR-MS008D report — offline correction and activation preflight
 
+## Latest status — exploratory feedback loop stopped at call cap
+
+Two exploratory feedback boundaries completed: E1 without knowledge and E2 with a knowledge-labeled payload. The 16-call generation cap is exhausted, so no more provider calls will be made in this run. The 55,000-token output ceiling was used for all continuation calls; no repeated low-cap truncation calls were made. The original 12,000-token E1 evolution response that ended with `MAX_TOKENS` remains as an incomplete attempt and was completed once through the saved-partial continuation path.
+
+**Observed outcomes:** E1 predictions matched 3/4 adapter judgments (one false pass on OpenCSV E1-1); E2 matched 4/4, with the worker explicitly citing inherited knowledge. Both Java runs repeated byte-identically. E2 OpenCSV E2-1 violated C0 in execution; E2-2 passed on both implementations. These are small exploratory observations, not causal evidence.
+
+**Material integrity finding:** the E2 worker record says `published-v01`, but the archived E2 request contains the full evolution/introspection material, including a superseded draft, `KE-HYP-001`, and operational/budget notes. The candidate publication was assembled from complete evolution responses rather than a worker-only extraction. Therefore E2 does not isolate curated domain knowledge; its four correct predictions cannot be attributed to the intended compact publication. This discrepancy is preserved in `runs/20261219T100915Z-v2/publication-audit.json`; the original request and worker result remain unchanged. The final E2 PUBLISH is a candidate disposition only; no subsequent worker consumed it.
+
+Rate-based estimate across completed responses is **$1.026657 / JPY 205.33** at the recorded planning FX. A prior interrupted request retains an unknown-completion reservation of **$0.1100805 / JPY 22.02**, making total planning exposure JPY 227.35. Actual billing, cached input tokens and human attention are **UNKNOWN**. Full case-level denominators and limits are recorded in `runs/20261219T100915Z-v2/feedback-boundaries.json`.
+
 ## Status
 
 Offline scoring correction and executable-loop preparation are complete. No paid API call or model generation occurred. The paid exploratory loop is **NOT_RUN**, pending owner authorization for a JPY 500 hard cap. The repo branch was `exp/exp01-csv-preregistration` at start `b02a0a64358aee71fab43feef0b9974ec714a8cf`.
@@ -55,3 +65,5 @@ The introspection requested inspection of public `MS007C/N1`. The file exists, c
 The first local resume process then failed to parse the model's labeled `Expected check:` and `Existing public evidence path:` fields. It made no API calls and is preserved as a runner error. The parser now recognizes these observed labels; regression tests cover the exact response. No knowledge publication or E2 task has occurred yet. The next approved step is bounded evolution on the retrieved evidence, followed by fresh E2 only if the evolution/introspection decision and remaining budget allow it.
 
 A second local resume attempt also stopped before any provider request because the introspection labels were Markdown bold (`**Expected check:**`, `**Existing public evidence path:**`), which the first parser fix did not cover. The process consumed no generation or count-token calls; the parser now accepts the observed Markdown form and has a regression test. Both local failures remain separately recorded.
+
+The E2 evolution model's final introspection chose PUBLISH for a new candidate, but the generation-call cap was reached immediately afterward; no E3 worker observed that candidate. A further code-level audit caught the publication assembly defect before any additional API call. The runner previously passed concatenated evolution responses as active worker knowledge. Its future publication path now extracts only the explicit `published_worker_entries` JSON block and fails closed when no such block exists. Offline regression tests cover this boundary. This code correction does not rewrite the E2 request or repair its attribution.

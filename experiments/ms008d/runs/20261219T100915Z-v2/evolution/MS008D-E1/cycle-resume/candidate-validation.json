@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "references": [
+    "experiments/exp-01-parity-dumbbell/runs/round0-20261218T204833Z-58321b5/summary.json",
+    "experiments/ms007b/pilot/fresh/C2/predict/result.json",
+    "experiments/ms007c/gemini-resume/dispatch/0001/exit.txt",
+    "experiments/ms007c/gemini-resume/runs/0001/java/raw.jsonl",
+    "experiments/ms008d/mapping_audit.json",
+    "experiments/ms008d/runs/20261219T100915Z-netretry1/attempt-summary.json",
+    "experiments/ms008d/runs/20261219T100915Z-netretry1/evolution/MS008D-E1/cycle-1/disposition.json",
+    "experiments/ms008d/runs/20261219T100915Z-v2/calls/03-knowledge-evolution/usage.json",
+    "experiments/ms008d/runs/20261219T100915Z-v2/calls/04-evolution-introspection/reservation.json"
+  ],
+  "scope": "path and provenance existence only; semantic evidence remains provisional"
+}

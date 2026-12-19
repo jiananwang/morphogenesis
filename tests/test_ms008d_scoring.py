@@ -54,6 +54,15 @@ class AdapterAwareScoringTests(unittest.TestCase):
         self.assertEqual(cfg['approved_total_jpy'],500)
         self.assertEqual(cfg['rate_based_fuse_jpy'],400)
 
+    def test_worker_payload_extracts_only_declared_entries(self):
+        response='''Decision text with internal ledger KE-HYP-001.\n```json\n{\"published_worker_entries\":[{\"id\":\"KE-CSV-001\",\"claim\":\"bounded\"}],\"excluded_from_worker_payload\":[\"KE-HYP-001\"]}\n```'''
+        payload=resume_loop.worker_payload(response)
+        self.assertIn('KE-CSV-001',payload)
+        self.assertNotIn('KE-HYP-001',payload)
+
+    def test_worker_payload_rejects_unstructured_proposal(self):
+        with self.assertRaises(ValueError): resume_loop.worker_payload('No worker payload here')
+
     def test_continuation_decision_formats(self):
         text='''Expected value of another cycle: High.\nExisting public evidence path: `experiments/ms007c/gemini-resume/runs/0001/java/raw.jsonl`\nExpected check: Compare N1 escaped input and exception with E1-1.\nFinal decision: CONTINUE'''
         self.assertEqual(resume_loop.final_disposition(text),'CONTINUE')

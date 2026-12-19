@@ -1,0 +1,80 @@
+{
+  "run_id": "20261219T100915Z-v2",
+  "status": "EXPLORATORY_FEEDBACK_BOUNDARIES_COMPLETED; GLOBAL_GENERATION_CALL_CAP_EXHAUSTED",
+  "independent_causal_evaluation": "NOT_ESTABLISHED",
+  "boundaries": [
+    {
+      "task": "MS008D-E1",
+      "knowledge_supplied": "none",
+      "cases": 2,
+      "adapter_judgments": 4,
+      "predictions_correct": 3,
+      "predictions_incorrect": 1,
+      "prediction_error_types": {
+        "false_pass": 1,
+        "false_fail": 0
+      },
+      "post_execution_compliance_observations": {
+        "C0_compliant": 3,
+        "C0_noncompliant": 1
+      },
+      "deterministic_repeat": "PASS",
+      "java_output_sha256": "170ff30f9cef5d7503d3d4761d0a910cc8f0c2dcec17f26e6e30f55b5ae04b5f",
+      "knowledge_consumption": "NOT_APPLICABLE"
+    },
+    {
+      "task": "MS008D-E2",
+      "knowledge_label": "published-v01",
+      "cases": 2,
+      "adapter_judgments": 4,
+      "predictions_correct": 4,
+      "predictions_incorrect": 0,
+      "prediction_error_types": {
+        "false_pass": 0,
+        "false_fail": 0
+      },
+      "post_execution_compliance_observations": {
+        "C0_compliant": 3,
+        "C0_noncompliant": 1
+      },
+      "deterministic_repeat": "PASS",
+      "java_output_sha256": "b3e70bc214585acb4d246ed894215f851b50a7f2fd26ad816f629055b284639e",
+      "explicit_knowledge_reference": "YES",
+      "curated_knowledge_isolation": "FAIL: actual prompt included evolution/introspection material, internal hypothesis and operational notes; not a clean test of published worker entry"
+    }
+  ],
+  "evolution": {
+    "E1_cycle1": "PUBLISH after evidence-scoped continuation and introspection",
+    "E1_cycle2": "PUBLISH after N1 raw evidence inspection",
+    "E2_cycle3": "PUBLISH candidate; introspection flagged knowledge packaging contamination; no subsequent worker trial"
+  },
+  "resource": {
+    "generation_calls_total": 16,
+    "generation_call_cap": 16,
+    "rate_based_estimated_usd": 1.026657,
+    "rate_based_estimated_jpy_at_200_fx": 205.3314,
+    "unknown_open_reservation_usd": 0.1100805,
+    "unknown_open_reservation_jpy": 22.0161,
+    "planning_exposure_including_reservation_jpy": 227.3475,
+    "actual_billed_cost": "UNKNOWN",
+    "cached_input_tokens": "UNKNOWN",
+    "human_attention": "UNKNOWN",
+    "additional_paid_calls": "NOT_RUN_CALL_CAP_REACHED"
+  },
+  "output_policy": {
+    "v2_call_03_finish_reason": "MAX_TOKENS at 12000 output cap",
+    "continuation_calls_05_to_12_output_ceiling": 55000,
+    "continuation_responses_finish_reason": "STOP",
+    "automatic_retry_of_truncated_response": "NO; partial preserved, completion requested once under the larger ceiling",
+    "future_lower_cap_retries": "PROHIBITED_BY_OWNER_DIRECTION"
+  },
+  "limitations": [
+    "Only two development tasks, four adapter judgments each; exploratory denominators are small.",
+    "E2 prompt did not isolate curated worker-facing knowledge from internal evolution context.",
+    "Model-generated predictions and reviews are not independent validation.",
+    "Root cause remains undetermined; Java wrapper equivalence is unverified.",
+    "Rate-based cost is not actual billing.",
+    "Human attention and cached token metrics unavailable.",
+    "No autonomous evolution claim."
+  ]
+}

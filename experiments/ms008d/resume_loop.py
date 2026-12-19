@@ -32,6 +32,18 @@ def final_disposition(text):
     m=re.search(r'(?im)^\s*final\s+decision\s*:\s*(CONTINUE|PUBLISH|SUSPEND|DISCARD)\b',text)
     return m.group(1).upper() if m else 'SUSPEND'
 
+def worker_payload(candidate_text):
+    """Extract only explicit worker-facing entries from a fenced JSON candidate."""
+    for block in re.findall(r'(?s)```json\s*(.*?)\s*```', candidate_text):
+        try:
+            obj=json.loads(block)
+        except json.JSONDecodeError:
+            continue
+        entries=obj.get('published_worker_entries')
+        if isinstance(entries,list) and entries:
+            return json.dumps({'published_worker_entries':entries},ensure_ascii=False,indent=2)
+    raise ValueError('no explicit published_worker_entries JSON payload found')
+
 def continuation_fields(text):
     expected=(re.search(r'(?im)^.*?expected\s+check\s*:?\*{0,2}\s*(.+)$',text)
               or re.search(r'(?im)^.*?expected\s+(?:new\s+)?(?:information|verification)[^:]*:?\*{0,2}\s*(.+)$',text)
@@ -159,10 +171,10 @@ def main():
         valid=bool(refs) and all((REPO/x).is_file() and not x.startswith(('experiments/ms008b/holdout','experiments/ms008c/holdout')) for x in refs)
         write_new(ddir/'candidate-validation.json',{'status':'PASS' if valid else 'REJECTED','references':refs,'scope':'path and provenance existence only; semantic evidence remains provisional'})
         if valid:
-            active=complete_candidate
-            p=run/'published-v01.md'
-            with p.open('x') as f:f.write('# Exploratory working knowledge v1 (development only)\n\n'+active+'\n')
-            write_new(ddir/'publication-disposition.json',{'decision':'PUBLISH','validation':'path/provenance only'})
+            active=worker_payload(continuation_parts[-1])
+            p=run/'published-worker-entry-v02.md'
+            with p.open('x') as f:f.write('# Exploratory worker-facing knowledge v0.2 (development only)\n\n'+active+'\n')
+            write_new(ddir/'publication-disposition.json',{'decision':'PUBLISH','validation':'path/provenance only; explicit worker entries extracted from fenced JSON','active_payload_sha256':hashlib.sha256(active.encode()).hexdigest()})
         else:
             status='DISCARD';write_new(ddir/'publication-disposition.json',{'decision':'DISCARD','reason':'candidate reference gate failed','previous_knowledge_retained':False})
     elif status=='DISCARD':write_new(ddir/'publication-disposition.json',{'decision':'DISCARD','previous_knowledge_retained':False})
