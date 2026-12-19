@@ -1,0 +1,6 @@
+{"case_id": "P1-1", "input": "sku7,C:\\parts!\n", "expected_rows": [["sku7", "C:\\parts!"]]}
+{"case_id": "P1-2", "input": "sku8,\"nut, bolt\"\r\n", "expected_rows": [["sku8", "nut, bolt"]]}
+{"case_id": "P1-3", "input": "sku9,\"a,b\\\",ok\n", "expected_rows": [["sku9", "a,b\\", "ok"]]}
+{"case_id": "P1-4", "input": "sku10,a\\,b\\\\c,\\nd\n", "expected_rows": [["sku10", "a\\", "b\\\\c", "\\nd"]]}
+{"case_id": "P1-5", "input": "sku11,\"6\"\" hex-bolt; #1\"\n", "expected_rows": [["sku11", "6\" hex-bolt; #1"]]}
+{"case_id": "P1-6", "input": "#sku12,nut; 'M6' (v1)\n", "expected_rows": [["#sku12", "nut; 'M6' (v1)"]]}

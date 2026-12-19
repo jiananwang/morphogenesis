@@ -1,0 +1,13 @@
+RuntimeError: retry prompt differs from the previously isolated B input
+Traceback (most recent call last):
+  File "/workspace/morphogenesis/experiments/ms005b/retry.py", line 249, in <module>
+    main()
+  File "/workspace/morphogenesis/experiments/ms005b/retry.py", line 219, in main
+    report, report_cost = invoke("report", report_prompt, REPORT_OUTPUT_LIMIT,
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/morphogenesis/experiments/ms005b/retry.py", line 118, in invoke
+    text = reuse_verified_prompt(folder / "input.txt", access)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/morphogenesis/experiments/ms005b/retry.py", line 106, in reuse_verified_prompt
+    raise RuntimeError("retry prompt differs from the previously isolated B input")
+RuntimeError: retry prompt differs from the previously isolated B input

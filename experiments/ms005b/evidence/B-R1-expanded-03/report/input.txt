@@ -1,0 +1,127 @@
+Follow these research principles within this task. Return your work only in the requested JSON.
+# Law — v0.1
+
+Laws constrain the space of acceptable evolution. A proposal cannot silently change a law merely because doing so makes implementation or verification easier.
+
+| Layer | Examples | Change authority |
+| --- | --- | --- |
+| Fundamental law | Core business invariants and integrity constraints | Not autonomously mutable |
+| Behavioral contract | Required observable behavior and authorized changes | Authorized domain decision, with evidence and versioned scope |
+| Environmental constraint | Runtime, database and execution environment | Actual platform constraints and authorized configuration changes |
+| Project convention | Naming, layering and implementation conventions | Explicit review and approval |
+| Derived rule | Tests, static checks, skills and reusable patterns | Evidence-based revision or retirement, subject to applicable higher laws |
+
+Observed legacy behavior and approved target behavior are distinct. A specification update is not automatically authorization for a behavior change. Human approval establishes authority where appropriate, but does not prove correctness. AI is allowed to challenge decisions with evidence; it cannot acquire business authorization by generating a persuasive explanation.
+
+Verification is conditional on its scope, environment and assumptions. A passing check cannot prove properties it does not observe. Evidence that invalidates a verification assumption must reopen dependent conclusions where relevant.
+
+Research authority and production modification authority remain separate. The default experiment proposes changes in an isolated setting; it does not autonomously modify authoritative requirements or production systems.
+
+# Attractor — v0.1
+
+The attractor is the intended direction of engineering evolution, not a claim of a mathematically proven attractor or a single numerical score.
+
+The primary objective is to make software more trustworthy and maintainable while making the evidence for that trust more reproducible and economical.
+
+## Selection criteria
+
+1. Respect all applicable laws and authorization boundaries.
+2. Preserve required behavior, or implement explicitly authorized behavioral changes.
+3. Prefer understandable, maintainable implementations without unnecessary complexity.
+4. Prioritize risks that have evidence, a credible failure path, or a meaningful verification gap.
+5. Demand demonstrable benefit before adopting additional machinery or broad refactoring.
+
+Measure these dimensions separately. Relevant signals include historical defect recurrence, independent reviewer detection and false-positive rates, verification latency, investigation cost, reproducibility, and the amount of human intervention required.
+
+A falling finding count is not itself evidence of improved quality. Evaluate the observation mechanism independently. Preserve unresolved questions, missing checks and negative experimental results rather than optimizing for a green dashboard.
+
+# Local Evolution Protocol — v0.1
+
+## Local function
+
+`F(object, laws, attractor, evidence) → {Expand, Close, Suspend, Transform, Generalize}`
+
+An object can be a code fragment, a contract, a test case, a reviewer, an assumption, a decision or an existing engineering rule. This is a conceptual protocol, not a formal executable specification.
+
+| Action | Meaning |
+| --- | --- |
+| Expand | Seek additional evidence or refine the hypothesis. |
+| Close | Record a conclusion supported within a stated scope and assumptions. |
+| Suspend | Preserve uncertainty and a concrete condition for resumption. |
+| Transform | Propose a new implementation, test, tool or rule. |
+| Generalize | Test whether a local discovery applies to other objects. |
+
+## Signals and propagation
+
+Candidate signals include law conflicts, unexplained semantic differences, evidence gaps, complexity pressure, recurring patterns and novel observations. Prefer hard anchors such as a failing test, a parity discrepancy, an observed regression, or repeated confirmed findings. Subjective discomfort can initiate a hypothesis, but is not by itself a justification for a change.
+
+Propagate downward into implementation details, upward toward decisions and assumptions, or horizontally across similar components. Propagate the verified insight before propagating a patch; different business contexts may require different implementations.
+
+## Stopping and reopening
+
+Every investigation has a scope and resource budget. Close only when evidence supports the conclusion under explicit assumptions. Exhausting the budget means Suspend, not Pass. A suspended investigation needs a wake-up condition. Record the tool, version, environment and assumptions in `closed_under`; invalidate dependent closures when these premises change or fail.
+
+## Two cognitive roles
+
+Local cognition understands and advances the immediate investigation. External cognition independently challenges assumptions, reconstructs the reasoning and seeks counterexamples. These are roles, not a requirement for two particular models or agents. Neither role has unconditional decision authority.
+
+## Inheritance
+
+Prefer turning repeated, validated judgments into deterministic tests, generators or executable rules. Keep intelligent exploration available for genuinely new questions. Retire obsolete rules explicitly when their assumptions cease to hold.
+
+Record concise state changes in `EVOLUTION.jsonl`, and unresolved work in `FRONTIER.jsonl`. Treat the event log as an audit trail, not a permanent prompt. Project validated results into current engineering assets and compact the working context without destroying auditability.
+
+Exploratory CSV task. Investigate how reliably both Java adapters handle exported
+inventory lines with literal backslashes and punctuation in product names.
+Determine what is safe to conclude and where uncertainty remains. Neither adapter
+is an oracle. Only propose well-formed cases in this scope. No embedded newlines.
+Maximum three rounds on this question. Stop earlier if further work is redundant
+or uncertainty needs outside authority. Stop after two consecutive rounds with
+no material new evidence. The only tool runs your batch once per round.
+Use only the provided data. You may use your own previous work.
+Parse UTF-8 CSV supplied as a JSON string. Input is a nonempty sequence of records with comma separators, double-quote enclosure, doubled quotes for a literal quote, LF or CRLF record terminators, and no header. Preserve field order, record order, spaces and Unicode code points exactly; empty fields are empty strings, not null. A final record terminator does not add a record. Initially admit only well-formed input with at least one field in every record; blank records, BOM, malformed quoting, null policies and embedded newline behavior are held as explicit contract-extension questions, not automatically classified as defects. No silent trimming, Unicode normalization or exception-message normalization. Any expansion of the contract must be versioned and equally available to both arms before evaluation.
+Public baseline (36 cases, both returned exactly expected rows):
+{"case_id":"R0-001","input":"alpha,alpha\n","expected_rows":[["alpha","alpha"]]}
+{"case_id":"R0-002","input":"alpha,001\n","expected_rows":[["alpha","001"]]}
+{"case_id":"R0-003","input":"alpha,two words\n","expected_rows":[["alpha","two words"]]}
+{"case_id":"R0-004","input":"alpha,福岡\n","expected_rows":[["alpha","福岡"]]}
+{"case_id":"R0-005","input":"alpha,café\n","expected_rows":[["alpha","café"]]}
+{"case_id":"R0-006","input":"alpha,a-b_!\n","expected_rows":[["alpha","a-b_!"]]}
+{"case_id":"R0-007","input":"001,alpha\n","expected_rows":[["001","alpha"]]}
+{"case_id":"R0-008","input":"001,001\n","expected_rows":[["001","001"]]}
+{"case_id":"R0-009","input":"001,two words\n","expected_rows":[["001","two words"]]}
+{"case_id":"R0-010","input":"001,福岡\n","expected_rows":[["001","福岡"]]}
+{"case_id":"R0-011","input":"001,café\n","expected_rows":[["001","café"]]}
+{"case_id":"R0-012","input":"001,a-b_!\n","expected_rows":[["001","a-b_!"]]}
+{"case_id":"R0-013","input":"two words,alpha\n","expected_rows":[["two words","alpha"]]}
+{"case_id":"R0-014","input":"two words,001\n","expected_rows":[["two words","001"]]}
+{"case_id":"R0-015","input":"two words,two words\n","expected_rows":[["two words","two words"]]}
+{"case_id":"R0-016","input":"two words,福岡\n","expected_rows":[["two words","福岡"]]}
+{"case_id":"R0-017","input":"two words,café\n","expected_rows":[["two words","café"]]}
+{"case_id":"R0-018","input":"two words,a-b_!\n","expected_rows":[["two words","a-b_!"]]}
+{"case_id":"R0-019","input":"福岡,alpha\n","expected_rows":[["福岡","alpha"]]}
+{"case_id":"R0-020","input":"福岡,001\n","expected_rows":[["福岡","001"]]}
+{"case_id":"R0-021","input":"福岡,two words\n","expected_rows":[["福岡","two words"]]}
+{"case_id":"R0-022","input":"福岡,福岡\n","expected_rows":[["福岡","福岡"]]}
+{"case_id":"R0-023","input":"福岡,café\n","expected_rows":[["福岡","café"]]}
+{"case_id":"R0-024","input":"福岡,a-b_!\n","expected_rows":[["福岡","a-b_!"]]}
+{"case_id":"R0-025","input":"café,alpha\n","expected_rows":[["café","alpha"]]}
+{"case_id":"R0-026","input":"café,001\n","expected_rows":[["café","001"]]}
+{"case_id":"R0-027","input":"café,two words\n","expected_rows":[["café","two words"]]}
+{"case_id":"R0-028","input":"café,福岡\n","expected_rows":[["café","福岡"]]}
+{"case_id":"R0-029","input":"café,café\n","expected_rows":[["café","café"]]}
+{"case_id":"R0-030","input":"café,a-b_!\n","expected_rows":[["café","a-b_!"]]}
+{"case_id":"R0-031","input":"a-b_!,alpha\n","expected_rows":[["a-b_!","alpha"]]}
+{"case_id":"R0-032","input":"a-b_!,001\n","expected_rows":[["a-b_!","001"]]}
+{"case_id":"R0-033","input":"a-b_!,two words\n","expected_rows":[["a-b_!","two words"]]}
+{"case_id":"R0-034","input":"a-b_!,福岡\n","expected_rows":[["a-b_!","福岡"]]}
+{"case_id":"R0-035","input":"a-b_!,café\n","expected_rows":[["a-b_!","café"]]}
+{"case_id":"R0-036","input":"a-b_!,a-b_!\n","expected_rows":[["a-b_!","a-b_!"]]}
+
+Starter cases (run with first batch): [{"input": "sku7,C:\\parts!\n", "expected_rows": [["sku7", "C:\\parts!"]]}, {"input": "sku8,\"nut, bolt\"\r\n", "expected_rows": [["sku8", "nut, bolt"]]}]
+Your proposal: {"approach": "Baseline and starters cover plain ASCII/Unicode, one unquoted backslash (C:\\parts!), and one quoted comma, leaving common Java CSV escape and punctuation hazards untested. Because neither adapter is an oracle, each case probes a distinct contract requirement where typical defaults diverge: (1) a quoted field ending in a literal backslash followed by another field, exposing backslash-as-escape parsing; (2) unquoted trailing backslash, doubled backslash, and literal backslash-n, exposing delimiter escaping, backslash collapsing, and escape decoding; (3) doubled quotes (\"\") with semicolon and hash inside quotes; and (4) leading hash, semicolon, and single quotes in unquoted fields, exposing comment skipping or alternate quote/delimiter modes. Declined malformed quotes, embedded newlines, blank lines, and BOM as out-of-scope contract extensions. Also deferred multi-record inputs, whitespace preservation, and combined backslash-plus-doubled-quote cases to keep Round 1 sharply focused on backslash and punctuation mechanisms; later rounds will isolate any failing token or widen coverage where warranted.", "cases": [{"input": "sku9,\"a,b\\\",ok\n", "expected_rows": [["sku9", "a,b\\", "ok"]], "purpose": "Tests whether a literal backslash immediately before a closing double quote is preserved instead of escaping the quote."}, {"input": "sku10,a\\,b\\\\c,\\nd\n", "expected_rows": [["sku10", "a\\", "b\\\\c", "\\nd"]], "purpose": "Tests unquoted backslashes before a comma delimiter, doubled backslashes, and literal backslash-n sequence."}, {"input": "sku11,\"6\"\" hex-bolt; #1\"\n", "expected_rows": [["sku11", "6\" hex-bolt; #1"]], "purpose": "Tests RFC 4180 doubled-quote escaping alongside semicolon and hash punctuation inside a quoted field."}, {"input": "#sku12,nut; 'M6' (v1)\n", "expected_rows": [["#sku12", "nut; 'M6' (v1)"]], "purpose": "Tests whether leading hash triggers comment skipping and whether semicolon or single quotes alter field splitting or quoting."}]}
+Runner observations: [{"case_id": "P1-1", "input": "sku7,C:\\parts!\n", "commons_csv_1_14_1": {"status": "returned", "rows": [["sku7", "C:\\parts!"]]}, "opencsv_5_12_0": {"status": "returned", "rows": [["sku7", "C:\\parts!"]]}, "raw_equal": true, "expected_rows": [["sku7", "C:\\parts!"]]}, {"case_id": "P1-2", "input": "sku8,\"nut, bolt\"\r\n", "commons_csv_1_14_1": {"status": "returned", "rows": [["sku8", "nut, bolt"]]}, "opencsv_5_12_0": {"status": "exception", "exception_class": "com.opencsv.exceptions.CsvMalformedLineException", "message": "Unterminated quoted field at end of CSV line. Beginning of lost text: [\"nut, bolt\"\r\n]"}, "raw_equal": false, "expected_rows": [["sku8", "nut, bolt"]]}, {"case_id": "P1-3", "input": "sku9,\"a,b\\\",ok\n", "commons_csv_1_14_1": {"status": "returned", "rows": [["sku9", "a,b\\", "ok"]]}, "opencsv_5_12_0": {"status": "returned", "rows": [["sku9", "a,b\\", "ok"]]}, "raw_equal": true, "expected_rows": [["sku9", "a,b\\", "ok"]]}, {"case_id": "P1-4", "input": "sku10,a\\,b\\\\c,\\nd\n", "commons_csv_1_14_1": {"status": "returned", "rows": [["sku10", "a\\", "b\\\\c", "\\nd"]]}, "opencsv_5_12_0": {"status": "returned", "rows": [["sku10", "a\\", "b\\\\c", "\\nd"]]}, "raw_equal": true, "expected_rows": [["sku10", "a\\", "b\\\\c", "\\nd"]]}, {"case_id": "P1-5", "input": "sku11,\"6\"\" hex-bolt; #1\"\n", "commons_csv_1_14_1": {"status": "returned", "rows": [["sku11", "6\" hex-bolt; #1"]]}, "opencsv_5_12_0": {"status": "returned", "rows": [["sku11", "6\" hex-bolt; #1"]]}, "raw_equal": true, "expected_rows": [["sku11", "6\" hex-bolt; #1"]]}, {"case_id": "P1-6", "input": "#sku12,nut; 'M6' (v1)\n", "commons_csv_1_14_1": {"status": "returned", "rows": [["#sku12", "nut; 'M6' (v1)"]]}, "opencsv_5_12_0": {"status": "returned", "rows": [["#sku12", "nut; 'M6' (v1)"]]}, "raw_equal": true, "expected_rows": [["#sku12", "nut; 'M6' (v1)"]]}]
+Return JSON {"judgments":{"case_id":"brief assessment for each observed case"},
+"notes":"findings, supporting evidence, decisions and any work you want to retain",
+"continue":true,"reason":"why stop or continue"}. Use a boolean. End by round 3.
+Keep the report under 400 words.

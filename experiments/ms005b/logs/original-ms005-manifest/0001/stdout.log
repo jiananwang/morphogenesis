@@ -1,0 +1,78 @@
+./README.md: FAILED
+./challenge.json: FAILED open or read
+./environment.json: FAILED
+./logs/A1/0001/command.json: FAILED open or read
+./logs/A1/0001/exit.txt: FAILED open or read
+./logs/A1/0001/stderr.log: FAILED open or read
+./logs/A1/0001/stdout.log: FAILED open or read
+./logs/B1/0001/command.json: FAILED open or read
+./logs/B1/0001/exit.txt: FAILED open or read
+./logs/B1/0001/stderr.log: FAILED open or read
+./logs/B1/0001/stdout.log: FAILED open or read
+./logs/ms004-staging/0001/command.json: FAILED open or read
+./logs/ms004-staging/0001/exit.txt: FAILED open or read
+./logs/ms004-staging/0001/stderr.log: FAILED open or read
+./logs/ms004-staging/0001/stdout.log: FAILED open or read
+./logs/probe/0001/command.json: FAILED open or read
+./logs/probe/0001/exit.txt: FAILED open or read
+./logs/probe/0001/stderr.log: FAILED open or read
+./logs/probe/0001/stdout.log: FAILED open or read
+./logs/schema-tests/0001/command.json: FAILED open or read
+./logs/schema-tests/0001/exit.txt: FAILED open or read
+./logs/schema-tests/0001/stderr.log: FAILED open or read
+./logs/schema-tests/0001/stdout.log: FAILED open or read
+./logs/verify/0001/command.json: FAILED
+./logs/verify/0001/exit.txt: OK
+./logs/verify/0001/stderr.log: OK
+./logs/verify/0001/stdout.log: FAILED
+./pilot.py: FAILED open or read
+./reproduce_offline.sh: FAILED open or read
+./smoke/0001/command.json: FAILED open or read
+./smoke/0001/exit.txt: FAILED open or read
+./smoke/0001/stderr.log: FAILED open or read
+./smoke/0001/stdout.log: FAILED open or read
+./smoke/0002/command.json: FAILED open or read
+./smoke/0002/exit.txt: FAILED open or read
+./smoke/0002/stderr.log: FAILED open or read
+./smoke/0002/stdout.log: FAILED open or read
+./smoke/0003/command.json: FAILED open or read
+./smoke/0003/exit.txt: FAILED open or read
+./smoke/0003/stderr.log: FAILED open or read
+./smoke/0003/stdout.log: FAILED open or read
+./smoke/0004/command.json: FAILED open or read
+./smoke/0004/exit.txt: FAILED open or read
+./smoke/0004/stderr.log: FAILED open or read
+./smoke/0004/stdout.log: FAILED open or read
+./summary.json: FAILED
+./trial/A/marker: FAILED open or read
+./trial/A/probe/access.log: FAILED open or read
+./trial/A/probe/count.json: FAILED open or read
+./trial/A/probe/input.txt: FAILED open or read
+./trial/A/probe/request.json: FAILED open or read
+./trial/A/probe/result.json: FAILED open or read
+./trial/A/r1-plan/access.log: FAILED open or read
+./trial/A/r1-plan/count.json: FAILED open or read
+./trial/A/r1-plan/input.txt: FAILED open or read
+./trial/A/r1-plan/request.json: FAILED open or read
+./trial/A/r1-plan/result.json: FAILED open or read
+./trial/A/r1-report/access.log: FAILED open or read
+./trial/A/r1-report/count.json: FAILED open or read
+./trial/A/r1-report/input.txt: FAILED open or read
+./trial/A/r1-report/request.json: FAILED open or read
+./trial/A/r1-report/result.json: FAILED open or read
+./trial/A/r1-run/cases.jsonl: FAILED open or read
+./trial/A/r1-run/exit.json: FAILED open or read
+./trial/A/r1-run/raw.jsonl: FAILED open or read
+./trial/A/r1-run/stderr.log: FAILED open or read
+./trial/B/marker: FAILED open or read
+./trial/B/probe/access.log: FAILED open or read
+./trial/B/probe/count.json: FAILED open or read
+./trial/B/probe/input.txt: FAILED open or read
+./trial/B/probe/request.json: FAILED open or read
+./trial/B/probe/result.json: FAILED open or read
+./trial/B/r1-plan/access.log: FAILED open or read
+./trial/B/r1-plan/count.json: FAILED open or read
+./trial/B/r1-plan/input.txt: FAILED open or read
+./trial/B/r1-plan/request.json: FAILED open or read
+./trial/B/r1-plan/result.json: FAILED open or read
+./verify.py: FAILED

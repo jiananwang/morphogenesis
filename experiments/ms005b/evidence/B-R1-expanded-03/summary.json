@@ -1,0 +1,20 @@
+{
+  "status": "B_R1_COMPLETE_EXPLORATORY",
+  "model": "gemini-helium",
+  "reasoning": "HIGH",
+  "service_tier": "standard",
+  "plan_output_limit": 55000,
+  "report_output_limit": 55000,
+  "plan_estimated_usd": 0.042747,
+  "report_estimated_usd": 0.023553,
+  "prior_success_estimate_usd": 0.127785,
+  "reserve_for_unmetered_402_usd": 0.2,
+  "combined_known_and_reserved_usd": 0.394085,
+  "new_cases_proposed": 4,
+  "batch_total_cases": 6,
+  "raw_equal": 5,
+  "raw_unequal": 1,
+  "B_investigator_continue_judgment": true,
+  "independent_evaluation": "NOT_RUN",
+  "human_attention": "UNKNOWN"
+}
