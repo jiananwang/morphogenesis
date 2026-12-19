@@ -12,9 +12,7 @@
     "experiments/ms008d"
   ],
   "excluded": [
-    "experiments/ms008c/**",
-    "MS004 hidden challenge materials",
-    "MS009 private task and evaluator files"
+    "experiments/ms008c/**"
   ],
   "file_count": 721,
   "total_bytes": 5009424,

@@ -23,7 +23,7 @@ These experiments test the open hypotheses in the [project README](../README.md)
 | [MS008C — Independent blind validation](ms008c/PREREGISTRATION.md) | Proposed, not frozen or executed | A/C1/C3/C4 blind comparison protocol |
 | [MS008D — Feedback and recursive introspection](ms008d/README.md) | Exploratory feedback boundaries complete; E2 knowledge-payload contamination documented | Adapter-aware rescoring, feedback and recursive introspection |
 | [MS008E — Cross-model transfer](ms008e/PLAN.md) | Prepared, not executed | Future cross-model knowledge transfer, including DeepSeek |
-| [MS009A — Baseline and evaluation freeze](ms009a/README.md) | Prepared; no MS009 model calls | Frozen MS008D starting tree, public evidence inventory and private task/evaluator commitments |
+| [MS009A — Baseline and evaluation freeze](ms009a/README.md) | Prepared; no MS009 model calls | Frozen MS008D starting tree, public evidence inventory and preflight commitments |
 | [MS009B — Diagnosis and candidate variation](ms009b/README.md) | Prepared; owner budget approval and candidate sandbox required | Evidence-grounded evolution, candidate implementation, paired A/B tasks and inheritance |
 
 ## Hypotheses and falsification lines
