@@ -1,5 +1,5 @@
 {
-  "status": "PROPOSED; owner authorization required before dispatch",
+  "status": "OWNER APPROVED on 2026-12-19 UTC; dispatch suspended pending isolated executor",
   "provider": "Google Gemini Developer API",
   "requested_model_alias": "gemini-helium",
   "reasoning": "HIGH",

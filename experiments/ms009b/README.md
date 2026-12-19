@@ -1,10 +1,10 @@
 # MOR-MS009B — Diagnosis and candidate variation
 
-**Status:** PREPARED / NOT_RUN. Owner approval for the proposed JPY 1,600 total cap and a valid isolated, credential-free, network-disabled candidate executor are both outstanding. No Gemini call has been made for MS009.
+**Status:** PREPARED / NOT_RUN. The owner approved the JPY 1,600 total cap and JPY 1,280 rate fuse. No Gemini call has been made for MS009; execution is suspended until a valid isolated, credential-free, network-disabled candidate executor is available.
 
 MS009B prepares separate Evolution, Development, Working and Introspection roles. The protocol defines their responsibilities, data boundaries and evaluation limits. No role has run for MS009.
 
-Read `PLAN.md` for the exact 14-call sequence, stop points, ¥500 infeasible option, ¥1,600 complete-pilot proposal, and current sandbox blocker. Prompts are in `prompts/`; `dispatch.py` is a one-request append-only client and refuses requests without a matching owner approval record. `audit_prompt.py` checks for private task and evaluator leakage. Neither script has been used to send a provider request.
+Read `PLAN.md` for the exact 14-call sequence, stop points, ¥500 infeasible option, approved ¥1,600 complete-pilot envelope, and current sandbox blocker. Prompts are in `prompts/`; `dispatch.py` is a one-request append-only client and refuses requests without matching owner approval and an executor attestation. `audit_prompt.py` checks for private task and evaluator leakage. Neither script has been used to send a provider request.
 
 The MS009A freeze records an opaque commitment to non-public evaluation material. No model received that material, and no detailed evaluation results are included in this package.
 

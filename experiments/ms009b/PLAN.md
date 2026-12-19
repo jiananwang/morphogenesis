@@ -1,6 +1,6 @@
 # MOR-MS009B — Diagnosis and candidate variation
 
-**Status:** PREPARED; not executed. Requires owner spend approval and an activation-grade candidate sandbox. No model request has been sent.
+**Status:** PREPARED; not executed. The owner approved the ¥1,600 total cap and ¥1,280 fuse. No model request has been sent; an activation-grade candidate sandbox remains required.
 
 ## Research objective
 
@@ -40,7 +40,7 @@ Reference rates: USD 1.50/M input tokens and USD 7.50/M output tokens, including
 | Small pilot | JPY 500 | JPY 400 | At most 4 requests × 55k = JPY 330, before input | Not sufficient for paired A/B prediction, review, a development candidate and two introspections; do not call this a complete MS009 loop |
 | Complete pilot proposed | JPY 1,600 | JPY 1,280 | 14 × 55k = JPY 1,155 output; 200k input incl. overhead = JPY 60; total maximum reservation JPY 1,215 | Sufficient for the frozen 14-call plan at reference rates, with no further request if the fuse cannot reserve full output |
 
-No requests, including countTokens, may be sent until the owner authorizes the exact total cap, rate fuse, call ceiling and model configuration. Do not rely on caching or unverified lower billing. Any missing usage or interrupted request retains its full reservation and stops dispatch. Actual billed cost, cached tokens and human attention remain UNKNOWN until available.
+The owner authorized the exact total cap and fuse on 2026-12-19 UTC. Before any request, archive that approval and a verified executor-isolation attestation. Do not rely on caching or unverified lower billing. Any missing usage or interrupted request retains its full reservation and stops dispatch. Actual billed cost, cached tokens and human attention remain UNKNOWN until available.
 
 ## Candidate execution environment
 

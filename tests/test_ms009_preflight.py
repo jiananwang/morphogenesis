@@ -56,6 +56,15 @@ class MS009PreflightTests(unittest.TestCase):
         self.assertIn("no request sent", code)
         self.assertIn("automatic_retry", code)
 
+    def test_approved_budget_still_fails_closed_without_executor_attestation(self):
+        approval = json.loads((MS009B / 'OWNER_APPROVAL.json').read_text())
+        self.assertEqual(approval['approved_total_cap_jpy'], 1600)
+        self.assertEqual(approval['approved_rate_fuse_jpy'], 1280)
+        self.assertEqual(approval['activation_status'], 'SUSPENDED_PENDING_ISOLATED_EXECUTOR')
+        code = (MS009B / 'dispatch.py').read_text()
+        self.assertIn("candidate executor isolation is not attested; no request sent", code)
+        self.assertIn("private_evaluation_absent", code)
+
     def test_prompt_audit_rejects_private_fixture_and_allows_task_scoped_worker(self):
         sys.path.insert(0, str(MS009B))
         from audit_prompt import audit

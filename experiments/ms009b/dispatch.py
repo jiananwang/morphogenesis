@@ -58,6 +58,16 @@ def main() -> None:
     budget = json.loads((HERE / 'budget-proposal.json').read_text())['proposed_complete_pilot']
     if approval.get('approved_total_cap_jpy') != budget['total_cap_jpy'] or approval.get('approved_rate_fuse_jpy') != budget['rate_fuse_jpy']:
         raise SystemExit('owner approval does not match the frozen proposed cap/fuse; no request sent')
+    if (approval.get('approved_model_alias') != MODEL or approval.get('reasoning') != 'HIGH' or
+            approval.get('maximum_generation_requests') != budget['max_generation_requests'] or
+            approval.get('maximum_output_tokens_per_request') != MAX_OUTPUT):
+        raise SystemExit('owner approval does not match the frozen model/resource configuration; no request sent')
+    attestation = approval.get('candidate_executor_attestation')
+    if approval.get('activation_status') != 'READY' or not isinstance(attestation, dict):
+        raise SystemExit('candidate executor isolation is not attested; no request sent')
+    required_isolation = ('filesystem_isolated', 'network_disabled', 'credentials_absent', 'private_evaluation_absent')
+    if any(attestation.get(field) is not True for field in required_isolation) or not attestation.get('evidence_references'):
+        raise SystemExit('candidate executor isolation evidence is incomplete; no request sent')
     key = os.environ.get('GEMINI_API_KEY', '').strip()
     if not key:
         raise SystemExit('existing provider key unavailable; no request sent')

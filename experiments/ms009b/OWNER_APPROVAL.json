@@ -1,0 +1,12 @@
+{
+  "approved_total_cap_jpy": 1600,
+  "approved_rate_fuse_jpy": 1280,
+  "approved_model_alias": "gemini-helium",
+  "reasoning": "HIGH",
+  "maximum_generation_requests": 14,
+  "maximum_output_tokens_per_request": 55000,
+  "approval_recorded_at_utc": "2026-12-19T18:51:50Z",
+  "approval_source": "Owner approval in the current conversation",
+  "activation_status": "SUSPENDED_PENDING_ISOLATED_EXECUTOR",
+  "candidate_executor_attestation": null
+}

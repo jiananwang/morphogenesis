@@ -1,6 +1,6 @@
 # MOR-MS009A — Baseline and evaluation freeze
 
-**Status:** PREPARED. No model calls, generated patches, or paid API requests have run for MS009. Owner approval of the proposed spend and dispatch envelope is still required.
+**Status:** PREPARED. The owner approved the proposed spend envelope on 2026-12-19 UTC. No model calls, generated patches, or paid API requests have run for MS009. Candidate execution remains blocked pending an isolated executor.
 
 This package freezes the starting code and public historical evidence inventory for MOR-MS009. Private evaluation materials are excluded from Git and investigator prompts. `freeze.json` records an opaque commitment to the custodied materials without exposing their location or contents.
 

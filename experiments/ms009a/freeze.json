@@ -68,7 +68,7 @@
     "docker": "UNAVAILABLE: permission denied to daemon",
     "credential_binding": "GEMINI_API_KEY present in parent environment; never serialized; subprocess must receive allowlisted environment only"
   },
-  "owner_approval": "PENDING; no paid-call approval recorded",
+  "owner_approval": "APPROVED in conversation on 2026-12-19 UTC for the frozen ¥1,600 total cap and ¥1,280 rate fuse; no paid calls made",
   "history_evidence_packet": {
     "path": "evidence_packet.json",
     "sha256": "d7e1c22e1af2c72a0f7444dd0475ba443d7dcc789a54a4e39a7fccb44be413ca",
