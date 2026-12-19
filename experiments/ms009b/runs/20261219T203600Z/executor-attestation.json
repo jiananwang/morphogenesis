@@ -1,0 +1,21 @@
+{
+  "executor_id": "docker-desktop:b5de1a45-18d1-4e05-a0b1-38b545d9d785",
+  "configuration_revision": "Docker Engine 29.10.2; python:3.12-slim-bookworm sha256:8a7e7cc04fd3e2bd787f7f24e22d5d119aa590d429b50c95dfe12b3abe52f48b; network=none; read-only root; cap-drop ALL; no-new-privileges; explicit env allowlist; single read-only public probe mount",
+  "filesystem_isolated": true,
+  "network_disabled": true,
+  "credentials_absent": true,
+  "private_evaluation_absent": true,
+  "evaluator_files_absent_from_container": true,
+  "published_answer_files_mounted": false,
+  "docker_socket_mounted": false,
+  "probe_snapshot_sha256": "4da492ba93dca6d5da4d7da2d83fcaa3eb954735cf3e8d15ab02bf892d4ac1c1",
+  "candidate_source_snapshot_sha256": null,
+  "candidate_code_executed": false,
+  "validation_scope": "Executor isolation setup probe only. No candidate implementation validation is claimed. Candidate source must be reviewed, mounted alone with its required public deterministic checks, and executed in a new attempt under this configuration before evaluator selection.",
+  "evidence_references": [
+    "experiments/ms009b/runs/20261219T195431Z/preflight.json",
+    "experiments/ms009b/runs/20261219T195630Z/execution.json",
+    "experiments/ms009b/runs/20261219T195630Z/container.stdout.txt",
+    "experiments/ms009b/runs/20261219T195630Z/public-tests/executor_probe.py"
+  ]
+}

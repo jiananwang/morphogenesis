@@ -1,0 +1,11 @@
+{
+  "command": "set PYTHONUTF8=1; python -B -m unittest discover -s tests -v",
+  "working_directory": "C:\\github-work\\morphogenesis\\.worktrees\\ms009-utf8",
+  "python_version": "Python 3.11.15",
+  "checkout": "separate worktree with core.autocrlf=false; updated approval, package manifest, and preflight test copied for validation",
+  "exit_code": 0,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "e78c954caff0dfb8946d89bca0be887f68ac2bcd96812bc1bdb117f02ac9faee",
+  "candidate_code_executed": false,
+  "model_requests_made": 0
+}

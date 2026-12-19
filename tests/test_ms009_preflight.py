@@ -56,13 +56,24 @@ class MS009PreflightTests(unittest.TestCase):
         self.assertIn("no request sent", code)
         self.assertIn("automatic_retry", code)
 
-    def test_approved_budget_still_fails_closed_without_executor_attestation(self):
+    def test_approved_budget_has_scoped_executor_attestation(self):
         approval = json.loads((MS009B / 'OWNER_APPROVAL.json').read_text())
         self.assertEqual(approval['approved_total_cap_jpy'], 1600)
         self.assertEqual(approval['approved_rate_fuse_jpy'], 1280)
-        self.assertEqual(approval['activation_status'], 'SUSPENDED_PENDING_ISOLATED_EXECUTOR')
+        self.assertEqual(approval['maximum_generation_requests'], 14)
+        self.assertEqual(approval['maximum_output_tokens_per_request'], 55000)
+        self.assertEqual(approval['approved_model_alias'], 'gemini-helium')
+        self.assertEqual(approval['reasoning'], 'HIGH')
+        self.assertEqual(approval['activation_status'], 'READY')
+        attestation = approval['candidate_executor_attestation']
+        for field in ('filesystem_isolated', 'network_disabled', 'credentials_absent',
+                      'private_evaluation_absent'):
+            self.assertIs(attestation[field], True, field)
+        self.assertFalse(attestation['candidate_code_executed'])
+        self.assertIsNone(attestation['candidate_source_snapshot_sha256'])
+        self.assertTrue(attestation['evidence_references'])
         code = (MS009B / 'dispatch.py').read_text()
-        self.assertIn("candidate executor isolation is not attested; no request sent", code)
+        self.assertIn("candidate executor isolation evidence is incomplete; no request sent", code)
         self.assertIn("private_evaluation_absent", code)
 
     def test_prompt_audit_rejects_private_fixture_and_allows_task_scoped_worker(self):
