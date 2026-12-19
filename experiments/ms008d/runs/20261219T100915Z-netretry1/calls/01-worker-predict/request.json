@@ -1,0 +1,18 @@
+{
+  "contents": [
+    {
+      "role": "user",
+      "parts": [
+        {
+          "text": "# Working task and reflection prompt\n\nYou are investigating a public CSV parity engineering task under the supplied C0 contract. Use only the task, supplied public evidence, and listed deterministic Java runner. The runner output is evidence about this execution, not universal parser correctness. For each case, state prediction before execution, then observed contract compliance after execution, then root-cause attribution separately. Cite exact artifacts. Keep unknowns explicit. Do not edit authoritative knowledge.\n\nAfter completing the task, reflect briefly:\n\n1. Which supplied knowledge was useful?\n2. Which knowledge was misleading?\n3. Which knowledge was missing?\n4. What was unnecessarily repeated?\n5. What, if anything, should a future worker know?\n6. What remains uncertain?\n\nNo new lesson is acceptable. Do not invent a rule to fill this form. Do not infer hidden reasoning or claim causation from knowledge delivery.\n\n\nTASK AND COMMON CONTRACT\n{\"task_id\": \"MS008D-E1\", \"title\": \"Quoted fields across record terminators\", \"cases\": {\"E1-1\": \"r91,\\\"blue sky\\\"\\r\\n\", \"E1-2\": \"\\\"r,92\\\",blue\\n\"}}\n\nACTIVE KNOWLEDGE\n[none]\n\nBefore execution, predict each adapter outcome and uncertainty. Return case and adapter labels with rationale and evidence. Do not run anything in this call."
+        }
+      ]
+    }
+  ],
+  "generationConfig": {
+    "maxOutputTokens": 12000,
+    "thinkingConfig": {
+      "thinkingLevel": "HIGH"
+    }
+  }
+}

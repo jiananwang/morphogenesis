@@ -12,4 +12,6 @@ This proposal covers up to two task-feedback boundaries, evolution and separate 
 - Token/cost ceilings are resource protections, not optimization objectives. Reduce scope rather than raise the cap.
 - Expected range: ¥100–¥300; conservative worst case: ¥500. Estimates exclude human attention and cannot predict provider cache discounts or invoice billing. Actual bill is recorded only from billing export/owner report.
 
-Do not start before owner approval. If actual provider pricing/config differs from this frozen proposal, suspend and seek a revised approval.
+The owner approved the JPY 500 cap. Suspend if actual provider pricing/config differs from this frozen proposal.
+
+The first authorized attempt consumed four generation calls and an estimated USD 0.2414085 (JPY 48.2817 at the planning conversion). These are rate-based estimates only; invoice cost remains UNKNOWN. The global ledger carries this forward, leaving about JPY 351.72 to the JPY 400 estimate fuse and preserving the outer JPY 500 cap. The maximum 16 generation calls is global across retries; 4 have been used, so no more than 12 remain.

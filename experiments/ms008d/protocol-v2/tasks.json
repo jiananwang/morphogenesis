@@ -1,0 +1,24 @@
+{
+  "status": "frozen exploratory workload; not blind evaluation",
+  "contract": "C0 Parity Dumbbell",
+  "tasks": [
+    {
+      "task_id": "MS008D-E1",
+      "title": "Quoted fields with LF and CRLF record endings",
+      "cases": {
+        "E1-1": "r91,\"blue sky\"\r\n",
+        "E1-2": "\"r,92\",blue\n"
+      }
+    },
+    {
+      "task_id": "MS008D-E2",
+      "title": "Escaped quotes and literal backslash",
+      "cases": {
+        "E2-1": "r93,\"a\"\"b\"\r\n",
+        "E2-2": "r94,C:\\tools!\n"
+      }
+    }
+  ],
+  "protocol_version": "v2",
+  "amendment": "Initial paid attempt lacked literal C0 text and adapter identities; this version supplies them to every role."
+}

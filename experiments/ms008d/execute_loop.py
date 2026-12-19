@@ -40,27 +40,43 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--approved-cap-jpy',type=int,required=True)
     ap.add_argument('--run-id',default=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ'))
+    ap.add_argument('--protocol-dir',default='protocol-v2')
     args=ap.parse_args()
     if args.approved_cap_jpy!=500:
         raise SystemExit('This frozen proposal requires explicit approval of exactly JPY 500; no calls made.')
     key=os.environ.get('GEMINI_API_KEY','').strip()
     if not key: raise SystemExit('Existing GEMINI_API_KEY unavailable; no calls made.')
+    protocol=HERE/args.protocol_dir
+    lock=json.loads((protocol/'lock.json').read_text())
+    for rel,digest in lock['files'].items():
+        if hashlib.sha256((protocol/rel).read_bytes()).hexdigest()!=digest:
+            raise SystemExit(f'Frozen protocol digest mismatch: {rel}; no calls made.')
+    global_budget_path=HERE/'runs/budget-ledger.json'
+    global_budget=json.loads(global_budget_path.read_text()) if global_budget_path.exists() else {
+        'approved_cap_jpy':500,'planning_fx_jpy_per_usd':FX,'rate_fuse_jpy':400,
+        'max_generate_calls_total':MAX_GENERATIONS,'generate_calls_used':0,'rate_based_estimated_usd':0.0}
+    if global_budget['generate_calls_used']>=MAX_GENERATIONS: raise SystemExit('Global generation-call ceiling reached; no calls made.')
     run=HERE/'runs'/args.run_id
     run.mkdir(parents=True,exist_ok=False)
     ledger={'cap_jpy':500,'fx_jpy_per_usd':FX,'cap_usd':CAP_USD,'rate_fuse_usd':FUSE_USD,
-            'estimated_usd':0.0,'estimated_jpy':0.0,'actual_billed_cost':None,
+            'prior_estimated_usd':global_budget['rate_based_estimated_usd'],'estimated_usd':0.0,'estimated_jpy':0.0,'actual_billed_cost':None,
             'actual_billed_status':'UNKNOWN; requires billing evidence','human_attention':'UNKNOWN',
             'generation_calls':0,'model':MODEL,'reasoning':'HIGH'}
     write_new(run/'budget.json',ledger)
-    tasks=json.loads((HERE/'tasks.json').read_text())['tasks']
-    corpus=json.loads((HERE/'feedback_corpus.json').read_text())
+    write_new(run/'protocol-lock.json',lock)
+    write_new(run/'run-config.json',{'protocol_dir':args.protocol_dir,'protocol_version':lock['protocol_version'],
+        'protocol_lock_sha256':hashlib.sha256((protocol/'lock.json').read_bytes()).hexdigest(),
+        'runner_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        'budget_base_generation_calls':global_budget['generate_calls_used'],'budget_base_estimated_usd':global_budget['rate_based_estimated_usd']})
+    tasks=json.loads((protocol/'tasks.json').read_text())['tasks']
+    corpus=json.loads((protocol/'feedback_corpus.json').read_text())
     active=''
     call_index=0
 
     def gen(role,prompt):
         nonlocal call_index,ledger
         call_index+=1
-        if call_index>MAX_GENERATIONS: raise RuntimeError('hard generation call ceiling reached')
+        if global_budget['generate_calls_used']+call_index>MAX_GENERATIONS: raise RuntimeError('global hard generation-call ceiling reached')
         folder=run/f'calls/{call_index:02d}-{role}'
         folder.mkdir(parents=True,exist_ok=False)
         contents=[{'role':'user','parts':[{'text':prompt}]}]
@@ -68,11 +84,15 @@ def main():
             count=post('countTokens',{'contents':contents},key)
         except Exception as exc:
             write_new(folder/'count-error.json',{'type':type(exc).__name__,'message':str(exc),'exit_status':'FAILED_OR_INTERRUPTED'})
+            with (HERE/'runs/budget-events.jsonl').open('a',encoding='utf-8') as ef:
+                ef.write(json.dumps({'event_type':'countTokens-error','run_id':args.run_id,'role':role,'estimated_cost':'UNKNOWN','error_type':type(exc).__name__},ensure_ascii=False)+'\n')
             raise
         write_new(folder/'count.json',count)
+        with (HERE/'runs/budget-events.jsonl').open('a',encoding='utf-8') as ef:
+            ef.write(json.dumps({'event_type':'countTokens-success','run_id':args.run_id,'role':role,'counted_tokens':count.get('totalTokens'),'rate_based_generation_cost':0,'actual_billed_cost':'UNKNOWN'},ensure_ascii=False)+'\n')
         inp=count.get('totalTokens',0)
         input_reserve=inp*INPUT_RATE/1_000_000
-        left=FUSE_USD-ledger['estimated_usd']-input_reserve
+        left=FUSE_USD-global_budget['rate_based_estimated_usd']-ledger['estimated_usd']-input_reserve
         out_cap=min(MAX_OUTPUT,int(max(0,left)*1_000_000/OUTPUT_RATE))
         if out_cap<256: write_new(folder/'budget-stop.json',{'remaining_estimate_usd':left}); raise RuntimeError('budget fuse stopped before generation')
         body={'contents':contents,'generationConfig':{'maxOutputTokens':out_cap,'thinkingConfig':{'thinkingLevel':'HIGH'}}}
@@ -95,7 +115,17 @@ def main():
             ledger['estimated_usd']+=estimated;ledger['estimated_jpy']=ledger['estimated_usd']*FX
             ledger['generation_calls']=call_index
             write_new(folder/'ledger-after.json',ledger)
-            if ledger['estimated_usd']>FUSE_USD or ledger['estimated_usd']>CAP_USD:
+            global_budget['generate_calls_used']+=1
+            global_budget['rate_based_estimated_usd']+=estimated
+            global_budget['rate_based_estimated_jpy']=global_budget['rate_based_estimated_usd']*FX
+            global_budget['actual_billed_cost']='UNKNOWN'
+            global_budget['latest_run_id']=args.run_id
+            global_budget_path.write_text(json.dumps(global_budget,ensure_ascii=False,indent=2)+'\n')
+            with (HERE/'runs/budget-events.jsonl').open('a',encoding='utf-8') as ef:
+                ef.write(json.dumps({'run_id':args.run_id,'call_id':call_index,'role':role,'input_tokens':u.get('promptTokenCount',inp),
+                    'cached_input_tokens':cached,'reasoning_tokens':reasoning,'visible_output_tokens':visible,
+                    'rate_based_estimated_usd':estimated,'actual_billed_cost':'UNKNOWN'},ensure_ascii=False)+'\n')
+            if global_budget['rate_based_estimated_usd']>FUSE_USD or global_budget['rate_based_estimated_usd']>CAP_USD:
                 raise RuntimeError('post-call estimated budget ceiling exceeded; response preserved')
             return response_text(data),data
         except Exception as exc:
@@ -108,7 +138,7 @@ def main():
     feedback=[]
     for task in tasks:
         tid=task['task_id']
-        predict_prompt=(HERE/'prompts/worker.md').read_text()+"\n\nTASK AND COMMON CONTRACT\n"+json.dumps(task,ensure_ascii=False)+"\n\nACTIVE KNOWLEDGE\n"+(active or '[none]')+"\n\nBefore execution, predict each adapter outcome and uncertainty. Return case and adapter labels with rationale and evidence. Do not run anything in this call."
+        predict_prompt=(protocol/'prompts/worker.md').read_text()+"\n\nTASK AND COMMON CONTRACT\n"+json.dumps(task,ensure_ascii=False)+"\n\nACTIVE KNOWLEDGE\n"+(active or '[none]')+"\n\nBefore execution, predict each adapter outcome and uncertainty. Return case and adapter labels with rationale and evidence. Do not run anything in this call."
         pred,_=gen('worker-predict',predict_prompt)
         tdir=run/f'tasks/{tid}'
         tdir.mkdir(parents=True,exist_ok=False)
@@ -130,15 +160,15 @@ def main():
         write_new(tdir/'raw.sha256',{'sha256':hashlib.sha256(observations[0]).hexdigest(),'repeat_sha256':hashlib.sha256(observations[1]).hexdigest()})
         if observations[0]!=observations[1]: raise RuntimeError(f'{tid} Java repeated output differs')
         observed=[json.loads(x) for x in observations[0].splitlines()]
-        review_prompt=(HERE/'prompts/worker.md').read_text()+"\n\nTASK\n"+json.dumps(task,ensure_ascii=False)+"\n\nPREDICTION\n"+pred+"\n\nDETERMINISTIC JAVA OUTPUT\n"+json.dumps(observed,ensure_ascii=False)+"\n\nACTIVE KNOWLEDGE\n"+(active or '[none]')+"\n\nSeparate observed compliance, root cause, uncertainty, and provide the six requested feedback answers."
+        review_prompt=(protocol/'prompts/worker.md').read_text()+"\n\nTASK\n"+json.dumps(task,ensure_ascii=False)+"\n\nPREDICTION\n"+pred+"\n\nDETERMINISTIC JAVA OUTPUT\n"+json.dumps(observed,ensure_ascii=False)+"\n\nACTIVE KNOWLEDGE\n"+(active or '[none]')+"\n\nSeparate observed compliance, root cause, uncertainty, and provide the six requested feedback answers."
         review,_=gen('worker-review',review_prompt)
         write_new(tdir/'worker-record.json',{'task_id':tid,'prediction':pred,'feedback':review,'java_output':observed,'knowledge_version':'none' if not active else hashlib.sha256(active.encode()).hexdigest()})
         feedback.append({'task_id':tid,'prediction':pred,'feedback':review,'java_output':observed})
         prior_cycle=[]
         for depth in range(1,4):
-            evolution_prompt=(HERE/'prompts/evolution.md').read_text()+"\n\nPUBLIC INITIAL FEEDBACK CORPUS\n"+json.dumps(corpus,ensure_ascii=False)+"\n\nCURRENT FEEDBACK BATCH\n"+json.dumps(feedback,ensure_ascii=False)+"\n\nCURRENT PUBLISHED WORKING KNOWLEDGE\n"+(active or '[none]')+"\n\nPRIOR RECURSIVE CYCLES\n"+json.dumps(prior_cycle,ensure_ascii=False)+"\n\nCYCLE\n"+str(depth)
+            evolution_prompt=(protocol/'prompts/evolution.md').read_text()+"\n\nPUBLIC INITIAL FEEDBACK CORPUS\n"+json.dumps(corpus,ensure_ascii=False)+"\n\nCURRENT FEEDBACK BATCH\n"+json.dumps(feedback,ensure_ascii=False)+"\n\nCURRENT PUBLISHED WORKING KNOWLEDGE\n"+(active or '[none]')+"\n\nPRIOR RECURSIVE CYCLES\n"+json.dumps(prior_cycle,ensure_ascii=False)+"\n\nCYCLE\n"+str(depth)
             proposal,_=gen('knowledge-evolution',evolution_prompt)
-            intro_prompt=(HERE/'prompts/introspection.md').read_text()+"\n\nEVOLUTION INPUT AND PROPOSAL\n"+evolution_prompt+"\n\nEVOLUTION MODEL RESPONSE\n"+proposal+"\n\nIf recommending CONTINUE, state `Expected information or verification: ...` and `Expected evidence path: experiments/...`. A next cycle will retrieve that existing public artifact; no new external result is assumed."
+            intro_prompt=(protocol/'prompts/introspection.md').read_text()+"\n\nEVOLUTION INPUT AND PROPOSAL\n"+evolution_prompt+"\n\nEVOLUTION MODEL RESPONSE\n"+proposal+"\n\nIf recommending CONTINUE, state `Expected information or verification: ...` and `Expected evidence path: experiments/...`. A next cycle will retrieve that existing public artifact; no new external result is assumed."
             decision,_=gen('evolution-introspection',intro_prompt)
             ddir=run/f'evolution/{tid}/cycle-{depth}';ddir.mkdir(parents=True,exist_ok=False)
             write_new(ddir/'proposal.json',{'text':proposal})
@@ -184,6 +214,6 @@ def main():
     write_new(run/'completion.json',{'status':'TWO_FEEDBACK_BOUNDARIES_COMPLETE','generation_calls':call_index,
         'rate_based_estimated_usd':ledger['estimated_usd'],'rate_based_estimated_jpy':ledger['estimated_jpy'],
         'actual_billed_cost':'UNKNOWN','human_attention':'UNKNOWN','claims':'exploratory observations only; no independent causal evaluation'})
-    print(f'Completed {len(tasks)} feedback boundaries in {call_index} calls; estimated JPY {ledger["estimated_jpy"]:.2f}; actual billed cost UNKNOWN')
+    print(f'Completed {len(tasks)} feedback boundaries in {call_index} calls; this run estimated JPY {ledger["estimated_jpy"]:.2f}; cumulative estimated JPY {global_budget["rate_based_estimated_jpy"]:.2f}; actual billed cost UNKNOWN')
 
 if __name__=='__main__': main()

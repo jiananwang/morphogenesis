@@ -29,3 +29,11 @@ Passed: 5 adapter-aware scoring tests including reordered headers, ambiguous/dup
 ## Authorization needed
 
 Authorize a total **JPY 500 maximum** for MS008D exploratory use of Gemini Helium HIGH, with a rate-based stop at JPY 400, at most 16 generation calls, 12,000 output tokens per call ceiling, and stop on unknown model/config, evidence-integrity failure or resource exhaustion. This authorization would cover two feedback boundaries and any permitted bounded introspection cycles. If actual billing data becomes available, record it separately; it is not required to proceed under the token-based safety fuse.
+
+## Post-authorization update — first execution attempt
+
+The owner approved the JPY 500 cap. Gemini Helium HIGH returned four successful generation responses during `runs/20261219T100915Z-netretry1`; the local C0 Java runner was repeated twice for E1 and produced byte-identical output. Usage was 19,779 input, 17,079 reasoning, and 11,153 visible output tokens; cached input unavailable; rate-based estimate USD 0.2414085 / JPY 48.2817; actual billing and human attention UNKNOWN.
+
+This attempt is **SUSPENDED / setup-incomplete**, not a valid completed feedback boundary. The worker prompt omitted the literal C0 contract and adapter IDs. The worker explicitly flagged the missing context. The evolution model proposed a candidate, then introspection chose SUSPEND and named an available MS007C raw-output file for further verification. No knowledge was published, no E2 task ran, and no performance result is claimed. The preserved attempt, requests, raw responses, Java outputs, decision, and manifest are under `runs/20261219T100915Z-netretry1/`.
+
+Protocol v2 supplies exact C0 and adapter IDs, corrects the E1 title, adds the setup failure and SUSPEND decision to the public development corpus, and freezes task/prompt/corpus hashes in `protocol-v2/lock.json`. It does not reinterpret or reuse the incomplete attempt as a successful task. The cumulative budget ledger carries its estimated cost forward; no more than 12 of the 16 generation calls remain under the same ¥500 approval.

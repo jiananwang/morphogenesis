@@ -1,0 +1,13 @@
+{
+  "protocol_version": "MS008D-v2",
+  "status": "frozen before retry",
+  "amendment": "The initial worker prompt omitted C0 verbatim and adapter identities. Preserve that run as setup-incomplete and exclude it from task performance comparison. V2 now includes exact C0 and adapter IDs in each role prompt.",
+  "files": {
+    "README.md": "b2824e945dcc2ec34e7819142aa35a1623cb0d9dfb6368224cd44c01203ff05a",
+    "feedback_corpus.json": "a79813341ff69be1581c10cc186d9dba614b7506d1061788b6793e9f505235e2",
+    "prompts/evolution.md": "b73733ae491b528e2a578c696ca50303e199a2d63b9c241e73fbec2d84f65822",
+    "prompts/introspection.md": "b3fb49f4608d825fabc67935b51f9dd7666beaef061bead45ed6181166597006",
+    "prompts/worker.md": "244c65b7c0c1a53791ea24900bfbb425747a5599fdb9a0253c0317fff75abd78",
+    "tasks.json": "d792d46e678c26ab788436b1923a659c5bbb3cf35e15f5684a90237556a9e305"
+  }
+}
