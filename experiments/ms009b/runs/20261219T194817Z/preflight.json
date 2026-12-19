@@ -1,0 +1,42 @@
+{
+  "milestone": "MOR-MS009B",
+  "run_id": "20261219T194817Z",
+  "status": "SUSPEND_DOCKER_LINUX_ENGINE_AND_WSL_UNAVAILABLE",
+  "environment": {
+    "os": "Windows",
+    "docker_cli_version": "29.6.1",
+    "docker_context": "desktop-linux",
+    "docker_desktop_processes": null,
+    "credential_values_recorded": false
+  },
+  "docker_desktop_launch_command": "Start-Process -FilePath 'C:\\Program Files\\Docker\\Docker\\Docker Desktop.exe' -WindowStyle Hidden",
+  "checks": [
+    {
+      "command": "docker info",
+      "stdout_file": "docker-info.stdout.txt",
+      "stdout_sha256": "7bf51789d6f8a9fe50c9a1ea49da6e4d128bc2f57e64c0d1f9ca0438b71a6291",
+      "stderr_file": "docker-info.stderr.txt",
+      "stderr_sha256": "e9133cf10b02b0b91c8b119848513db0ac541e7c3c19681266939e4b9952f7cc",
+      "exit_code": 1
+    },
+    {
+      "command": "wsl --status",
+      "stdout_file": "wsl-status.stdout.txt",
+      "stdout_sha256": "fa2e1a5f120b08fe2cb2c594d2b784c68cac5c81db8175eaaf2e7ecd814cd128",
+      "stderr_file": "wsl-status.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": -1
+    },
+    {
+      "command": "wsl --list --verbose",
+      "stdout_file": "wsl-list.stdout.txt",
+      "stdout_sha256": "fa2e1a5f120b08fe2cb2c594d2b784c68cac5c81db8175eaaf2e7ecd814cd128",
+      "stderr_file": "wsl-list.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": -1
+    }
+  ],
+  "candidate_code_executed": false,
+  "model_requests_made": 0,
+  "private_materials_accessed": false
+}
