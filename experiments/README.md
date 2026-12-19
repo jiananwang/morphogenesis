@@ -11,6 +11,19 @@ These experiments test the open hypotheses in the [project README](../README.md)
 | [Exp-01 — Parity dumbbell](exp-01-parity-dumbbell/PLAN.md) | Adversarial case generation, deterministic execution and diff judgment | Blind behavioral mutations after Round 3 |
 | [Exp-02 — Horizontal drift](exp-02-horizontal-drift/PLAN.md) | Structurally homologous components and inherited variation rules | Sealed historical fixes and unpublished injected probes |
 
+## Knowledge evolution milestones
+
+| Milestone | Status | Research surface |
+| --- | --- | --- |
+| [MS007A — Retrospective measurement audit](ms007a/README.md) | Complete | Historical verdict semantics, provenance and scoring audit |
+| [MS007B — Knowledge consumption pilot](ms007b/README.md) | Partial / suspended | A/B/C1/C2/C3 knowledge representation comparison |
+| [MS007C — Continuation diagnostic](ms007c/gemini-resume/RESULTS.md) | Complete exploratory repeat | Repeated fresh workload, Gemini predictions/reviews and costs |
+| [MS008A — Knowledge attribution](ms008a/README.md) | Offline analysis complete | Case-level reconstruction, attribution and candidate mutations |
+| [MS008B — Knowledge mutation](ms008b/PLAN.md) | Prepared, not executed | Versioned mutation operations and candidate C4 |
+| [MS008C — Independent blind validation](ms008c/PREREGISTRATION.md) | Proposed, not frozen or executed | A/C1/C3/C4 blind comparison protocol |
+| [MS008D — Recursive introspection](ms008d/PLAN.md) | Prepared, not executed | Three-generation, bounded self-evaluation design |
+| [MS008E — Cross-model transfer](ms008e/PLAN.md) | Prepared, not executed | Future cross-model knowledge transfer, including DeepSeek |
+
 ## Hypotheses and falsification lines
 
 | Hypothesis | Measurements | Warning or falsification line |

@@ -1,0 +1,28 @@
+{
+  "status": "RECONCILED_WITH_PARTIAL_AND_NOT_RUN_STATES_PRESERVED",
+  "sources": ["MS007B coding.json", "MS007B scores.jsonl", "MS007B raw responses and Java output", "MS007C scores.json", "MS007C raw responses and Java output"],
+  "MS007B_historical": {
+    "truth_case_major_adapter_minor": "PFPPPPPF",
+    "existing_scores_recomputed": true,
+    "existing_score_changes": "none",
+    "arms": {"A":{"predict":"PPPPPPPP","review":"PFPPPPPF"},"B":{"predict":"PFP?PPPF","review":"PFPPPPPF"},"C1":{"predict":"P?P???P?","review":"PFPPPPPF"},"C2":{"predict":"????????","review":"PFPPPPPF"},"C3":{"predict":"????????","review":"PFPPPPPF"}}
+  },
+  "MS007B_fresh": {
+    "status": "PARTIAL",
+    "C2_prediction_transcription": "P???PP????????PP",
+    "C2_note": "partial response after max-output cap; not a complete independent scoring record",
+    "C3_prediction_transcription": "P???PP????PP??PP",
+    "A_B_C1_predictions": "NOT_RUN",
+    "all_reviews": "NOT_RUN",
+    "discrepancy": "none found between original partial coding and saved transcript within the operator's coded scope"
+  },
+  "MS007C_repeat_fresh": {
+    "status": "COMPLETE_EXPLORATORY_REPEAT",
+    "arm_prediction_case_level": {"A":"PPPPPPPPPPFPPPP","B":"FUPUPUUUPPPUUUPP","C1":"PUPUPPUUPPPPUUPP","C2":"UUUUPPUUUUPPUUPP","C3":"PUPUPPUUPPPPUUPP"},
+    "arm_review_case_level": {"A":"PFPPPPPPPPPPPPPP","B":"PFPPPPPPPPPPPPPP","C1":"PFPPPPPPPPPPPPPP","C2":"PFPPPPPPPPPPPPPP","C3":"PFPPPPPPPPPPPPPP"},
+    "C1_C3_prediction_equal_case_by_case": true,
+    "previous_ms007c_manual_score_consistent_with_raw_text": true,
+    "independent_validation": false
+  },
+  "history_policy": "No historical score or result was overwritten. Reconstructed judgments and derived truth are supplementary."
+}

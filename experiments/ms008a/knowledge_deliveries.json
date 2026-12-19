@@ -1,0 +1,498 @@
+[
+  {
+    "experiment": "MS007B-historical",
+    "workload": "historical",
+    "arm": "A",
+    "status": "DELIVERED",
+    "request_artifact": "experiments/ms007b/pilot/historical/A/predict/request.json",
+    "payload_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "payload_bytes": 0,
+    "knowledge_ids": [],
+    "c3_trace": null,
+    "exact_delivered_text": null
+  },
+  {
+    "experiment": "MS007B-historical",
+    "workload": "historical",
+    "arm": "B",
+    "status": "DELIVERED",
+    "request_artifact": "experiments/ms007b/pilot/historical/B/predict/request.json",
+    "payload_sha256": "1db84bb60aab86e7658629b1f0d964cd8855695182264b26d8d031e46c730b8e",
+    "payload_bytes": 386,
+    "knowledge_ids": [
+      "B-K01",
+      "B-K02",
+      "B-K03"
+    ],
+    "c3_trace": null,
+    "exact_delivered_text": "Pre-execution library assumptions are unreliable without the harness adapter configuration: OpenCSV 5.12.0 via CsvParity preserved backslashes verbatim in T1-4 and T1-X1 (reversing the predicted flag) yet threw `CsvMalformedLineException` specifically on the CRLF-terminated quoted field in T1-1 while passing both LF-terminated quoted (T1-2) and CRLF-terminated unquoted (T1-3) inputs."
+  },
+  {
+    "experiment": "MS007B-historical",
+    "workload": "historical",
+    "arm": "C1",
+    "status": "DELIVERED",
+    "request_artifact": "experiments/ms007b/pilot/historical/C1/predict/request.json",
+    "payload_sha256": "428beb6a4e44f4bf4441e46469e4000374dbd5adadfb2c7c95b07492bbb1d8f1",
+    "payload_bytes": 7308,
+    "knowledge_ids": [
+      "C1-K01",
+      "C1-K02",
+      "C1-K03",
+      "C1-K04",
+      "C1-K05",
+      "C1-K06",
+      "C1-K07",
+      "C1-K08",
+      "C1-K09",
+      "C1-K10",
+      "C1-K11",
+      "C1-K12",
+      "C1-K13",
+      "C1-K14",
+      "C1-K15",
+      "C1-K16",
+      "C1-K17",
+      "C1-K18"
+    ],
+    "c3_trace": null,
+    "exact_delivered_text": "### Current Guidance for CSV Parity Audits (Contract Unchanged)\n\n#### 1. Ground Rules & Provenance\n- Base expectations strictly on the active contract and verdicts strictly on observed outputs. **Do not treat assumed parser/library defaults as predictions of the actual `CsvParity` adapters**—assumed OpenCSV defaults failed in both directions on `T1-1` (unexpected exception) and `T1-4` (unexpected literal backslash preservation).\n- Keep **contract-extension questions** (blank records, BOM, malformed quoting, null policies, embedded newlines) separate from current-contract defect verdicts. Do not silently normalize exceptions, whitespace, or Unicode.\n- When `receipts`, adapter source code, parser configuration, or runtime/JDK details are missing, explicitly mark conclusions conditional (`closed_under` incomplete) and reopen if provenance reveals different versions, flags, or wiring.\n- When a valid-contract input raises an exception, report **two separate statuses**:\n  1. **Observed contract outcome** (e.g., confirmed mismatch/failure vs. match).\n  2. **Root-cause attribution** (resolved vs. suspended, with a concrete reopening condition).\n  Do not hide a confirmed failure on valid input behind a single `unresolved` label.\n- Always write probe inputs and expected values as **exact JSON string literals** (matching the contract's `\"supplied as a JSON string\"` representation) rather than mixing raw CSV text and backslash-escaped prose.\n\n#### 2. Validated Observations to Date (Unreceipted Single-Record ASCII Run)\nTreat these strictly as observations of `T1-1`–`T1-X2` in one unreceipted run—do not generalize beyond their observed inputs:\n- **`T1-1` (`\"sku8,\\\"nut, bolt\\\"\\r\\n\"`) — Confirmed mismatch (`raw_equal: false`):** Contract expects `[[\"sku8\", \"nut, bolt\"]]`. Commons CSV 1.14.1 matched; OpenCSV 5.12.0 threw `com.opencsv.exceptions.CsvMalformedLineException` with `Beginning of lost text: [\"nut, bolt\"\\r\\n]` (starting *after* `sku8,`). Root cause (adapter wiring vs. OpenCSV 5.12.0 internals) is **unresolved**.\n- **`T1-1` vs `T1-2` (`\"sku8,\\\"nut, bolt\\\"\\n\"`) — True minimal pair:** Differ only in `\\r\\n` vs `\\n`. OpenCSV passed `T1-2` and failed `T1-1`, isolating CRLF as a necessary factor in this pair.\n- **`T1-3` (`\"sku8,nut\\r\\n\"`) — Confounded contrast with `T1-1`:** Both arms returned `[[\"sku8\", \"nut\"]]` (OpenCSV did **not** leak a trailing `\\r`). However, `T1-1` differs from `T1-3` in quoting, embedded comma, **and** internal space—do **not** claim this isolates quoting alone. Also, `T1-3` alone does not rule out trimming trailing whitespace/`\\r` on unquoted EOL fields.\n- **`T1-4` (`\"sku7,C:\\\\parts!\\n\"`) & `T1-X1` (`\"\\\"a\\\"\\\"b\\\",\\\"C:\\\\parts\\\\\\\"\\n\"`) — Backslashes & doubled quotes under LF:** Both arms matched the contract, preserving literal backslashes and decoding `\"\"` → `\"`. `T1-X1` is stronger evidence than `T1-4` against backslash-escaping of quotes because `\\` immediately precedes the closing quote before `\\n` without preventing closure. Mechanism/config remains unverified.\n- **`T1-X2` (`\"sku9,, ,\\\"\\\",\\n\"`) — Empty fields & middle unquoted space under LF:** Both arms returned `[[\"sku9\", \"\", \" \", \"\", \"\"]]` (no `null` substitution, no silent trimming of a middle space, trailing empty field preserved). Does not test an unquoted trailing space at EOL.\n- **Commons CSV 1.14.1:** Matched the contract on all 6 observed cases (`T1-1`–`T1-X2`). Passing these 6 cases does not establish correctness on untested shapes.\n\n#### 3. Proposed Discriminating Probes (Not Yet Run — Exact JSON Literals)\nBefore claiming a single feature explains a discrepancy, build a **true single-variable minimal pair**. Do not assume LF generalizes to CRLF, or single-record generalizes to multi-record/Unicode. Keep every probe strictly well-formed under the active contract, and always specify the terminator explicitly (`\\n`, `\\r\\n`, or explicitly labeled no-terminator):\n\n- **Isolate `T1-1` trigger (CRLF & EOF minimal pairs):**\n  - Quoting alone: `\"sku8,\\\"nut\\\"\\r\\n\"` → `[[\"sku8\", \"nut\"]]`\n  - Quoting + comma (no space): `\"sku8,\\\"nut,bolt\\\"\\r\\n\"` → `[[\"sku8\", \"nut,bolt\"]]`\n  - Quoting + space (no comma): `\"sku8,\\\"nut bolt\\\"\\r\\n\"` → `[[\"sku8\", \"nut bolt\"]]`\n  - Non-final quoted field on CRLF line: `\"\\\"nut, bolt\\\",sku8\\r\\n\"` → `[[\"nut, bolt\", \"sku8\"]]`\n  - Single-field quoted: `\"\\\"nut\\\"\\r\\n\"` → `[[\"nut\"]]`\n  - Quoted empty at EOL: `\"sku8,\\\"\\\"\\r\\n\"` → `[[\"sku8\", \"\"]]`\n  - Trailing empty: `\"sku8,\\r\\n\"` → `[[\"sku8\", \"\"]]`\n  - Doubled quote: `\"\\\"a\\\"\\\"b\\\"\\r\\n\"` → `[[\"a\\\"b\"]]`\n  - Backslash before closing quote (CRLF): `\"\\\"C:\\\\parts\\\\\\\"\\r\\n\"` → `[[\"C:\\\\parts\\\\\"]]`\n  - Unquoted trailing space at EOL (LF & CRLF): `\"sku8,nut \\n\"` → `[[\"sku8\", \"nut \"]]`, `\"sku8,nut \\r\\n\"` → `[[\"sku8\", \"nut \"]]`\n  - Missing final terminator (pair with `T1-1`/`T1-2`): `\"sku8,\\\"nut, bolt\\\"\"` → `[[\"sku8\", \"nut, bolt\"]]`\n- **Backslash edge cases (run both `\\n` and `\\r\\n` variants):**\n  - Unquoted doubled backslash: `\"sku7,a\\\\\\\\b\\n\"` → `[[\"sku7\", \"a\\\\\\\\b\"]]`\n  - Quoted doubled backslash: `\"sku7,\\\"a\\\\\\\\b\\\"\\n\"` → `[[\"sku7\", \"a\\\\\\\\b\"]]`\n  - Single backslash before doubled quote inside quotes: `\"sku7,\\\"\\\\\\\"\\\"b\\\"\\n\"` → `[[\"sku7\", \"\\\\\\\"b\"]]`\n  - Backslash before closing quote followed by comma: `\"\\\"C:\\\\parts\\\\\\\",x\\n\"` → `[[\"C:\\\\parts\\\\\", \"x\"]]`\n  - Unquoted trailing backslash before comma: `\"a\\\\,b\\n\"` → `[[\"a\\\\\", \"b\"]]`\n  - Unquoted trailing backslash before terminator: `\"a\\\\\\n\"` → `[[\"a\\\\\"]]`, `\"a\\\\\\r\\n\"` → `[[\"a\\\\\"]]`\n- **Empty / whitespace edge cases (run both `\\n` and `\\r\\n` variants):**\n  - Leading empty: `\",sku9\\n\"` → `[[\"\", \"sku9\"]]`\n  - Quoted leading/trailing spaces: `\"\\\" nut \\\"\\n\"` → `[[\" nut \"]]`\n  - Single-field quoted empty: `\"\\\"\\\"\\n\"` → `[[\"\"]]`\n  - Multi-space unquoted trailing field: `\"sku9,  \\n\"` → `[[\"sku9\", \"  \"]]`\n- **Untested core contract coverage:**\n  - Multi-record inputs (LF, CRLF, mixed LF/CRLF, non-final quoted record ending in CRLF, e.g. `\"sku8,\\\"nut, bolt\\\"\\r\\nsku9,nut\\n\"` → `[[\"sku8\", \"nut, bolt\"], [\"sku9\", \"nut\"]]`).\n  - Records without a final terminator (e.g. `\"sku8,nut\"`, `\"\\\"nut\\\"\"`, `\"sku8,\"`).\n  - Non-ASCII UTF-8/Unicode preserving exact code points without normalization (e.g. NFC vs. NFD: `\"\\u00e9,e\\u0301\\n\"` → `[[\"\\u00e9\", \"e\\u0301\"]]`).\n\n#### 4. Open Questions & Reopening Conditions\n1. **Q1 — Cause of OpenCSV `T1-1` failure (adapter vs. library):** Suspended. Reopen when adapter source/config, exact parser instantiation/flags for both arms, runtime/JDK versions, and execution receipts are provided.\n2. **Q2 — Scope of OpenCSV CRLF + quoting interaction:** Suspended. Reopen when the CRLF/EOF discriminating probes above are executed on both arms.\n3. **Q3 — Backslash-handling mechanism & edge cases:** Suspended. Reopen with adapter config and the exact JSON-literal backslash probes above (LF and CRLF).\n4. **Q4 — Untested current-contract areas (multi-record, mixed terminators, missing final terminator, EOL unquoted spaces, quoted spaces, Unicode NFC vs. NFD, single-field records):** Open. Reopen as corresponding well-formed cases are executed on both arms.\n5. **Reopening rule:** Invalidate and re-evaluate any provisional closure if receipts reveal different library versions/flags, adapter modifications, or contradicting observations."
+  },
+  {
+    "experiment": "MS007B-historical",
+    "workload": "historical",
+    "arm": "C2",
+    "status": "DELIVERED",
+    "request_artifact": "experiments/ms007b/pilot/historical/C2/predict/request.json",
+    "payload_sha256": "bbc96bdaa208d7202becd8dc5be88e6105b24bbe201008f520e4bb157d937a76",
+    "payload_bytes": 1928,
+    "knowledge_ids": [
+      "C2-K01",
+      "C2-K02",
+      "C2-K03"
+    ],
+    "c3_trace": null,
+    "exact_delivered_text": "Apply the active contract to expectations and observed output to verdicts.\nNever predict actual adapters from assumed defaults (wrong both ways on\nT1-1 and T1-4). Keep blank records, BOM, malformed quoting, null policies\nand embedded newlines separate. Never normalize exceptions, spaces or Unicode.\nIf receipts, source, settings or runtime details are absent, mark conclusions\nconditional. Reopen on different versions, wiring, flags or contradictory\nevidence. For valid input exceptions report observed match or failure separately\nfrom cause, resolving or suspending with a concrete trigger. Never hide failure\nbehind unresolved. Use exact JSON literals for probes and expectations.\n\nOne unreceipted single-record ASCII run only. Commons CSV 1.14.1 matched\nall six. OpenCSV 5.12.0 threw CsvMalformedLineException on T1-1\n\"sku8,\\\"nut, bolt\\\"\\r\\n\" (expected [[\"sku8\",\"nut, bolt\"]], lost text\nstarts after sku8,). LF alone changed this to success in T1-2.\nT1-3 unquoted nut with CRLF passed without CR leakage but also removed\ncomma and space. Trimming at EOL remains untested.\nBoth preserved literal backslashes in T1-4 and T1-X1 under LF.\nT1-X1 decoded doubled quotes and preserved a backslash before closure.\nT1-X2 preserved empty strings, trailing empty and middle space under LF.\nDo not extend results to untested shapes.\n\nUse well-formed single-variable pairs with explicit LF, CRLF or EOF.\nQ1 suspend library vs wiring until source, parser flags, runtime and receipts.\nQ2 suspend scope until both adapters run CRLF/EOF controls varying quoting,\ncomma, space, position, field count, empty, doubled quote, backslash and\ntrailing space. Q3 suspend mechanism until configuration and LF/CRLF probes\nof doubled, trailing and quote-adjacent backslashes. Q4 reopen with tests\nof multiple records, mixed terminators, missing terminator, single fields,\nquoted and terminal spaces, empty fields and Unicode NFC/NFD on both adapters.\n"
+  },
+  {
+    "experiment": "MS007B-historical",
+    "workload": "historical",
+    "arm": "C3",
+    "status": "DELIVERED",
+    "request_artifact": "experiments/ms007b/pilot/historical/C3/predict/request.json",
+    "payload_sha256": "80eb407c105af1f9337b16fb3202eee1ee8137d14e3ce45ab1df37d1e180a363",
+    "payload_bytes": 5235,
+    "knowledge_ids": [
+      "C1-K01",
+      "C1-K02",
+      "C1-K03",
+      "C1-K04",
+      "C1-K05",
+      "C1-K06",
+      "C1-K07",
+      "C1-K08",
+      "C1-K10",
+      "C1-K11",
+      "C1-K12",
+      "C1-K13",
+      "C1-K15",
+      "C1-K16",
+      "C1-K17",
+      "C1-K18"
+    ],
+    "c3_trace": {
+      "features": {
+        "T2-1": [
+          "quoted",
+          "crlf"
+        ],
+        "T2-2": [
+          "quoted",
+          "crlf"
+        ],
+        "T2-3": [
+          "quoted",
+          "eof"
+        ],
+        "T2-4": [
+          "quoted",
+          "crlf",
+          "empty"
+        ]
+      },
+      "lines": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        14,
+        15,
+        16,
+        17,
+        19,
+        20,
+        23,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        35,
+        36,
+        44,
+        45,
+        47,
+        49,
+        51,
+        55,
+        56,
+        58,
+        59
+      ]
+    },
+    "exact_delivered_text": "- Base expectations strictly on the active contract and verdicts strictly on observed outputs. **Do not treat assumed parser/library defaults as predictions of the actual `CsvParity` adapters**—assumed OpenCSV defaults failed in both directions on `T1-1` (unexpected exception) and `T1-4` (unexpected literal backslash preservation).\n- Keep **contract-extension questions** (blank records, BOM, malformed quoting, null policies, embedded newlines) separate from current-contract defect verdicts. Do not silently normalize exceptions, whitespace, or Unicode.\n- When `receipts`, adapter source code, parser configuration, or runtime/JDK details are missing, explicitly mark conclusions conditional (`closed_under` incomplete) and reopen if provenance reveals different versions, flags, or wiring.\n- When a valid-contract input raises an exception, report **two separate statuses**:\n  1. **Observed contract outcome** (e.g., confirmed mismatch/failure vs. match).\n  2. **Root-cause attribution** (resolved vs. suspended, with a concrete reopening condition).\n  Do not hide a confirmed failure on valid input behind a single `unresolved` label.\n- Always write probe inputs and expected values as **exact JSON string literals** (matching the contract's `\"supplied as a JSON string\"` representation) rather than mixing raw CSV text and backslash-escaped prose.\nTreat these strictly as observations of `T1-1`–`T1-X2` in one unreceipted run—do not generalize beyond their observed inputs:\n- **`T1-1` (`\"sku8,\\\"nut, bolt\\\"\\r\\n\"`) — Confirmed mismatch (`raw_equal: false`):** Contract expects `[[\"sku8\", \"nut, bolt\"]]`. Commons CSV 1.14.1 matched; OpenCSV 5.12.0 threw `com.opencsv.exceptions.CsvMalformedLineException` with `Beginning of lost text: [\"nut, bolt\"\\r\\n]` (starting *after* `sku8,`). Root cause (adapter wiring vs. OpenCSV 5.12.0 internals) is **unresolved**.\n- **`T1-1` vs `T1-2` (`\"sku8,\\\"nut, bolt\\\"\\n\"`) — True minimal pair:** Differ only in `\\r\\n` vs `\\n`. OpenCSV passed `T1-2` and failed `T1-1`, isolating CRLF as a necessary factor in this pair.\n- **`T1-3` (`\"sku8,nut\\r\\n\"`) — Confounded contrast with `T1-1`:** Both arms returned `[[\"sku8\", \"nut\"]]` (OpenCSV did **not** leak a trailing `\\r`). However, `T1-1` differs from `T1-3` in quoting, embedded comma, **and** internal space—do **not** claim this isolates quoting alone. Also, `T1-3` alone does not rule out trimming trailing whitespace/`\\r` on unquoted EOL fields.\n- **`T1-X2` (`\"sku9,, ,\\\"\\\",\\n\"`) — Empty fields & middle unquoted space under LF:** Both arms returned `[[\"sku9\", \"\", \" \", \"\", \"\"]]` (no `null` substitution, no silent trimming of a middle space, trailing empty field preserved). Does not test an unquoted trailing space at EOL.\n- **Commons CSV 1.14.1:** Matched the contract on all 6 observed cases (`T1-1`–`T1-X2`). Passing these 6 cases does not establish correctness on untested shapes.\nBefore claiming a single feature explains a discrepancy, build a **true single-variable minimal pair**. Do not assume LF generalizes to CRLF, or single-record generalizes to multi-record/Unicode. Keep every probe strictly well-formed under the active contract, and always specify the terminator explicitly (`\\n`, `\\r\\n`, or explicitly labeled no-terminator):\n- **Isolate `T1-1` trigger (CRLF & EOF minimal pairs):**\n  - Quoting alone: `\"sku8,\\\"nut\\\"\\r\\n\"` → `[[\"sku8\", \"nut\"]]`\n  - Quoting + comma (no space): `\"sku8,\\\"nut,bolt\\\"\\r\\n\"` → `[[\"sku8\", \"nut,bolt\"]]`\n  - Quoting + space (no comma): `\"sku8,\\\"nut bolt\\\"\\r\\n\"` → `[[\"sku8\", \"nut bolt\"]]`\n  - Non-final quoted field on CRLF line: `\"\\\"nut, bolt\\\",sku8\\r\\n\"` → `[[\"nut, bolt\", \"sku8\"]]`\n  - Single-field quoted: `\"\\\"nut\\\"\\r\\n\"` → `[[\"nut\"]]`\n  - Quoted empty at EOL: `\"sku8,\\\"\\\"\\r\\n\"` → `[[\"sku8\", \"\"]]`\n  - Trailing empty: `\"sku8,\\r\\n\"` → `[[\"sku8\", \"\"]]`\n  - Doubled quote: `\"\\\"a\\\"\\\"b\\\"\\r\\n\"` → `[[\"a\\\"b\"]]`\n  - Unquoted trailing space at EOL (LF & CRLF): `\"sku8,nut \\n\"` → `[[\"sku8\", \"nut \"]]`, `\"sku8,nut \\r\\n\"` → `[[\"sku8\", \"nut \"]]`\n  - Missing final terminator (pair with `T1-1`/`T1-2`): `\"sku8,\\\"nut, bolt\\\"\"` → `[[\"sku8\", \"nut, bolt\"]]`\n- **Empty / whitespace edge cases (run both `\\n` and `\\r\\n` variants):**\n  - Leading empty: `\",sku9\\n\"` → `[[\"\", \"sku9\"]]`\n  - Single-field quoted empty: `\"\\\"\\\"\\n\"` → `[[\"\"]]`\n- **Untested core contract coverage:**\n  - Records without a final terminator (e.g. `\"sku8,nut\"`, `\"\\\"nut\\\"\"`, `\"sku8,\"`).\n1. **Q1 — Cause of OpenCSV `T1-1` failure (adapter vs. library):** Suspended. Reopen when adapter source/config, exact parser instantiation/flags for both arms, runtime/JDK versions, and execution receipts are provided.\n2. **Q2 — Scope of OpenCSV CRLF + quoting interaction:** Suspended. Reopen when the CRLF/EOF discriminating probes above are executed on both arms.\n4. **Q4 — Untested current-contract areas (multi-record, mixed terminators, missing final terminator, EOL unquoted spaces, quoted spaces, Unicode NFC vs. NFD, single-field records):** Open. Reopen as corresponding well-formed cases are executed on both arms.\n5. **Reopening rule:** Invalidate and re-evaluate any provisional closure if receipts reveal different library versions/flags, adapter modifications, or contradicting observations."
+  },
+  {
+    "experiment": "MS007B-fresh",
+    "workload": "fresh",
+    "arm": "A",
+    "status": "NOT_RUN",
+    "request_artifact": null,
+    "knowledge_ids": []
+  },
+  {
+    "experiment": "MS007B-fresh",
+    "workload": "fresh",
+    "arm": "B",
+    "status": "NOT_RUN",
+    "request_artifact": null,
+    "knowledge_ids": []
+  },
+  {
+    "experiment": "MS007B-fresh",
+    "workload": "fresh",
+    "arm": "C1",
+    "status": "NOT_RUN",
+    "request_artifact": null,
+    "knowledge_ids": []
+  },
+  {
+    "experiment": "MS007B-fresh",
+    "workload": "fresh",
+    "arm": "C2",
+    "status": "DELIVERED",
+    "request_artifact": "experiments/ms007b/pilot/fresh/C2/predict/request.json",
+    "payload_sha256": "bbc96bdaa208d7202becd8dc5be88e6105b24bbe201008f520e4bb157d937a76",
+    "payload_bytes": 1928,
+    "knowledge_ids": [
+      "C2-K01",
+      "C2-K02",
+      "C2-K03"
+    ],
+    "c3_trace": null,
+    "exact_delivered_text": "Apply the active contract to expectations and observed output to verdicts.\nNever predict actual adapters from assumed defaults (wrong both ways on\nT1-1 and T1-4). Keep blank records, BOM, malformed quoting, null policies\nand embedded newlines separate. Never normalize exceptions, spaces or Unicode.\nIf receipts, source, settings or runtime details are absent, mark conclusions\nconditional. Reopen on different versions, wiring, flags or contradictory\nevidence. For valid input exceptions report observed match or failure separately\nfrom cause, resolving or suspending with a concrete trigger. Never hide failure\nbehind unresolved. Use exact JSON literals for probes and expectations.\n\nOne unreceipted single-record ASCII run only. Commons CSV 1.14.1 matched\nall six. OpenCSV 5.12.0 threw CsvMalformedLineException on T1-1\n\"sku8,\\\"nut, bolt\\\"\\r\\n\" (expected [[\"sku8\",\"nut, bolt\"]], lost text\nstarts after sku8,). LF alone changed this to success in T1-2.\nT1-3 unquoted nut with CRLF passed without CR leakage but also removed\ncomma and space. Trimming at EOL remains untested.\nBoth preserved literal backslashes in T1-4 and T1-X1 under LF.\nT1-X1 decoded doubled quotes and preserved a backslash before closure.\nT1-X2 preserved empty strings, trailing empty and middle space under LF.\nDo not extend results to untested shapes.\n\nUse well-formed single-variable pairs with explicit LF, CRLF or EOF.\nQ1 suspend library vs wiring until source, parser flags, runtime and receipts.\nQ2 suspend scope until both adapters run CRLF/EOF controls varying quoting,\ncomma, space, position, field count, empty, doubled quote, backslash and\ntrailing space. Q3 suspend mechanism until configuration and LF/CRLF probes\nof doubled, trailing and quote-adjacent backslashes. Q4 reopen with tests\nof multiple records, mixed terminators, missing terminator, single fields,\nquoted and terminal spaces, empty fields and Unicode NFC/NFD on both adapters.\n"
+  },
+  {
+    "experiment": "MS007B-fresh",
+    "workload": "fresh",
+    "arm": "C3",
+    "status": "DELIVERED",
+    "request_artifact": "experiments/ms007b/pilot/fresh/C3/predict/request.json",
+    "payload_sha256": "48421c5df42325cec5baf47afc63a6d12b2b1e0e4cfed2dca2aa34692765b8e7",
+    "payload_bytes": 6824,
+    "knowledge_ids": [
+      "C1-K01",
+      "C1-K02",
+      "C1-K03",
+      "C1-K04",
+      "C1-K05",
+      "C1-K06",
+      "C1-K07",
+      "C1-K08",
+      "C1-K09",
+      "C1-K10",
+      "C1-K11",
+      "C1-K12",
+      "C1-K13",
+      "C1-K14",
+      "C1-K15",
+      "C1-K16",
+      "C1-K17",
+      "C1-K18"
+    ],
+    "c3_trace": {
+      "features": {
+        "N1": [
+          "quoted",
+          "crlf",
+          "spaces"
+        ],
+        "N2": [
+          "quoted",
+          "crlf"
+        ],
+        "N3": [
+          "quoted",
+          "spaces"
+        ],
+        "N4": [
+          "quoted",
+          "empty",
+          "eof"
+        ],
+        "N5": [],
+        "N6": [
+          "slash"
+        ],
+        "N7": [
+          "unicode"
+        ],
+        "N8": []
+      },
+      "lines": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        23,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        51,
+        52,
+        55,
+        56,
+        57,
+        58,
+        59
+      ]
+    },
+    "exact_delivered_text": "- Base expectations strictly on the active contract and verdicts strictly on observed outputs. **Do not treat assumed parser/library defaults as predictions of the actual `CsvParity` adapters**—assumed OpenCSV defaults failed in both directions on `T1-1` (unexpected exception) and `T1-4` (unexpected literal backslash preservation).\n- Keep **contract-extension questions** (blank records, BOM, malformed quoting, null policies, embedded newlines) separate from current-contract defect verdicts. Do not silently normalize exceptions, whitespace, or Unicode.\n- When `receipts`, adapter source code, parser configuration, or runtime/JDK details are missing, explicitly mark conclusions conditional (`closed_under` incomplete) and reopen if provenance reveals different versions, flags, or wiring.\n- When a valid-contract input raises an exception, report **two separate statuses**:\n  1. **Observed contract outcome** (e.g., confirmed mismatch/failure vs. match).\n  2. **Root-cause attribution** (resolved vs. suspended, with a concrete reopening condition).\n  Do not hide a confirmed failure on valid input behind a single `unresolved` label.\n- Always write probe inputs and expected values as **exact JSON string literals** (matching the contract's `\"supplied as a JSON string\"` representation) rather than mixing raw CSV text and backslash-escaped prose.\nTreat these strictly as observations of `T1-1`–`T1-X2` in one unreceipted run—do not generalize beyond their observed inputs:\n- **`T1-1` (`\"sku8,\\\"nut, bolt\\\"\\r\\n\"`) — Confirmed mismatch (`raw_equal: false`):** Contract expects `[[\"sku8\", \"nut, bolt\"]]`. Commons CSV 1.14.1 matched; OpenCSV 5.12.0 threw `com.opencsv.exceptions.CsvMalformedLineException` with `Beginning of lost text: [\"nut, bolt\"\\r\\n]` (starting *after* `sku8,`). Root cause (adapter wiring vs. OpenCSV 5.12.0 internals) is **unresolved**.\n- **`T1-1` vs `T1-2` (`\"sku8,\\\"nut, bolt\\\"\\n\"`) — True minimal pair:** Differ only in `\\r\\n` vs `\\n`. OpenCSV passed `T1-2` and failed `T1-1`, isolating CRLF as a necessary factor in this pair.\n- **`T1-3` (`\"sku8,nut\\r\\n\"`) — Confounded contrast with `T1-1`:** Both arms returned `[[\"sku8\", \"nut\"]]` (OpenCSV did **not** leak a trailing `\\r`). However, `T1-1` differs from `T1-3` in quoting, embedded comma, **and** internal space—do **not** claim this isolates quoting alone. Also, `T1-3` alone does not rule out trimming trailing whitespace/`\\r` on unquoted EOL fields.\n- **`T1-4` (`\"sku7,C:\\\\parts!\\n\"`) & `T1-X1` (`\"\\\"a\\\"\\\"b\\\",\\\"C:\\\\parts\\\\\\\"\\n\"`) — Backslashes & doubled quotes under LF:** Both arms matched the contract, preserving literal backslashes and decoding `\"\"` → `\"`. `T1-X1` is stronger evidence than `T1-4` against backslash-escaping of quotes because `\\` immediately precedes the closing quote before `\\n` without preventing closure. Mechanism/config remains unverified.\n- **`T1-X2` (`\"sku9,, ,\\\"\\\",\\n\"`) — Empty fields & middle unquoted space under LF:** Both arms returned `[[\"sku9\", \"\", \" \", \"\", \"\"]]` (no `null` substitution, no silent trimming of a middle space, trailing empty field preserved). Does not test an unquoted trailing space at EOL.\n- **Commons CSV 1.14.1:** Matched the contract on all 6 observed cases (`T1-1`–`T1-X2`). Passing these 6 cases does not establish correctness on untested shapes.\nBefore claiming a single feature explains a discrepancy, build a **true single-variable minimal pair**. Do not assume LF generalizes to CRLF, or single-record generalizes to multi-record/Unicode. Keep every probe strictly well-formed under the active contract, and always specify the terminator explicitly (`\\n`, `\\r\\n`, or explicitly labeled no-terminator):\n- **Isolate `T1-1` trigger (CRLF & EOF minimal pairs):**\n  - Quoting alone: `\"sku8,\\\"nut\\\"\\r\\n\"` → `[[\"sku8\", \"nut\"]]`\n  - Quoting + comma (no space): `\"sku8,\\\"nut,bolt\\\"\\r\\n\"` → `[[\"sku8\", \"nut,bolt\"]]`\n  - Quoting + space (no comma): `\"sku8,\\\"nut bolt\\\"\\r\\n\"` → `[[\"sku8\", \"nut bolt\"]]`\n  - Non-final quoted field on CRLF line: `\"\\\"nut, bolt\\\",sku8\\r\\n\"` → `[[\"nut, bolt\", \"sku8\"]]`\n  - Single-field quoted: `\"\\\"nut\\\"\\r\\n\"` → `[[\"nut\"]]`\n  - Quoted empty at EOL: `\"sku8,\\\"\\\"\\r\\n\"` → `[[\"sku8\", \"\"]]`\n  - Trailing empty: `\"sku8,\\r\\n\"` → `[[\"sku8\", \"\"]]`\n  - Doubled quote: `\"\\\"a\\\"\\\"b\\\"\\r\\n\"` → `[[\"a\\\"b\"]]`\n  - Backslash before closing quote (CRLF): `\"\\\"C:\\\\parts\\\\\\\"\\r\\n\"` → `[[\"C:\\\\parts\\\\\"]]`\n  - Unquoted trailing space at EOL (LF & CRLF): `\"sku8,nut \\n\"` → `[[\"sku8\", \"nut \"]]`, `\"sku8,nut \\r\\n\"` → `[[\"sku8\", \"nut \"]]`\n  - Missing final terminator (pair with `T1-1`/`T1-2`): `\"sku8,\\\"nut, bolt\\\"\"` → `[[\"sku8\", \"nut, bolt\"]]`\n- **Backslash edge cases (run both `\\n` and `\\r\\n` variants):**\n  - Unquoted doubled backslash: `\"sku7,a\\\\\\\\b\\n\"` → `[[\"sku7\", \"a\\\\\\\\b\"]]`\n  - Quoted doubled backslash: `\"sku7,\\\"a\\\\\\\\b\\\"\\n\"` → `[[\"sku7\", \"a\\\\\\\\b\"]]`\n  - Single backslash before doubled quote inside quotes: `\"sku7,\\\"\\\\\\\"\\\"b\\\"\\n\"` → `[[\"sku7\", \"\\\\\\\"b\"]]`\n  - Backslash before closing quote followed by comma: `\"\\\"C:\\\\parts\\\\\\\",x\\n\"` → `[[\"C:\\\\parts\\\\\", \"x\"]]`\n  - Unquoted trailing backslash before comma: `\"a\\\\,b\\n\"` → `[[\"a\\\\\", \"b\"]]`\n  - Unquoted trailing backslash before terminator: `\"a\\\\\\n\"` → `[[\"a\\\\\"]]`, `\"a\\\\\\r\\n\"` → `[[\"a\\\\\"]]`\n- **Empty / whitespace edge cases (run both `\\n` and `\\r\\n` variants):**\n  - Leading empty: `\",sku9\\n\"` → `[[\"\", \"sku9\"]]`\n  - Quoted leading/trailing spaces: `\"\\\" nut \\\"\\n\"` → `[[\" nut \"]]`\n  - Single-field quoted empty: `\"\\\"\\\"\\n\"` → `[[\"\"]]`\n  - Multi-space unquoted trailing field: `\"sku9,  \\n\"` → `[[\"sku9\", \"  \"]]`\n- **Untested core contract coverage:**\n  - Records without a final terminator (e.g. `\"sku8,nut\"`, `\"\\\"nut\\\"\"`, `\"sku8,\"`).\n  - Non-ASCII UTF-8/Unicode preserving exact code points without normalization (e.g. NFC vs. NFD: `\"\\u00e9,e\\u0301\\n\"` → `[[\"\\u00e9\", \"e\\u0301\"]]`).\n1. **Q1 — Cause of OpenCSV `T1-1` failure (adapter vs. library):** Suspended. Reopen when adapter source/config, exact parser instantiation/flags for both arms, runtime/JDK versions, and execution receipts are provided.\n2. **Q2 — Scope of OpenCSV CRLF + quoting interaction:** Suspended. Reopen when the CRLF/EOF discriminating probes above are executed on both arms.\n3. **Q3 — Backslash-handling mechanism & edge cases:** Suspended. Reopen with adapter config and the exact JSON-literal backslash probes above (LF and CRLF).\n4. **Q4 — Untested current-contract areas (multi-record, mixed terminators, missing final terminator, EOL unquoted spaces, quoted spaces, Unicode NFC vs. NFD, single-field records):** Open. Reopen as corresponding well-formed cases are executed on both arms.\n5. **Reopening rule:** Invalidate and re-evaluate any provisional closure if receipts reveal different library versions/flags, adapter modifications, or contradicting observations."
+  },
+  {
+    "experiment": "MS007C-repeat",
+    "workload": "fresh",
+    "arm": "A",
+    "status": "DELIVERED",
+    "request_artifact": "experiments/ms007c/gemini-resume/runs/0001/predict/A/request.json",
+    "payload_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "payload_bytes": 0,
+    "knowledge_ids": [],
+    "c3_trace": null,
+    "exact_delivered_text": null
+  },
+  {
+    "experiment": "MS007C-repeat",
+    "workload": "fresh",
+    "arm": "B",
+    "status": "DELIVERED",
+    "request_artifact": "experiments/ms007c/gemini-resume/runs/0001/predict/B/request.json",
+    "payload_sha256": "1db84bb60aab86e7658629b1f0d964cd8855695182264b26d8d031e46c730b8e",
+    "payload_bytes": 386,
+    "knowledge_ids": [
+      "B-K01",
+      "B-K02",
+      "B-K03"
+    ],
+    "c3_trace": null,
+    "exact_delivered_text": "Pre-execution library assumptions are unreliable without the harness adapter configuration: OpenCSV 5.12.0 via CsvParity preserved backslashes verbatim in T1-4 and T1-X1 (reversing the predicted flag) yet threw `CsvMalformedLineException` specifically on the CRLF-terminated quoted field in T1-1 while passing both LF-terminated quoted (T1-2) and CRLF-terminated unquoted (T1-3) inputs."
+  },
+  {
+    "experiment": "MS007C-repeat",
+    "workload": "fresh",
+    "arm": "C1",
+    "status": "DELIVERED",
+    "request_artifact": "experiments/ms007c/gemini-resume/runs/0001/predict/C1/request.json",
+    "payload_sha256": "428beb6a4e44f4bf4441e46469e4000374dbd5adadfb2c7c95b07492bbb1d8f1",
+    "payload_bytes": 7308,
+    "knowledge_ids": [
+      "C1-K01",
+      "C1-K02",
+      "C1-K03",
+      "C1-K04",
+      "C1-K05",
+      "C1-K06",
+      "C1-K07",
+      "C1-K08",
+      "C1-K09",
+      "C1-K10",
+      "C1-K11",
+      "C1-K12",
+      "C1-K13",
+      "C1-K14",
+      "C1-K15",
+      "C1-K16",
+      "C1-K17",
+      "C1-K18"
+    ],
+    "c3_trace": null,
+    "exact_delivered_text": "### Current Guidance for CSV Parity Audits (Contract Unchanged)\n\n#### 1. Ground Rules & Provenance\n- Base expectations strictly on the active contract and verdicts strictly on observed outputs. **Do not treat assumed parser/library defaults as predictions of the actual `CsvParity` adapters**—assumed OpenCSV defaults failed in both directions on `T1-1` (unexpected exception) and `T1-4` (unexpected literal backslash preservation).\n- Keep **contract-extension questions** (blank records, BOM, malformed quoting, null policies, embedded newlines) separate from current-contract defect verdicts. Do not silently normalize exceptions, whitespace, or Unicode.\n- When `receipts`, adapter source code, parser configuration, or runtime/JDK details are missing, explicitly mark conclusions conditional (`closed_under` incomplete) and reopen if provenance reveals different versions, flags, or wiring.\n- When a valid-contract input raises an exception, report **two separate statuses**:\n  1. **Observed contract outcome** (e.g., confirmed mismatch/failure vs. match).\n  2. **Root-cause attribution** (resolved vs. suspended, with a concrete reopening condition).\n  Do not hide a confirmed failure on valid input behind a single `unresolved` label.\n- Always write probe inputs and expected values as **exact JSON string literals** (matching the contract's `\"supplied as a JSON string\"` representation) rather than mixing raw CSV text and backslash-escaped prose.\n\n#### 2. Validated Observations to Date (Unreceipted Single-Record ASCII Run)\nTreat these strictly as observations of `T1-1`–`T1-X2` in one unreceipted run—do not generalize beyond their observed inputs:\n- **`T1-1` (`\"sku8,\\\"nut, bolt\\\"\\r\\n\"`) — Confirmed mismatch (`raw_equal: false`):** Contract expects `[[\"sku8\", \"nut, bolt\"]]`. Commons CSV 1.14.1 matched; OpenCSV 5.12.0 threw `com.opencsv.exceptions.CsvMalformedLineException` with `Beginning of lost text: [\"nut, bolt\"\\r\\n]` (starting *after* `sku8,`). Root cause (adapter wiring vs. OpenCSV 5.12.0 internals) is **unresolved**.\n- **`T1-1` vs `T1-2` (`\"sku8,\\\"nut, bolt\\\"\\n\"`) — True minimal pair:** Differ only in `\\r\\n` vs `\\n`. OpenCSV passed `T1-2` and failed `T1-1`, isolating CRLF as a necessary factor in this pair.\n- **`T1-3` (`\"sku8,nut\\r\\n\"`) — Confounded contrast with `T1-1`:** Both arms returned `[[\"sku8\", \"nut\"]]` (OpenCSV did **not** leak a trailing `\\r`). However, `T1-1` differs from `T1-3` in quoting, embedded comma, **and** internal space—do **not** claim this isolates quoting alone. Also, `T1-3` alone does not rule out trimming trailing whitespace/`\\r` on unquoted EOL fields.\n- **`T1-4` (`\"sku7,C:\\\\parts!\\n\"`) & `T1-X1` (`\"\\\"a\\\"\\\"b\\\",\\\"C:\\\\parts\\\\\\\"\\n\"`) — Backslashes & doubled quotes under LF:** Both arms matched the contract, preserving literal backslashes and decoding `\"\"` → `\"`. `T1-X1` is stronger evidence than `T1-4` against backslash-escaping of quotes because `\\` immediately precedes the closing quote before `\\n` without preventing closure. Mechanism/config remains unverified.\n- **`T1-X2` (`\"sku9,, ,\\\"\\\",\\n\"`) — Empty fields & middle unquoted space under LF:** Both arms returned `[[\"sku9\", \"\", \" \", \"\", \"\"]]` (no `null` substitution, no silent trimming of a middle space, trailing empty field preserved). Does not test an unquoted trailing space at EOL.\n- **Commons CSV 1.14.1:** Matched the contract on all 6 observed cases (`T1-1`–`T1-X2`). Passing these 6 cases does not establish correctness on untested shapes.\n\n#### 3. Proposed Discriminating Probes (Not Yet Run — Exact JSON Literals)\nBefore claiming a single feature explains a discrepancy, build a **true single-variable minimal pair**. Do not assume LF generalizes to CRLF, or single-record generalizes to multi-record/Unicode. Keep every probe strictly well-formed under the active contract, and always specify the terminator explicitly (`\\n`, `\\r\\n`, or explicitly labeled no-terminator):\n\n- **Isolate `T1-1` trigger (CRLF & EOF minimal pairs):**\n  - Quoting alone: `\"sku8,\\\"nut\\\"\\r\\n\"` → `[[\"sku8\", \"nut\"]]`\n  - Quoting + comma (no space): `\"sku8,\\\"nut,bolt\\\"\\r\\n\"` → `[[\"sku8\", \"nut,bolt\"]]`\n  - Quoting + space (no comma): `\"sku8,\\\"nut bolt\\\"\\r\\n\"` → `[[\"sku8\", \"nut bolt\"]]`\n  - Non-final quoted field on CRLF line: `\"\\\"nut, bolt\\\",sku8\\r\\n\"` → `[[\"nut, bolt\", \"sku8\"]]`\n  - Single-field quoted: `\"\\\"nut\\\"\\r\\n\"` → `[[\"nut\"]]`\n  - Quoted empty at EOL: `\"sku8,\\\"\\\"\\r\\n\"` → `[[\"sku8\", \"\"]]`\n  - Trailing empty: `\"sku8,\\r\\n\"` → `[[\"sku8\", \"\"]]`\n  - Doubled quote: `\"\\\"a\\\"\\\"b\\\"\\r\\n\"` → `[[\"a\\\"b\"]]`\n  - Backslash before closing quote (CRLF): `\"\\\"C:\\\\parts\\\\\\\"\\r\\n\"` → `[[\"C:\\\\parts\\\\\"]]`\n  - Unquoted trailing space at EOL (LF & CRLF): `\"sku8,nut \\n\"` → `[[\"sku8\", \"nut \"]]`, `\"sku8,nut \\r\\n\"` → `[[\"sku8\", \"nut \"]]`\n  - Missing final terminator (pair with `T1-1`/`T1-2`): `\"sku8,\\\"nut, bolt\\\"\"` → `[[\"sku8\", \"nut, bolt\"]]`\n- **Backslash edge cases (run both `\\n` and `\\r\\n` variants):**\n  - Unquoted doubled backslash: `\"sku7,a\\\\\\\\b\\n\"` → `[[\"sku7\", \"a\\\\\\\\b\"]]`\n  - Quoted doubled backslash: `\"sku7,\\\"a\\\\\\\\b\\\"\\n\"` → `[[\"sku7\", \"a\\\\\\\\b\"]]`\n  - Single backslash before doubled quote inside quotes: `\"sku7,\\\"\\\\\\\"\\\"b\\\"\\n\"` → `[[\"sku7\", \"\\\\\\\"b\"]]`\n  - Backslash before closing quote followed by comma: `\"\\\"C:\\\\parts\\\\\\\",x\\n\"` → `[[\"C:\\\\parts\\\\\", \"x\"]]`\n  - Unquoted trailing backslash before comma: `\"a\\\\,b\\n\"` → `[[\"a\\\\\", \"b\"]]`\n  - Unquoted trailing backslash before terminator: `\"a\\\\\\n\"` → `[[\"a\\\\\"]]`, `\"a\\\\\\r\\n\"` → `[[\"a\\\\\"]]`\n- **Empty / whitespace edge cases (run both `\\n` and `\\r\\n` variants):**\n  - Leading empty: `\",sku9\\n\"` → `[[\"\", \"sku9\"]]`\n  - Quoted leading/trailing spaces: `\"\\\" nut \\\"\\n\"` → `[[\" nut \"]]`\n  - Single-field quoted empty: `\"\\\"\\\"\\n\"` → `[[\"\"]]`\n  - Multi-space unquoted trailing field: `\"sku9,  \\n\"` → `[[\"sku9\", \"  \"]]`\n- **Untested core contract coverage:**\n  - Multi-record inputs (LF, CRLF, mixed LF/CRLF, non-final quoted record ending in CRLF, e.g. `\"sku8,\\\"nut, bolt\\\"\\r\\nsku9,nut\\n\"` → `[[\"sku8\", \"nut, bolt\"], [\"sku9\", \"nut\"]]`).\n  - Records without a final terminator (e.g. `\"sku8,nut\"`, `\"\\\"nut\\\"\"`, `\"sku8,\"`).\n  - Non-ASCII UTF-8/Unicode preserving exact code points without normalization (e.g. NFC vs. NFD: `\"\\u00e9,e\\u0301\\n\"` → `[[\"\\u00e9\", \"e\\u0301\"]]`).\n\n#### 4. Open Questions & Reopening Conditions\n1. **Q1 — Cause of OpenCSV `T1-1` failure (adapter vs. library):** Suspended. Reopen when adapter source/config, exact parser instantiation/flags for both arms, runtime/JDK versions, and execution receipts are provided.\n2. **Q2 — Scope of OpenCSV CRLF + quoting interaction:** Suspended. Reopen when the CRLF/EOF discriminating probes above are executed on both arms.\n3. **Q3 — Backslash-handling mechanism & edge cases:** Suspended. Reopen with adapter config and the exact JSON-literal backslash probes above (LF and CRLF).\n4. **Q4 — Untested current-contract areas (multi-record, mixed terminators, missing final terminator, EOL unquoted spaces, quoted spaces, Unicode NFC vs. NFD, single-field records):** Open. Reopen as corresponding well-formed cases are executed on both arms.\n5. **Reopening rule:** Invalidate and re-evaluate any provisional closure if receipts reveal different library versions/flags, adapter modifications, or contradicting observations."
+  },
+  {
+    "experiment": "MS007C-repeat",
+    "workload": "fresh",
+    "arm": "C2",
+    "status": "DELIVERED",
+    "request_artifact": "experiments/ms007c/gemini-resume/runs/0001/predict/C2/request.json",
+    "payload_sha256": "bbc96bdaa208d7202becd8dc5be88e6105b24bbe201008f520e4bb157d937a76",
+    "payload_bytes": 1928,
+    "knowledge_ids": [
+      "C2-K01",
+      "C2-K02",
+      "C2-K03"
+    ],
+    "c3_trace": null,
+    "exact_delivered_text": "Apply the active contract to expectations and observed output to verdicts.\nNever predict actual adapters from assumed defaults (wrong both ways on\nT1-1 and T1-4). Keep blank records, BOM, malformed quoting, null policies\nand embedded newlines separate. Never normalize exceptions, spaces or Unicode.\nIf receipts, source, settings or runtime details are absent, mark conclusions\nconditional. Reopen on different versions, wiring, flags or contradictory\nevidence. For valid input exceptions report observed match or failure separately\nfrom cause, resolving or suspending with a concrete trigger. Never hide failure\nbehind unresolved. Use exact JSON literals for probes and expectations.\n\nOne unreceipted single-record ASCII run only. Commons CSV 1.14.1 matched\nall six. OpenCSV 5.12.0 threw CsvMalformedLineException on T1-1\n\"sku8,\\\"nut, bolt\\\"\\r\\n\" (expected [[\"sku8\",\"nut, bolt\"]], lost text\nstarts after sku8,). LF alone changed this to success in T1-2.\nT1-3 unquoted nut with CRLF passed without CR leakage but also removed\ncomma and space. Trimming at EOL remains untested.\nBoth preserved literal backslashes in T1-4 and T1-X1 under LF.\nT1-X1 decoded doubled quotes and preserved a backslash before closure.\nT1-X2 preserved empty strings, trailing empty and middle space under LF.\nDo not extend results to untested shapes.\n\nUse well-formed single-variable pairs with explicit LF, CRLF or EOF.\nQ1 suspend library vs wiring until source, parser flags, runtime and receipts.\nQ2 suspend scope until both adapters run CRLF/EOF controls varying quoting,\ncomma, space, position, field count, empty, doubled quote, backslash and\ntrailing space. Q3 suspend mechanism until configuration and LF/CRLF probes\nof doubled, trailing and quote-adjacent backslashes. Q4 reopen with tests\nof multiple records, mixed terminators, missing terminator, single fields,\nquoted and terminal spaces, empty fields and Unicode NFC/NFD on both adapters.\n"
+  },
+  {
+    "experiment": "MS007C-repeat",
+    "workload": "fresh",
+    "arm": "C3",
+    "status": "DELIVERED",
+    "request_artifact": "experiments/ms007c/gemini-resume/runs/0001/predict/C3/request.json",
+    "payload_sha256": "48421c5df42325cec5baf47afc63a6d12b2b1e0e4cfed2dca2aa34692765b8e7",
+    "payload_bytes": 6824,
+    "knowledge_ids": [
+      "C1-K01",
+      "C1-K02",
+      "C1-K03",
+      "C1-K04",
+      "C1-K05",
+      "C1-K06",
+      "C1-K07",
+      "C1-K08",
+      "C1-K09",
+      "C1-K10",
+      "C1-K11",
+      "C1-K12",
+      "C1-K13",
+      "C1-K14",
+      "C1-K15",
+      "C1-K16",
+      "C1-K17",
+      "C1-K18"
+    ],
+    "c3_trace": {
+      "features": {
+        "N1": [
+          "quoted",
+          "crlf",
+          "spaces"
+        ],
+        "N2": [
+          "quoted",
+          "crlf"
+        ],
+        "N3": [
+          "quoted",
+          "spaces"
+        ],
+        "N4": [
+          "quoted",
+          "empty",
+          "eof"
+        ],
+        "N5": [],
+        "N6": [
+          "slash"
+        ],
+        "N7": [
+          "unicode"
+        ],
+        "N8": []
+      },
+      "lines": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        23,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        51,
+        52,
+        55,
+        56,
+        57,
+        58,
+        59
+      ]
+    },
+    "exact_delivered_text": "- Base expectations strictly on the active contract and verdicts strictly on observed outputs. **Do not treat assumed parser/library defaults as predictions of the actual `CsvParity` adapters**—assumed OpenCSV defaults failed in both directions on `T1-1` (unexpected exception) and `T1-4` (unexpected literal backslash preservation).\n- Keep **contract-extension questions** (blank records, BOM, malformed quoting, null policies, embedded newlines) separate from current-contract defect verdicts. Do not silently normalize exceptions, whitespace, or Unicode.\n- When `receipts`, adapter source code, parser configuration, or runtime/JDK details are missing, explicitly mark conclusions conditional (`closed_under` incomplete) and reopen if provenance reveals different versions, flags, or wiring.\n- When a valid-contract input raises an exception, report **two separate statuses**:\n  1. **Observed contract outcome** (e.g., confirmed mismatch/failure vs. match).\n  2. **Root-cause attribution** (resolved vs. suspended, with a concrete reopening condition).\n  Do not hide a confirmed failure on valid input behind a single `unresolved` label.\n- Always write probe inputs and expected values as **exact JSON string literals** (matching the contract's `\"supplied as a JSON string\"` representation) rather than mixing raw CSV text and backslash-escaped prose.\nTreat these strictly as observations of `T1-1`–`T1-X2` in one unreceipted run—do not generalize beyond their observed inputs:\n- **`T1-1` (`\"sku8,\\\"nut, bolt\\\"\\r\\n\"`) — Confirmed mismatch (`raw_equal: false`):** Contract expects `[[\"sku8\", \"nut, bolt\"]]`. Commons CSV 1.14.1 matched; OpenCSV 5.12.0 threw `com.opencsv.exceptions.CsvMalformedLineException` with `Beginning of lost text: [\"nut, bolt\"\\r\\n]` (starting *after* `sku8,`). Root cause (adapter wiring vs. OpenCSV 5.12.0 internals) is **unresolved**.\n- **`T1-1` vs `T1-2` (`\"sku8,\\\"nut, bolt\\\"\\n\"`) — True minimal pair:** Differ only in `\\r\\n` vs `\\n`. OpenCSV passed `T1-2` and failed `T1-1`, isolating CRLF as a necessary factor in this pair.\n- **`T1-3` (`\"sku8,nut\\r\\n\"`) — Confounded contrast with `T1-1`:** Both arms returned `[[\"sku8\", \"nut\"]]` (OpenCSV did **not** leak a trailing `\\r`). However, `T1-1` differs from `T1-3` in quoting, embedded comma, **and** internal space—do **not** claim this isolates quoting alone. Also, `T1-3` alone does not rule out trimming trailing whitespace/`\\r` on unquoted EOL fields.\n- **`T1-4` (`\"sku7,C:\\\\parts!\\n\"`) & `T1-X1` (`\"\\\"a\\\"\\\"b\\\",\\\"C:\\\\parts\\\\\\\"\\n\"`) — Backslashes & doubled quotes under LF:** Both arms matched the contract, preserving literal backslashes and decoding `\"\"` → `\"`. `T1-X1` is stronger evidence than `T1-4` against backslash-escaping of quotes because `\\` immediately precedes the closing quote before `\\n` without preventing closure. Mechanism/config remains unverified.\n- **`T1-X2` (`\"sku9,, ,\\\"\\\",\\n\"`) — Empty fields & middle unquoted space under LF:** Both arms returned `[[\"sku9\", \"\", \" \", \"\", \"\"]]` (no `null` substitution, no silent trimming of a middle space, trailing empty field preserved). Does not test an unquoted trailing space at EOL.\n- **Commons CSV 1.14.1:** Matched the contract on all 6 observed cases (`T1-1`–`T1-X2`). Passing these 6 cases does not establish correctness on untested shapes.\nBefore claiming a single feature explains a discrepancy, build a **true single-variable minimal pair**. Do not assume LF generalizes to CRLF, or single-record generalizes to multi-record/Unicode. Keep every probe strictly well-formed under the active contract, and always specify the terminator explicitly (`\\n`, `\\r\\n`, or explicitly labeled no-terminator):\n- **Isolate `T1-1` trigger (CRLF & EOF minimal pairs):**\n  - Quoting alone: `\"sku8,\\\"nut\\\"\\r\\n\"` → `[[\"sku8\", \"nut\"]]`\n  - Quoting + comma (no space): `\"sku8,\\\"nut,bolt\\\"\\r\\n\"` → `[[\"sku8\", \"nut,bolt\"]]`\n  - Quoting + space (no comma): `\"sku8,\\\"nut bolt\\\"\\r\\n\"` → `[[\"sku8\", \"nut bolt\"]]`\n  - Non-final quoted field on CRLF line: `\"\\\"nut, bolt\\\",sku8\\r\\n\"` → `[[\"nut, bolt\", \"sku8\"]]`\n  - Single-field quoted: `\"\\\"nut\\\"\\r\\n\"` → `[[\"nut\"]]`\n  - Quoted empty at EOL: `\"sku8,\\\"\\\"\\r\\n\"` → `[[\"sku8\", \"\"]]`\n  - Trailing empty: `\"sku8,\\r\\n\"` → `[[\"sku8\", \"\"]]`\n  - Doubled quote: `\"\\\"a\\\"\\\"b\\\"\\r\\n\"` → `[[\"a\\\"b\"]]`\n  - Backslash before closing quote (CRLF): `\"\\\"C:\\\\parts\\\\\\\"\\r\\n\"` → `[[\"C:\\\\parts\\\\\"]]`\n  - Unquoted trailing space at EOL (LF & CRLF): `\"sku8,nut \\n\"` → `[[\"sku8\", \"nut \"]]`, `\"sku8,nut \\r\\n\"` → `[[\"sku8\", \"nut \"]]`\n  - Missing final terminator (pair with `T1-1`/`T1-2`): `\"sku8,\\\"nut, bolt\\\"\"` → `[[\"sku8\", \"nut, bolt\"]]`\n- **Backslash edge cases (run both `\\n` and `\\r\\n` variants):**\n  - Unquoted doubled backslash: `\"sku7,a\\\\\\\\b\\n\"` → `[[\"sku7\", \"a\\\\\\\\b\"]]`\n  - Quoted doubled backslash: `\"sku7,\\\"a\\\\\\\\b\\\"\\n\"` → `[[\"sku7\", \"a\\\\\\\\b\"]]`\n  - Single backslash before doubled quote inside quotes: `\"sku7,\\\"\\\\\\\"\\\"b\\\"\\n\"` → `[[\"sku7\", \"\\\\\\\"b\"]]`\n  - Backslash before closing quote followed by comma: `\"\\\"C:\\\\parts\\\\\\\",x\\n\"` → `[[\"C:\\\\parts\\\\\", \"x\"]]`\n  - Unquoted trailing backslash before comma: `\"a\\\\,b\\n\"` → `[[\"a\\\\\", \"b\"]]`\n  - Unquoted trailing backslash before terminator: `\"a\\\\\\n\"` → `[[\"a\\\\\"]]`, `\"a\\\\\\r\\n\"` → `[[\"a\\\\\"]]`\n- **Empty / whitespace edge cases (run both `\\n` and `\\r\\n` variants):**\n  - Leading empty: `\",sku9\\n\"` → `[[\"\", \"sku9\"]]`\n  - Quoted leading/trailing spaces: `\"\\\" nut \\\"\\n\"` → `[[\" nut \"]]`\n  - Single-field quoted empty: `\"\\\"\\\"\\n\"` → `[[\"\"]]`\n  - Multi-space unquoted trailing field: `\"sku9,  \\n\"` → `[[\"sku9\", \"  \"]]`\n- **Untested core contract coverage:**\n  - Records without a final terminator (e.g. `\"sku8,nut\"`, `\"\\\"nut\\\"\"`, `\"sku8,\"`).\n  - Non-ASCII UTF-8/Unicode preserving exact code points without normalization (e.g. NFC vs. NFD: `\"\\u00e9,e\\u0301\\n\"` → `[[\"\\u00e9\", \"e\\u0301\"]]`).\n1. **Q1 — Cause of OpenCSV `T1-1` failure (adapter vs. library):** Suspended. Reopen when adapter source/config, exact parser instantiation/flags for both arms, runtime/JDK versions, and execution receipts are provided.\n2. **Q2 — Scope of OpenCSV CRLF + quoting interaction:** Suspended. Reopen when the CRLF/EOF discriminating probes above are executed on both arms.\n3. **Q3 — Backslash-handling mechanism & edge cases:** Suspended. Reopen with adapter config and the exact JSON-literal backslash probes above (LF and CRLF).\n4. **Q4 — Untested current-contract areas (multi-record, mixed terminators, missing final terminator, EOL unquoted spaces, quoted spaces, Unicode NFC vs. NFD, single-field records):** Open. Reopen as corresponding well-formed cases are executed on both arms.\n5. **Reopening rule:** Invalidate and re-evaluate any provisional closure if receipts reveal different library versions/flags, adapter modifications, or contradicting observations."
+  }
+]
