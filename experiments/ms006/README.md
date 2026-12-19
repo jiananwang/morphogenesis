@@ -1,8 +1,8 @@
 # MS006 | Independent rule evolution pilot
 
 Design checkpoint on 301a57214ea8b3153d50eb0f3fa9585a92467767 plus
-the separate [schema fix](schema/README.md). Paid execution pending owner
-authorization. No formal cohort, mutation, hidden assessment or causal claim.
+the separate [schema fix](schema/README.md). **SUSPEND at T2.** See [findings](findings.md) and the
+[approved spending limit](activation.md). No formal cohort, mutation, hidden assessment or causal claim.
 MS005 and MS005B are historical context for the operator only. Their shared
 starter discrepancy motivates the first task. Different caps and retries
 preclude pooling those pilots.
