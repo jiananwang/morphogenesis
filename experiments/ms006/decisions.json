@@ -1,1 +1,26 @@
-{"AT1":["CCCCCCCF","CFCCCCCCCCCC"],"BT1":["CCCCCCCF","C?CCCCCCCCCC"],"CT1":["CCCCCCCF","C?CCCCCCCCCC"]}
+{
+  "AT1": [
+    "CCCCCCCF",
+    "CFCCCCCCCCCC"
+  ],
+  "BT1": [
+    "CCCCCCCF",
+    "C?CCCCCCCCCC"
+  ],
+  "CT1": [
+    "CCCCCCCF",
+    "C?CCCCCCCCCC"
+  ],
+  "AT2": [
+    "CCCCCCCC",
+    "C?CCCCC?CCCC"
+  ],
+  "BT2": [
+    "CFC?CCCF",
+    "CFCCCCCFCCCC"
+  ],
+  "CT2": [
+    "C?C???C?",
+    "C?CCCCC?C?C?"
+  ]
+}

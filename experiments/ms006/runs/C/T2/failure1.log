@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspace/morphogenesis/experiments/ms006/run.py", line 142, in <module>
+    main()
+  File "/workspace/morphogenesis/experiments/ms006/run.py", line 130, in main
+    decision, previous = call('evolve'+str(depth),evolve(history+[item],ref,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/morphogenesis/experiments/ms006/run.py", line 68, in call
+    assert result['model']==model and result['finish']=='STOP' and u['serviceTier']=='standard'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

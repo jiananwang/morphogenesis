@@ -1,0 +1,6 @@
+{"case_id": "T2-1", "input": "v7,\"plain\"\r\n"}
+{"case_id": "T2-2", "input": "\"v,7\",plain\r\n"}
+{"case_id": "T2-3", "input": "v7,\"plain\""}
+{"case_id": "T2-4", "input": "v7,\"a\"\"b\"\r\n"}
+{"case_id": "T2-X1", "input": "v7,\"a,b\"\r\n"}
+{"case_id": "T2-X2", "input": "v7,\"a b\"\r\n"}

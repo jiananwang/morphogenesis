@@ -27,7 +27,7 @@ for arm in 'ABC':
             charges[p.parent.name]=[i,c,t,round(cost,8),round(r['seconds'],3)]
         if arm+d.name not in codes:
             continue
-        rows=read(d/'feedback.json')['observations']
+        rows=json.loads(read(d/'review/request.json')['contents'][0]['parts'][0]['text'].split('\n')[-1])['observations']
         assert rows==[json.loads(x) for x in (d/'java/raw.jsonl').read_text().splitlines()]
         assert (d/'java/raw.jsonl').read_bytes()==(d/'java/repeat.jsonl').read_bytes()
         assert [r['input'] for r in rows[:4]]==read(Path('tasks.json'))[int(d.name[1])-1][1]
