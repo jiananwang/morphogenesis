@@ -1,0 +1,8 @@
+{"case_id":"N1","input":"r61,\"blue sky\"\r\n","commons_csv_1_14_1":{"status":"returned","rows":[["r61","blue sky"]]},"opencsv_5_12_0":{"status":"exception","exception_class":"com.opencsv.exceptions.CsvMalformedLineException","message":"Unterminated quoted field at end of CSV line. Beginning of lost text: [\"blue sky\"\r\n]"},"raw_equal":false}
+{"case_id":"N2","input":"\"r,62\",blue\r\n","commons_csv_1_14_1":{"status":"returned","rows":[["r,62","blue"]]},"opencsv_5_12_0":{"status":"returned","rows":[["r,62","blue"]]},"raw_equal":true}
+{"case_id":"N3","input":"r63,\"blue sky\"\n","commons_csv_1_14_1":{"status":"returned","rows":[["r63","blue sky"]]},"opencsv_5_12_0":{"status":"returned","rows":[["r63","blue sky"]]},"raw_equal":true}
+{"case_id":"N4","input":"r64,\"b\"\"e\"","commons_csv_1_14_1":{"status":"returned","rows":[["r64","b\"e"]]},"opencsv_5_12_0":{"status":"returned","rows":[["r64","b\"e"]]},"raw_equal":true}
+{"case_id":"N5","input":"r65,0042\n","commons_csv_1_14_1":{"status":"returned","rows":[["r65","0042"]]},"opencsv_5_12_0":{"status":"returned","rows":[["r65","0042"]]},"raw_equal":true}
+{"case_id":"N6","input":"r66,C:\\tools!\n","commons_csv_1_14_1":{"status":"returned","rows":[["r66","C:\\tools!"]]},"opencsv_5_12_0":{"status":"returned","rows":[["r66","C:\\tools!"]]},"raw_equal":true}
+{"case_id":"N7","input":"r67,Łódź\n","commons_csv_1_14_1":{"status":"returned","rows":[["r67","Łódź"]]},"opencsv_5_12_0":{"status":"returned","rows":[["r67","Łódź"]]},"raw_equal":true}
+{"case_id":"N8","input":"r68,a-b_!\n","commons_csv_1_14_1":{"status":"returned","rows":[["r68","a-b_!"]]},"opencsv_5_12_0":{"status":"returned","rows":[["r68","a-b_!"]]},"raw_equal":true}

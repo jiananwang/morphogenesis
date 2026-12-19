@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "java",
+    "-cp",
+    "target/classes:target/dependency/*",
+    "research.morphogenesis.CsvParity",
+    "/workspace/morphogenesis/experiments/ms007c/gemini-resume/runs/0001/java/cases.jsonl"
+  ],
+  "cwd": "/workspace/morphogenesis/experiments/exp-01-parity-dumbbell/runner"
+}

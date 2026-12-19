@@ -1,0 +1,8 @@
+{"case_id": "N1", "input": "r61,\"blue sky\"\r\n"}
+{"case_id": "N2", "input": "\"r,62\",blue\r\n"}
+{"case_id": "N3", "input": "r63,\"blue sky\"\n"}
+{"case_id": "N4", "input": "r64,\"b\"\"e\""}
+{"case_id": "N5", "input": "r65,0042\n"}
+{"case_id": "N6", "input": "r66,C:\\tools!\n"}
+{"case_id": "N7", "input": "r67,Łódź\n"}
+{"case_id": "N8", "input": "r68,a-b_!\n"}

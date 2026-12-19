@@ -1,0 +1,4 @@
+{
+  "recovered_from": "response.raw.json",
+  "reason": "ledger write collision after provider response; no second provider call"
+}
