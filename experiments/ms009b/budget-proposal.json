@@ -1,0 +1,46 @@
+{
+  "status": "PROPOSED; owner authorization required before dispatch",
+  "provider": "Google Gemini Developer API",
+  "requested_model_alias": "gemini-helium",
+  "reasoning": "HIGH",
+  "service_tier": "standard",
+  "planning_fx_jpy_per_usd": 200,
+  "reference_rates_usd_per_million": {
+    "input": 1.5,
+    "output_including_reasoning": 7.5
+  },
+  "option_jpy_500": {
+    "total_cap_jpy": 500,
+    "rate_fuse_jpy": 400,
+    "max_generation_requests_if_full_output_reserved": 4,
+    "worst_case_output_reservation_jpy": 330,
+    "complete_paired_feedback_loop": false,
+    "disposition": "Not sufficient for the full MS009 plan; no paid call should be made under this option."
+  },
+  "proposed_complete_pilot": {
+    "total_cap_jpy": 1600,
+    "rate_fuse_jpy": 1280,
+    "max_generation_requests": 14,
+    "max_output_tokens_per_request": 55000,
+    "max_total_output_tokens": 770000,
+    "max_total_counted_input_tokens_including_1024_per_call_overhead": 200000,
+    "max_per_arm_generation_requests": 10,
+    "max_per_arm_input_tokens": 150000,
+    "max_per_arm_output_tokens": 550000,
+    "worst_case_output_reservation_jpy": 1155,
+    "worst_case_input_reservation_jpy": 60,
+    "maximum_planned_reservation_jpy": 1215,
+    "fuse_headroom_jpy": 65,
+    "total_cap_headroom_jpy": 385,
+    "actual_billing": "UNKNOWN; rate-based upper reservation is not an invoice",
+    "cached_input_tokens": "Record when reported; do not assume savings"
+  },
+  "dispatch_rules": [
+    "Recheck provider rates before the first request.",
+    "Do not dispatch until explicit owner approval of the exact total cap and fuse is archived.",
+    "Reserve the full 55,000-token output ceiling plus counted input and 1,024 input-token overhead before each generation request.",
+    "If the full request cannot fit the fuse, stop; do not lower output ceiling and retry.",
+    "Never retry a truncated, interrupted, failed or unknown-completion request automatically.",
+    "Stop on the first missing usage record, model/config mismatch or cumulative ceiling violation."
+  ]
+}

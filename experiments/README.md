@@ -21,8 +21,10 @@ These experiments test the open hypotheses in the [project README](../README.md)
 | [MS008A — Knowledge attribution](ms008a/README.md) | Offline analysis complete | Case-level reconstruction, attribution and candidate mutations |
 | [MS008B — Knowledge mutation](ms008b/PLAN.md) | Prepared, not executed | Versioned mutation operations and candidate C4 |
 | [MS008C — Independent blind validation](ms008c/PREREGISTRATION.md) | Proposed, not frozen or executed | A/C1/C3/C4 blind comparison protocol |
-| [MS008D — Feedback and recursive introspection](ms008d/README.md) | Offline scoring correction complete; paid loop pending owner authorization | Adapter-aware rescoring and bounded feedback evolution |
+| [MS008D — Feedback and recursive introspection](ms008d/README.md) | Exploratory feedback boundaries complete; E2 knowledge-payload contamination documented | Adapter-aware rescoring, feedback and recursive introspection |
 | [MS008E — Cross-model transfer](ms008e/PLAN.md) | Prepared, not executed | Future cross-model knowledge transfer, including DeepSeek |
+| [MS009A — Baseline and evaluation freeze](ms009a/README.md) | Prepared; no MS009 model calls | Frozen MS008D starting tree, public evidence inventory and private task/evaluator commitments |
+| [MS009B — Diagnosis and candidate variation](ms009b/README.md) | Prepared; owner budget approval and candidate sandbox required | Evidence-grounded evolution, candidate implementation, paired A/B tasks and inheritance |
 
 ## Hypotheses and falsification lines
 
