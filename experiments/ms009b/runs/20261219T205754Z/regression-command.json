@@ -1,0 +1,10 @@
+{
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "exit_code": 1,
+  "environment": {
+    "PYTHONUTF8": "1",
+    "GEMINI_API_KEY": "PRESENT_NOT_READ_OR_RECORDED"
+  },
+  "stderr_sha256": "0e5def7c54dc2306a47a4fa990efe75e48e4e939ffb6396ca03c91c0a7df5f78",
+  "command": "python -m unittest discover -s tests -p test_ms009_preflight.py -v"
+}

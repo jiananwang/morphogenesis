@@ -1,16 +1,15 @@
 {
-  "approved_total_cap_jpy": 1600,
-  "approved_rate_fuse_jpy": 1280,
+  "approved_total_cap_jpy": 2000,
+  "approved_rate_fuse_jpy": 1600,
   "approved_model_alias": "gemini-helium",
   "reasoning": "HIGH",
   "maximum_generation_requests": 14,
   "maximum_output_tokens_per_request": 55000,
   "approval_recorded_at_utc": "2026-12-19T18:51:50Z",
   "approval_source": "Owner approval in the current conversation",
-  "activation_status": "SUSPENDED_AFTER_INCOMPLETE_REQUEST",
   "candidate_executor_attestation": {
     "executor_id": "docker-desktop:b5de1a45-18d1-4e05-a0b1-38b545d9d785",
-    "configuration_revision": "Docker Engine 29.10.2; python:3.12-slim-bookworm sha256:8a7e7cc04fd3e2bd787f7f24e22d5d119aa590d429b50c95dfe12b3abe52f48b; network=none; read-only root; cap-drop ALL; no-new-privileges; explicit env allowlist; single read-only public probe mount",
+    "configuration_revision": "Docker Engine 29.10.2; image python:3.12-slim-bookworm pinned sha256:8a7e7cc04fd3e2bd787f7f24e22d5d119aa590d429b50c95dfe12b3abe52f48b; network=none; read-only root; cap-drop ALL; no-new-privileges; explicit env allowlist; single read-only public probe mount",
     "filesystem_isolated": true,
     "network_disabled": true,
     "credentials_absent": true,
@@ -23,11 +22,18 @@
     "candidate_code_executed": false,
     "validation_scope": "Executor isolation setup probe only. No candidate implementation validation is claimed. Candidate source must be reviewed, mounted alone with its required public deterministic checks, and executed in a new attempt under this configuration before evaluator selection.",
     "evidence_references": [
-      "experiments/ms009b/runs/20261219T195431Z/preflight.json",
-      "experiments/ms009b/runs/20261219T195630Z/execution.json",
-      "experiments/ms009b/runs/20261219T195630Z/container.stdout.txt",
+      "experiments/ms009b/runs/20261219T205754Z/docker-info-command.json",
+      "experiments/ms009b/runs/20261219T205754Z/executor-probe-record.json",
+      "experiments/ms009b/runs/20261219T205754Z/container.stdout.txt",
+      "experiments/ms009b/runs/20261219T205754Z/container.stderr.txt",
       "experiments/ms009b/runs/20261219T195630Z/public-tests/executor_probe.py"
     ]
   },
-  "suspension_reason": "First generation attempt returned HTTP 503 with provider completion UNKNOWN. Frozen plan requires retaining the reservation and stopping dispatch without retry."
+  "activation_status": "SUSPENDED_AFTER_INCOMPLETE_REQUEST",
+  "budget_amendment": "experiments/ms009b/runs/20261219T205754Z/OWNER_RESUMPTION_AMENDMENT.json",
+  "suspension_reason": "The one owner-authorized resumption attempt returned HTTP 503 with provider completion UNKNOWN. Both generation attempts remain counted and fully reserved. No retry or later role call is authorized by the amendment.",
+  "resume_authorized_at_utc": "2026-12-19T20:57:54Z",
+  "resumption_amendment": "experiments/ms009b/runs/20261219T205754Z/OWNER_RESUMPTION_AMENDMENT.json",
+  "latest_incomplete_attempt": "experiments/ms009b/runs/20261219T205754Z/calls/02-evolution-resumption/request-error.json",
+  "suspended_at_utc": "2026-12-19T21:05:47Z"
 }
