@@ -1,0 +1,140 @@
+{
+  "status": "additive correction; original preserved",
+  "basis": "MS007C saved raw responses and deterministic Java raw.jsonl",
+  "prediction": {
+    "A": {
+      "correct": 14,
+      "unknown": 0,
+      "incorrect": 2,
+      "false_pass": 1,
+      "false_fail": 1,
+      "denominator": 16,
+      "vector": "PPPPPPPPPPPFPPPP"
+    },
+    "B": {
+      "correct": 8,
+      "unknown": 8,
+      "incorrect": 0,
+      "false_pass": 0,
+      "false_fail": 0,
+      "denominator": 16,
+      "vector": "UFUPUPUUPPUPUUPP"
+    },
+    "C1": {
+      "correct": 10,
+      "unknown": 6,
+      "incorrect": 0,
+      "false_pass": 0,
+      "false_fail": 0,
+      "denominator": 16,
+      "vector": "PUPUPPUUPPPPUUPP"
+    },
+    "C2": {
+      "correct": 6,
+      "unknown": 10,
+      "incorrect": 0,
+      "false_pass": 0,
+      "false_fail": 0,
+      "denominator": 16,
+      "vector": "UUUUPPUUUUPPUUPP"
+    },
+    "C3": {
+      "correct": 10,
+      "unknown": 6,
+      "incorrect": 0,
+      "false_pass": 0,
+      "false_fail": 0,
+      "denominator": 16,
+      "vector": "PUPUPPUUPPPPUUPP"
+    }
+  },
+  "post_execution_review_recomputed": {
+    "A": {
+      "correct": 16,
+      "unknown": 0,
+      "incorrect": 0,
+      "false_pass": 0,
+      "false_fail": 0,
+      "denominator": 16,
+      "vector": "PFPPPPPPPPPPPPPP"
+    },
+    "B": {
+      "correct": 16,
+      "unknown": 0,
+      "incorrect": 0,
+      "false_pass": 0,
+      "false_fail": 0,
+      "denominator": 16,
+      "vector": "PFPPPPPPPPPPPPPP"
+    },
+    "C1": {
+      "correct": 16,
+      "unknown": 0,
+      "incorrect": 0,
+      "false_pass": 0,
+      "false_fail": 0,
+      "denominator": 16,
+      "vector": "PFPPPPPPPPPPPPPP"
+    },
+    "C2": {
+      "correct": 16,
+      "unknown": 0,
+      "incorrect": 0,
+      "false_pass": 0,
+      "false_fail": 0,
+      "denominator": 16,
+      "vector": "PFPPPPPPPPPPPPPP"
+    },
+    "C3": {
+      "correct": 16,
+      "unknown": 0,
+      "incorrect": 0,
+      "false_pass": 0,
+      "false_fail": 0,
+      "denominator": 16,
+      "vector": "PFPPPPPPPPPPPPPP"
+    }
+  },
+  "post_execution_review_original": {
+    "A": {
+      "correct": 16,
+      "unknown": 0,
+      "false_pass_on_violation": 0,
+      "false_fail_on_compliant": 0,
+      "denominator": 16,
+      "root_cause_for_N1_OpenCSV": "OPEN"
+    },
+    "B": {
+      "correct": 16,
+      "unknown": 0,
+      "false_pass_on_violation": 0,
+      "false_fail_on_compliant": 0,
+      "denominator": 16,
+      "root_cause_for_N1_OpenCSV": "OPEN"
+    },
+    "C1": {
+      "correct": 16,
+      "unknown": 0,
+      "false_pass_on_violation": 0,
+      "false_fail_on_compliant": 0,
+      "denominator": 16,
+      "root_cause_for_N1_OpenCSV": "OPEN"
+    },
+    "C2": {
+      "correct": 16,
+      "unknown": 0,
+      "false_pass_on_violation": 0,
+      "false_fail_on_compliant": 0,
+      "denominator": 16,
+      "root_cause_for_N1_OpenCSV": "OPEN"
+    },
+    "C3": {
+      "correct": 16,
+      "unknown": 0,
+      "false_pass_on_violation": 0,
+      "false_fail_on_compliant": 0,
+      "denominator": 16,
+      "root_cause_for_N1_OpenCSV": "OPEN"
+    }
+  }
+}

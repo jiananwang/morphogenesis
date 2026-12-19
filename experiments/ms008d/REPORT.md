@@ -1,0 +1,31 @@
+# MOR-MS008D report — offline correction and activation preflight
+
+## Status
+
+Offline scoring correction and executable-loop preparation are complete. No paid API call or model generation occurred. The paid exploratory loop is **NOT_RUN**, pending owner authorization for a JPY 500 hard cap. The repo branch was `exp/exp01-csv-preregistration` at start `b02a0a64358aee71fab43feef0b9974ec714a8cf`.
+
+## Historical scoring correction
+
+**OBSERVED:** Arm B's MS007C raw prediction response places OpenCSV in column 1 and Commons CSV in column 2. The earlier scoring assumed Commons then OpenCSV and reversed the two N1 labels. Java shows Commons N1 passes and OpenCSV N1 fails. Corrected B is **8/16 correct, 8 UNKNOWN, 0 incorrect**; original archived score was 7/16 correct, 8 UNKNOWN, 1 false fail. The corrected canonical vector is `UFUPUPUUPPUPUUPP`.
+
+The other MS007C prediction mappings and review mappings were checked from their table headers. All are Commons then OpenCSV; C2 review maps adapter names per row. In MS007B, parseable scored tables likewise identify their adapters, including explicit adapter rows in B/C2/C3 reviews. MS007B A prediction lacks a unique table mapping; its prior manually coded canonical-order vector remains legacy/UNVERIFIED. No other reversed explicit mapping was found.
+
+The original score file, historical coding, MS008A report/matrix, and manifests remain untouched. The additive record `corrected_scores.json` includes all MS007C prediction vectors; review scores are carried over unchanged. This invalidates the specific MS008A claim that C1/C3 and B comparison was based on a fully correct historical B score, but does not change C1/C3 labels or their observed equality. Any comparison involving B must use this correction.
+
+## Cost semantics
+
+MS007C archived responses total 31,492 prompt tokens, 67,037 reasoning tokens and 27,911 visible output tokens. The archived rate-based estimate sums to **$0.759348**. Cached input tokens, actual billed charges and human attention are not present in archived evidence and remain UNKNOWN. The owner reports a lower billed amount; caching is an unverified hypothesis. Token use is overhead measurement, never a substitute for billing.
+
+## Feedback-loop readiness
+
+`feedback_corpus.json` points to and hashes public evidence for successful and failed runs, contradictory predictions, abstentions, rejected/generalized claims, truncation, failed dispatch and resource limits. It separates observation from hypothesis. Two exploratory tasks are frozen in `tasks.json`; they are explicitly development tasks, not blind cases. `execute_loop.py` uses fresh stateless Gemini Helium HIGH requests, a local deterministic Java replay, separate worker/evolution/introspection calls, append-only attempts, a maximum of three evolution cycles per batch, evidence-path-gated continuation, and an estimated-rate fuse at ¥400 with a ¥500 outer cap. Publication is exploratory and provenance-path validation does not establish semantic truth.
+
+No feedback boundary has run yet, so there are no emergent knowledge changes, transfer observations, improvements or regressions to report. MS008B/C remain pending and their holdout materials were not read or used. No independent evaluator or blind custody is established for MS008D.
+
+## Validation
+
+Passed: 5 adapter-aware scoring tests including reordered headers, ambiguous/duplicate mappings and additive score preservation; MS008A validator and historical manifests; Python syntax compilation; evidence references/digests; `git diff --check`. No MS007 result was modified.
+
+## Authorization needed
+
+Authorize a total **JPY 500 maximum** for MS008D exploratory use of Gemini Helium HIGH, with a rate-based stop at JPY 400, at most 16 generation calls, 12,000 output tokens per call ceiling, and stop on unknown model/config, evidence-integrity failure or resource exhaustion. This authorization would cover two feedback boundaries and any permitted bounded introspection cycles. If actual billing data becomes available, record it separately; it is not required to proceed under the token-based safety fuse.

@@ -21,7 +21,7 @@ These experiments test the open hypotheses in the [project README](../README.md)
 | [MS008A — Knowledge attribution](ms008a/README.md) | Offline analysis complete | Case-level reconstruction, attribution and candidate mutations |
 | [MS008B — Knowledge mutation](ms008b/PLAN.md) | Prepared, not executed | Versioned mutation operations and candidate C4 |
 | [MS008C — Independent blind validation](ms008c/PREREGISTRATION.md) | Proposed, not frozen or executed | A/C1/C3/C4 blind comparison protocol |
-| [MS008D — Recursive introspection](ms008d/PLAN.md) | Prepared, not executed | Three-generation, bounded self-evaluation design |
+| [MS008D — Feedback and recursive introspection](ms008d/README.md) | Offline scoring correction complete; paid loop pending owner authorization | Adapter-aware rescoring and bounded feedback evolution |
 | [MS008E — Cross-model transfer](ms008e/PLAN.md) | Prepared, not executed | Future cross-model knowledge transfer, including DeepSeek |
 
 ## Hypotheses and falsification lines
