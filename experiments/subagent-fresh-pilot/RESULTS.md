@@ -12,4 +12,3 @@ Both workers returned identical held-out predictions. Their accuracy is below pe
 This is one synthetic task with one response per arm. It does not estimate a stable treatment effect, support statistical testing, or establish generalization to other tasks. The agents had no technical isolation from tools or file access. No API request or candidate-code execution occurred.
 
 The scoring key includes the seed, full registered predicate family, training labels, and held-out labels. Its canonical JSON SHA-256 is `3512fe33209930eb2f18f77558cddb8b10458fe8b8a5560d37124c6772b46dc4`.
-

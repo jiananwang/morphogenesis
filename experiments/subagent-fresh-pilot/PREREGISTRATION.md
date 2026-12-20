@@ -21,4 +21,3 @@ Subagents are the sole experiment participants. No external model/API requests o
 
 ## Protocol deviations
 None at preregistration.
-
