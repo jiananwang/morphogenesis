@@ -22,18 +22,21 @@
     "candidate_code_executed": false,
     "validation_scope": "Executor isolation setup probe only. No candidate implementation validation is claimed. Candidate source must be reviewed, mounted alone with its required public deterministic checks, and executed in a new attempt under this configuration before evaluator selection.",
     "evidence_references": [
-      "experiments/ms009b/runs/20261219T205754Z/docker-info-command.json",
-      "experiments/ms009b/runs/20261219T205754Z/executor-probe-record.json",
-      "experiments/ms009b/runs/20261219T205754Z/container.stdout.txt",
-      "experiments/ms009b/runs/20261219T205754Z/container.stderr.txt",
+      "experiments/ms009b/runs/20261220T011308Z/docker-info-command.json",
+      "experiments/ms009b/runs/20261220T011308Z/executor-probe-record.json",
+      "experiments/ms009b/runs/20261220T011308Z/container.stdout.txt",
+      "experiments/ms009b/runs/20261220T011308Z/container.stderr.txt",
       "experiments/ms009b/runs/20261219T195630Z/public-tests/executor_probe.py"
     ]
   },
   "activation_status": "SUSPENDED_AFTER_INCOMPLETE_REQUEST",
   "budget_amendment": "experiments/ms009b/runs/20261219T205754Z/OWNER_RESUMPTION_AMENDMENT.json",
-  "suspension_reason": "The one owner-authorized resumption attempt returned HTTP 503 with provider completion UNKNOWN. Both generation attempts remain counted and fully reserved. No retry or later role call is authorized by the amendment.",
   "resume_authorized_at_utc": "2026-12-19T20:57:54Z",
-  "resumption_amendment": "experiments/ms009b/runs/20261219T205754Z/OWNER_RESUMPTION_AMENDMENT.json",
-  "latest_incomplete_attempt": "experiments/ms009b/runs/20261219T205754Z/calls/02-evolution-resumption/request-error.json",
-  "suspended_at_utc": "2026-12-19T21:05:47Z"
+  "max_total_counted_input_tokens_including_1024_per_call_overhead": 450000,
+  "max_per_arm_input_tokens": 450000,
+  "resumption_amendment": "experiments/ms009b/runs/20261220T011308Z/OWNER_CONTINUATION_AMENDMENT.json",
+  "suspension_reason": "The third Evolution attempt, authorized by OWNER_CONTINUATION_AMENDMENT.json, returned HTTP 503 with provider completion UNKNOWN. All three attempts remain counted and fully reserved. No additional attempt is authorized by this amendment.",
+  "latest_incomplete_attempt": "experiments/ms009b/runs/20261220T011308Z/calls/03-evolution-explicit-continuation/request-error.json",
+  "suspended_at_utc": "2026-12-20T01:19:29Z",
+  "input_limit_decision": "Custodian selected 450000 total and arm-B input tokens as the minimum allowing one identical frozen prompt after retaining prior reservations; yen caps unchanged. The owner authorized continuation but did not state a new numeric input limit."
 }

@@ -1,0 +1,11 @@
+{
+  "stdout_sha256": "6309ade062b093ce8c329bfe4fb53b8f71cfbe97ad2e678ca5e4a0ac518434d9",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "command": "python experiments/ms009b/audit_prompt.py --role EVOLUTION experiments/ms009b/runs/20261220T011308Z/prompts/evolution-initial.txt",
+  "environment": {
+    "GEMINI_API_KEY": "PRESENT_NOT_READ_OR_RECORDED",
+    "PYTHONUTF8": "1",
+    "MS009_MATERIALS_DIR": "experiments/ms009b/public-materials"
+  },
+  "exit_code": 0
+}

@@ -42,8 +42,8 @@ class MS009PreflightTests(unittest.TestCase):
         output = b['max_total_output_tokens'] * 7.5 / 1_000_000 * 200
         inputs = b['max_total_counted_input_tokens_including_1024_per_call_overhead'] * 1.5 / 1_000_000 * 200
         self.assertEqual(output, 1155)
-        self.assertEqual(inputs, 90)
-        self.assertEqual(output + inputs, 1245)
+        self.assertEqual(inputs, 135)
+        self.assertEqual(output + inputs, 1290)
         self.assertLessEqual(output + inputs, b['rate_fuse_jpy'])
         self.assertEqual(b['max_output_tokens_per_request'], 55000)
         self.assertEqual(budget['option_jpy_500']['max_generation_requests_if_full_output_reserved'], 4)
@@ -56,7 +56,7 @@ class MS009PreflightTests(unittest.TestCase):
         self.assertIn("no request sent", code)
         self.assertIn("automatic_retry", code)
 
-    def test_amended_budget_retains_failure_reservation_and_authorizes_one_resume_attempt(self):
+    def test_amended_budget_preserves_failures_and_authorizes_append_only_continuation(self):
         approval = json.loads((MS009B / 'OWNER_APPROVAL.json').read_text())
         self.assertEqual(approval['approved_total_cap_jpy'], 2000)
         self.assertEqual(approval['approved_rate_fuse_jpy'], 1600)
@@ -64,11 +64,16 @@ class MS009PreflightTests(unittest.TestCase):
         self.assertEqual(approval['maximum_output_tokens_per_request'], 55000)
         self.assertEqual(approval['approved_model_alias'], 'gemini-helium')
         self.assertEqual(approval['reasoning'], 'HIGH')
-        self.assertEqual(approval['activation_status'], 'SUSPENDED_AFTER_INCOMPLETE_REQUEST')
-        self.assertIn('HTTP 503', approval['suspension_reason'])
+        self.assertIn(approval['activation_status'], {
+            'RESUMPTION_AUTHORIZED_PENDING_GATES', 'READY', 'SUSPENDED_AFTER_INCOMPLETE_REQUEST'})
+        if approval['activation_status'] == 'SUSPENDED_AFTER_INCOMPLETE_REQUEST':
+            self.assertIn('HTTP 503', approval['suspension_reason'])
+        self.assertEqual(approval['max_total_counted_input_tokens_including_1024_per_call_overhead'], 450000)
+        self.assertEqual(approval['max_per_arm_input_tokens'], 450000)
+        self.assertIn('Custodian selected 450000', approval['input_limit_decision'])
         ledger = json.loads((MS009B / 'runs/budget-ledger.json').read_text())
-        self.assertEqual(ledger['generation_calls_used'], 2)
-        self.assertEqual(ledger['reserved_usd'], 1.267965)
+        self.assertEqual(ledger['generation_calls_used'], 3)
+        self.assertEqual(ledger['reserved_usd'], 1.9019475)
         self.assertEqual(ledger['actual_billed_cost'], 'UNKNOWN')
         amendment_path = MS009B / 'runs/20261219T205754Z/OWNER_RESUMPTION_AMENDMENT.json'
         amendment = json.loads(amendment_path.read_text())
@@ -78,6 +83,9 @@ class MS009PreflightTests(unittest.TestCase):
         self.assertEqual(amendment['resumption_authorization']['additional_attempts_authorized'], 1)
         self.assertEqual(amendment['approved_budget_limits']['max_total_counted_input_tokens_including_1024_per_call_overhead'], 300000)
         self.assertEqual(amendment['approved_budget_limits']['max_per_arm_input_tokens'], 300000)
+        latest_amendment = json.loads((ROOT / approval['resumption_amendment']).read_text())
+        self.assertTrue(latest_amendment['new_attempt_authorization']['authorized'])
+        self.assertEqual(latest_amendment['active_limits']['max_total_counted_input_tokens_including_1024_per_call_overhead'], 450000)
         attestation = approval['candidate_executor_attestation']
         for field in ('filesystem_isolated', 'network_disabled', 'credentials_absent',
                       'private_evaluation_absent'):

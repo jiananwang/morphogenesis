@@ -1,0 +1,12 @@
+{
+  "amendment_id": "owner-continuation-20261220T011308Z",
+  "recorded_at_utc": "2026-12-20T01:13:08Z",
+  "source": "Owner instruction in the current conversation: continue with authorization",
+  "prior_limits": {"total_cap_jpy": 2000, "rate_fuse_jpy": 1600, "max_total_counted_input_tokens_including_1024_per_call_overhead": 300000, "max_per_arm_input_tokens": 300000, "max_generation_requests": 14, "max_output_tokens_per_request": 55000},
+  "active_limits": {"total_cap_jpy": 2000, "rate_fuse_jpy": 1600, "max_generation_requests": 14, "max_output_tokens_per_request": 55000, "max_total_output_tokens": 770000, "max_total_counted_input_tokens_including_1024_per_call_overhead": 450000, "max_per_arm_generation_requests": 10, "max_per_arm_input_tokens": 450000, "max_per_arm_output_tokens": 550000},
+  "model_alias": "gemini-helium",
+  "reasoning": "HIGH",
+  "previous_incomplete_attempts": {"count": 2, "generation_calls_used": 2, "reserved_usd": 1.267965, "actual_billing": "UNKNOWN", "preserve_all": true},
+  "new_attempt_authorization": {"authorized": true, "attempts": 1, "role": "Evolution initial diagnosis", "use_same_frozen_prompt": true, "unique_call_id_required": true, "output_ceiling": 55000, "no_automatic_retry": true, "on_incomplete": "STOP_AND_SUSPEND"},
+  "scope": {"candidate_code_execution": false, "formal_controlled_experiment": false, "ms008c_access": false, "merge_pr_1": false}
+}

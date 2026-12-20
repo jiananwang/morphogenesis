@@ -1,0 +1,9 @@
+{
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": {
+    "GEMINI_API_KEY": "PRESENT_NOT_READ_OR_RECORDED"
+  },
+  "command": "docker info",
+  "exit_code": 0,
+  "stdout_sha256": "c5e617aa678552f6eda13e9672b44e604db69cfb3e2ea8289c63a8e85ec70799"
+}

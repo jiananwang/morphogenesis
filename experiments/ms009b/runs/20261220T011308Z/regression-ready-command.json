@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "command": "python -m unittest discover -s tests -v",
+  "environment": {
+    "GEMINI_API_KEY": "PRESENT_NOT_READ_OR_RECORDED",
+    "PYTHONUTF8": "1",
+    "validation_worktree": "ms009-utf8",
+    "core_autocrlf": "false"
+  },
+  "stderr_sha256": "79d62d4a2f26216e729a3a7d0663f808e0a2b049f6450e535ecff0ff4d8b3fee",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

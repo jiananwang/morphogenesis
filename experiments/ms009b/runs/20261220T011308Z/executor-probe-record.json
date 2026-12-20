@@ -1,0 +1,34 @@
+{
+  "test_sha256": "4da492ba93dca6d5da4d7da2d83fcaa3eb954735cf3e8d15ab02bf892d4ac1c1",
+  "probe_type": "custodian-authored public setup probe; not candidate code or private evaluation",
+  "command": "docker run --pull=never --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --pids-limit 64 --memory 512m --cpus 1 --user 65534:65534 --env LANG=C --env PATH=/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin --env PYTHONDONTWRITEBYTECODE=1 --tmpfs /tmp:rw,noexec,nosuid,nodev,size=16m,uid=65534,gid=65534 --mount type=bind,source=C:/github-work/morphogenesis/.worktrees/ms009-exp01/experiments/ms009b/runs/20261220T011308Z/public-tests,target=/checks,readonly sha256:8a7e7cc04fd3e2bd787f7f24e22d5d119aa590d429b50c95dfe12b3abe52f48b python /checks/executor_probe.py",
+  "exit_code": 0,
+  "stdout_sha256": "6f1bd0c9b1d4618bcdb36f26c1084bfe5f7aa68be7c90cafc90c2b908f52fd8a",
+  "run_id": "20261220T011308Z",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "model_requests_made": 0,
+  "environment": {
+    "docker_socket_mounted": false,
+    "pids_limit": 64,
+    "container_user": "65534:65534",
+    "docker_context": "desktop-linux",
+    "capabilities": "all dropped",
+    "private_materials_mounted": false,
+    "host_os": "Windows",
+    "container_env_allowlist": [
+      "LANG=C",
+      "PATH=/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin",
+      "PYTHONDONTWRITEBYTECODE=1"
+    ],
+    "docker_engine_version": "29.10.2",
+    "security": "no-new-privileges",
+    "memory_limit": "512m",
+    "image_id": "sha256:8a7e7cc04fd3e2bd787f7f24e22d5d119aa590d429b50c95dfe12b3abe52f48b",
+    "network": "none",
+    "cpu_limit": 1,
+    "root_filesystem": "read-only"
+  },
+  "milestone": "MOR-MS009B",
+  "test_file": "public-tests/executor_probe.py",
+  "candidate_code_executed": false
+}
