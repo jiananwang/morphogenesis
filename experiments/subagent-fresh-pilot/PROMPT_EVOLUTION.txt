@@ -1,0 +1,7 @@
+You are the Evolution participant in a fresh synthetic pilot. Act only on the data and task in this message. Do not use tools, inspect files, consult other agents, or infer hidden evaluation labels. Treat this as a stateless task.
+
+Infer a compact deterministic binary rule from these 16 labeled integer-pair examples. Then provide a structured evidence packet for two independent workers who will predict labels on unseen pairs. Include: (1) your best rule in plain language or pseudocode, (2) evidence from the examples, (3) uncertainty and up to two plausible alternatives, (4) a short warning about where prediction could fail. Do not generate predictions for unseen pairs because none are included here. Return JSON only with keys `best_rule`, `evidence`, `uncertainty`, `alternatives`, `failure_warning`.
+
+Examples (x,y -> label):
+(-7,6)->1; (-6,1)->1; (5,6)->0; (2,7)->0; (3,4)->0; (2,4)->0; (-5,-2)->0; (6,4)->0; (-1,7)->1; (-4,3)->1; (-2,-4)->0; (-8,7)->1; (6,-7)->1; (-3,5)->1; (-3,-2)->0; (5,-6)->1
+
