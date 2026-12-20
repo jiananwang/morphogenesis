@@ -1,0 +1,18 @@
+{
+  "run_id": "subagent-pilot-01",
+  "worker_freeze_utc": "2026-12-20T12:51:01Z",
+  "dispatches_completed_before_workers": 1,
+  "evolution_status": "PROPOSED",
+  "source_sha256": {
+    "task_inputs": "7c5f25e1aa8ba19b105012de0e3b1362c21d30c2d0f44cf01c3d493563d303f9",
+    "worker_template": "9cc7ec2c654f8a8bb0622774e411fd227f4799726d03b5d427fa1d0963a601e7"
+  },
+  "evolution_output_sha256": "e9b3a2f5d2bd9ba92b03421329561da0d7c3c9e7a4798605d4849c6b54b751aa",
+  "worker_prompt_a_sha256": "eef6c207d087c2b0ec7ca12fc520f3deb4e54cdd7006ceae3bcebccebbefc65c",
+  "worker_prompt_b_sha256": "e29aef27ac644768d841ba3f7e12e59701bcfe104e1cedb1b57cd3583fcba89e",
+  "case_count": 8,
+  "judgment_count": 16,
+  "expected_c0_read_before_freeze": false,
+  "expected_rows_in_prompts": false,
+  "ms008c_accessed": false
+}
