@@ -14,5 +14,9 @@
   "judgment_count": 16,
   "expected_c0_read_before_freeze": false,
   "expected_rows_in_prompts": false,
-  "ms008c_accessed": false
+  "ms008c_accessed": false,
+  "workers_frozen_utc": "2026-12-20T12:52:50Z",
+  "worker_a_response_sha256": "61aa355fd5021200943e4b79b243ff14f44665b9a757ba911e75ffc776d57559",
+  "worker_b_response_sha256": "904e29d8083c55567b4134ba75d9e96e5eeb336b0dce988d32443f7bfdaeba3d",
+  "all_worker_outputs_frozen_before_evaluator_access": true
 }
