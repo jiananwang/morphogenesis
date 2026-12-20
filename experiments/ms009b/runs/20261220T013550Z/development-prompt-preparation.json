@@ -1,0 +1,27 @@
+{
+  "run_id": "20261220T013550Z",
+  "role": "DEVELOPMENT",
+  "provider": "DeepSeek API",
+  "model": "deepseek-flash",
+  "baseline_commit": "3c610e94952913e8b773488326fa879c6c53b9ff",
+  "selected_evolution_output_sha256": "3ca2d9c5c738a267bb2ada1c44d29965191af85b5d33b03dd1b8b99d44c38694",
+  "source_files": [
+    {
+      "path": "experiments/ms008d/execute_loop.py",
+      "git_blob": "75b536057a7888ac7c7bcbd5fce4ec227611bbbf",
+      "sha256": "241abdea3825ff1c1b1393742ad577180cdb4e11429612026779920ab358299a",
+      "bytes": 16910
+    },
+    {
+      "path": "experiments/ms008d/resume_loop.py",
+      "git_blob": "01924bce5fc76648f0741bd7e29441d6e2bc27cd",
+      "sha256": "7f111c91a4a318f1c756191f4fdf3b55606d4b733929cc7b28f3a48d8b828a73",
+      "bytes": 21170
+    }
+  ],
+  "prompt_sha256": "723ccd59b5d9672fe0d93c901ab3627a8d63194d3c583acd19618469a5b96e18",
+  "characters": 44795,
+  "task_fixtures_included": false,
+  "evaluator_answers_included": false,
+  "reasoning_content_included": false
+}

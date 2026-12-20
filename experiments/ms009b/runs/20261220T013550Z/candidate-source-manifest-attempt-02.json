@@ -1,0 +1,10 @@
+{
+  "candidate/execute_loop.py": {
+    "sha256": "4c7f64d035772a8358ac2c618e5a0f7981b280487acd3257af7dcf52726977aa",
+    "bytes": 18292
+  },
+  "public-tests/test_worker_payload.py": {
+    "sha256": "0bb9c3dff8bf2788f28935cdd4abebf166c9e070fe8a6e27aa6596358355553c",
+    "bytes": 1221
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "prompt_sha256": "97d8843650e2e21cfc1faf937eb58b44225d2940b0b4ff6fd308f0c923a9d229",
+  "credential_value_included": false,
+  "command": "POST https://api.deepseek.com/chat/completions model=deepseek-flash max_tokens=55000 stream=false; prompt file experiments/ms009b/runs/20261220T013550Z/prompts/evolution-initial.txt; Authorization source=Windows User DEEPSEEK_API_KEY; credential value omitted",
+  "environment": {
+    "GEMINI_API_KEY": "NOT_USED",
+    "DEEPSEEK_API_KEY": "PRESENT_USER_SCOPE_VALUE_NOT_LOGGED"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "prior_deepseek_smoke_rate_estimate_usd": 1.005E-05,
+  "per_request_provider_context_limit": 1000000,
+  "generation_attempt_after": 4,
+  "generation_limit": 14,
+  "total_cap_jpy": 2000,
+  "output_rate_usd_per_million": 1.2,
+  "provider": "DeepSeek API",
+  "input_rate_usd_per_million": 0.3,
+  "input_reservation_tokens": 1001024,
+  "output_reservation_tokens": 55000,
+  "api_key_value_persisted": false,
+  "projected_exposure_usd": 2.2682647499999997,
+  "prior_gemini_reserved_usd": 1.9019475,
+  "generation_attempts_before": 3,
+  "new_reservation_usd": 0.3663072,
+  "rate_fuse_jpy": 1600,
+  "aggregate_input_cap": "NONE",
+  "model": "deepseek-flash",
+  "projected_exposure_jpy": 453.6529499999999,
+  "rate_basis": "peak"
+}

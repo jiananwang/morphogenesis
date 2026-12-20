@@ -1,0 +1,495 @@
+# Development role — MS009
+
+You receive one selected candidate proposal and an exact allowlisted source snapshot from the frozen baseline. Implement that proposal as a small, reviewable and reversible change in the candidate copy. If the proposal is not executable, conflicts with the source, or cannot be implemented within its stated scope, report that without inventing a broader redesign.
+
+Do not edit L0, C0, historical records, frozen evaluation rules, test labels, resource limits, credentials or other arms. You do not receive future task fixtures, expected answers, evaluator code or results. Do not add network access, dependencies, agents, services, databases, vector stores or broad abstractions unless the selected proposal explicitly justifies them with existing evidence. Never embed credentials. Assume no network and no secrets are available.
+
+Return a unified diff, concise implementation notes, exact offline commands, anticipated behavior changes and rollback path. A code change is a candidate only; the independent frozen evaluator decides whether it passes.
+
+
+## Selected candidate proposal from the Evolution role
+
+**Decision rationale.** The relevant failure is observed, not hypothetical. `OBSERVATION`: MS008D’s E2 request was recorded as `published-v01` but actually contained the superseded Cycle 1 draft, an internal hypothesis ledger, operational notes, and other material outside the intended worker entry (`publication-audit.json`). The audit correctly found that E2’s four correct predictions cannot isolate the effect of curated knowledge.
+
+The starting source shows both sides of this boundary. `resume_loop.py` now contains the custodian-authored `worker_payload()` extraction and only activates explicit `published_worker_entries`; that implementation is an inherited correction, not a discovery by this role, and its effectiveness in a subsequent paid worker task is still unverified. In contrast, `execute_loop.py` still publishes the entire evolution response and places it in `ACTIVE KNOWLEDGE` for later workers. Thus the generic publication path still has the same class of exposure that the E2 audit observed. This inference is from visible source behavior, not hidden model reasoning.
+
+**Candidate scope.** The candidate is narrow: at the generic loop’s PUBLISH boundary, only explicitly marked worker-facing entries may become active worker knowledge. The complete proposal remains archived for audit, but superseded text, internal hypotheses, and operational material outside those entries must not be assembled into the worker prompt. Missing, malformed, or empty worker-entry data should fail closed—preserve the candidate and prior active knowledge, and do not dispatch it as an active publication. This deliberately does not address knowledge compression, C4, retrieval policy, abstention, root cause, output limits, or the general quality of evolved rules.
+
+The concept is inherited from the MS008D publication audit, its explicit `next_required_correction`, and earlier model process suggestions to separate worker entries from evolution history. Applying that repair to `execute_loop.py`, whose publication path still differs from the patched continuation path, is what is newly proposed here; it is not an independent rediscovery.
+
+**Observed problem and assumed scope.** The credible failure path is deterministic: a PUBLISH response can contain both explicit worker entries and excluded internal material, after which the generic loop passes the whole response to a fresh worker. The candidate assumes future evolution proposals retain the existing `published_worker_entries` convention seen in public MS008D candidates. It does not assume that extraction improves prediction accuracy, reduces cost, or proves that any inherited rule is useful. It also does not assume that the generic loop is necessarily the only future invocation path.
+
+**Benefit and counterevidence.** The scoped benefit is deterministic separation of audit history from worker input, making any later inheritance claim refer to an identifiable worker-facing payload rather than a conflated response. This can be demonstrated without a paid model call. Counterevidence limits the claim: the already patched continuation path has not been exercised by a later paid worker; E2’s successful predictions are confounded; and the small MS007/MS008 comparisons do not establish that compacting or filtering domain knowledge improves coverage. Therefore the candidate must not promise improved accuracy or lower total cost.
+
+**Possible harm.** Fail-closed extraction may withhold knowledge if a model uses an unexpected format or puts a necessary caveat outside the explicit entry. Tightening delivery could also reduce useful counterexamples. These risks favor preserving the previous active version rather than silently repairing or broadening a candidate. Extraction does not sanitize undesirable fields that a model itself places inside `published_worker_entries`; that remains outside this candidate’s claim.
+
+**Planned validation and rollback.** Before any frozen evaluator result is claimed, offline deterministic checks can use synthetic and public historical candidate text to verify that: explicit entries are delivered; excluded markers and superseded sections are absent from assembled active knowledge; malformed or absent entries do not replace prior knowledge; archived raw proposals remain unchanged; and recorded payload bytes/digests match what would be dispatched. Existing regression and freeze checks remain unchanged, with no private task content or paid calls involved. Rollback to the exact starting tree is required if legitimate protocol-conforming entries are rejected, excluded material reaches the worker payload, a historical or immutable check fails, or replay is not stable. Final acceptance remains for the frozen evaluator.
+
+**What remains unknown.** Whether the extraction boundary is sufficient for actual future responses; whether it changes worker coverage, abstention, or cost; whether later inheritance occurs at all; and whether the generic loop is the path used by a later task. Actual billing and human attention also remain unknown. These are reasons not to generalize the candidate, not reasons to add broader retrieval, compression, or introspection machinery now. Prior C4 and broad packaging proposals remain unvalidated proposals and are not adopted here.
+
+CANDIDATE
+
+## Frozen baseline source snapshot
+
+Baseline commit: `3c610e94952913e8b773488326fa879c6c53b9ff`. The following allowlisted files are provided exactly from that commit.
+
+
+### experiments/ms008d/execute_loop.py
+```python
+"""Two-boundary MS008D loop. Does not run without an explicit CLI cap.
+
+Network use occurs only when invoked after owner approval; never logs API keys.
+Each attempt writes with exclusive creation to preserve failures.
+"""
+import argparse, csv, hashlib, json, os, re, subprocess, time, urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+HERE=Path(__file__).resolve().parent
+REPO=HERE.parents[1]
+MODEL="gemini-helium"
+INPUT_RATE=1.50
+OUTPUT_RATE=7.50
+FX=200
+CAP_USD=2.50
+FUSE_USD=2.00
+MAX_OUTPUT=55000
+MAX_GENERATIONS=16
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,*args): return None
+
+def write_new(path,value):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    with path.open('x',encoding='utf-8') as f: json.dump(value,f,ensure_ascii=False,indent=2);f.write('\n')
+
+def post(method,body,key):
+    req=urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:{method}",
+        data=json.dumps(body,ensure_ascii=False).encode(),
+        headers={"x-goog-api-key":key,"Content-Type":"application/json"})
+    opener=urllib.request.build_opener(NoRedirect)
+    with opener.open(req,timeout=240) as resp: return json.load(resp)
+
+def response_text(data):
+    c=(data.get('candidates') or [{}])[0]
+    return ''.join(p.get('text','') for p in c.get('content',{}).get('parts',[]) if not p.get('thought'))
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--approved-cap-jpy',type=int,required=True)
+    ap.add_argument('--run-id',default=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ'))
+    ap.add_argument('--protocol-dir',default='protocol-v2')
+    args=ap.parse_args()
+    if args.approved_cap_jpy!=500:
+        raise SystemExit('This frozen proposal requires explicit approval of exactly JPY 500; no calls made.')
+    key=os.environ.get('GEMINI_API_KEY','').strip()
+    if not key: raise SystemExit('Existing GEMINI_API_KEY unavailable; no calls made.')
+    protocol=HERE/args.protocol_dir
+    lock=json.loads((protocol/'lock.json').read_text())
+    for rel,digest in lock['files'].items():
+        if hashlib.sha256((protocol/rel).read_bytes()).hexdigest()!=digest:
+            raise SystemExit(f'Frozen protocol digest mismatch: {rel}; no calls made.')
+    global_budget_path=HERE/'runs/budget-ledger.json'
+    global_budget=json.loads(global_budget_path.read_text()) if global_budget_path.exists() else {
+        'approved_cap_jpy':500,'planning_fx_jpy_per_usd':FX,'rate_fuse_jpy':400,
+        'max_generate_calls_total':MAX_GENERATIONS,'generate_calls_used':0,'rate_based_estimated_usd':0.0}
+    if global_budget['generate_calls_used']>=MAX_GENERATIONS: raise SystemExit('Global generation-call ceiling reached; no calls made.')
+    run=HERE/'runs'/args.run_id
+    run.mkdir(parents=True,exist_ok=False)
+    ledger={'cap_jpy':500,'fx_jpy_per_usd':FX,'cap_usd':CAP_USD,'rate_fuse_usd':FUSE_USD,
+            'prior_estimated_usd':global_budget['rate_based_estimated_usd'],'estimated_usd':0.0,'estimated_jpy':0.0,'actual_billed_cost':None,
+            'actual_billed_status':'UNKNOWN; requires billing evidence','human_attention':'UNKNOWN',
+            'generation_calls':0,'model':MODEL,'reasoning':'HIGH'}
+    write_new(run/'budget.json',ledger)
+    write_new(run/'protocol-lock.json',lock)
+    write_new(run/'run-config.json',{'protocol_dir':args.protocol_dir,'protocol_version':lock['protocol_version'],
+        'protocol_lock_sha256':hashlib.sha256((protocol/'lock.json').read_bytes()).hexdigest(),
+        'runner_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        'budget_base_generation_calls':global_budget['generate_calls_used'],'budget_base_estimated_usd':global_budget['rate_based_estimated_usd']})
+    tasks=json.loads((protocol/'tasks.json').read_text())['tasks']
+    corpus=json.loads((protocol/'feedback_corpus.json').read_text())
+    active=''
+    call_index=0
+
+    def gen(role,prompt):
+        nonlocal call_index,ledger
+        call_index+=1
+        if global_budget['generate_calls_used']+call_index>MAX_GENERATIONS: raise RuntimeError('global hard generation-call ceiling reached')
+        folder=run/f'calls/{call_index:02d}-{role}'
+        folder.mkdir(parents=True,exist_ok=False)
+        contents=[{'role':'user','parts':[{'text':prompt}]}]
+        try:
+            count=post('countTokens',{'contents':contents},key)
+        except Exception as exc:
+            write_new(folder/'count-error.json',{'type':type(exc).__name__,'message':str(exc),'exit_status':'FAILED_OR_INTERRUPTED'})
+            with (HERE/'runs/budget-events.jsonl').open('a',encoding='utf-8') as ef:
+                ef.write(json.dumps({'event_type':'countTokens-error','run_id':args.run_id,'role':role,'estimated_cost':'UNKNOWN','error_type':type(exc).__name__},ensure_ascii=False)+'\n')
+            raise
+        write_new(folder/'count.json',count)
+        with (HERE/'runs/budget-events.jsonl').open('a',encoding='utf-8') as ef:
+            ef.write(json.dumps({'event_type':'countTokens-success','run_id':args.run_id,'role':role,'counted_tokens':count.get('totalTokens'),'rate_based_generation_cost':0,'actual_billed_cost':'UNKNOWN'},ensure_ascii=False)+'\n')
+        inp=count.get('totalTokens',0)
+        input_reserve=inp*INPUT_RATE/1_000_000
+        left=FUSE_USD-global_budget['rate_based_estimated_usd']-ledger['estimated_usd']-input_reserve
+        full_cap_cost=MAX_OUTPUT*OUTPUT_RATE/1_000_000
+        if left<full_cap_cost:
+            write_new(folder/'budget-stop.json',{'remaining_estimate_usd':left,'full_output_ceiling_reserve_usd':full_cap_cost})
+            raise RuntimeError('budget fuse stopped before generation rather than lowering output ceiling')
+        out_cap=MAX_OUTPUT
+        body={'contents':contents,'generationConfig':{'maxOutputTokens':out_cap,'thinkingConfig':{'thinkingLevel':'HIGH'}}}
+        write_new(folder/'request.json',body)
+        write_new(folder/'reservation.json',{'input_tokens_reserved':inp,'output_token_ceiling':out_cap,
+            'rate_based_worst_case_usd':input_reserve+out_cap*OUTPUT_RATE/1_000_000,'remaining_fuse_usd_before_call':left})
+        start=time.monotonic()
+        try:
+            data=post('generateContent',body,key)
+            # Save provider response before any interpretation or validation.
+            write_new(folder/'response.raw.json',data)
+            u=data.get('usageMetadata',{})
+            visible=u.get('candidatesTokenCount',0);reasoning=u.get('thoughtsTokenCount',0);cached=u.get('cachedContentTokenCount')
+            estimated=(u.get('promptTokenCount',inp)*INPUT_RATE+(visible+reasoning)*OUTPUT_RATE)/1_000_000
+            write_new(folder/'usage.json',{'input_tokens':u.get('promptTokenCount',inp),'cached_input_tokens':cached,
+                'reasoning_tokens':reasoning,'visible_output_tokens':visible,'estimated_usd':estimated,
+                'actual_billed_cost':None,'actual_billed_status':'UNKNOWN','elapsed_seconds':time.monotonic()-start,
+                'model_version':data.get('modelVersion'),'response_id':data.get('responseId'),
+                'finish_reason':(data.get('candidates') or [{}])[0].get('finishReason')})
+            ledger['estimated_usd']+=estimated;ledger['estimated_jpy']=ledger['estimated_usd']*FX
+            ledger['generation_calls']=call_index
+            write_new(folder/'ledger-after.json',ledger)
+            global_budget['generate_calls_used']+=1
+            global_budget['rate_based_estimated_usd']+=estimated
+            global_budget['rate_based_estimated_jpy']=global_budget['rate_based_estimated_usd']*FX
+            global_budget['actual_billed_cost']='UNKNOWN'
+            global_budget['latest_run_id']=args.run_id
+            global_budget_path.write_text(json.dumps(global_budget,ensure_ascii=False,indent=2)+'\n')
+            with (HERE/'runs/budget-events.jsonl').open('a',encoding='utf-8') as ef:
+                ef.write(json.dumps({'run_id':args.run_id,'call_id':call_index,'role':role,'input_tokens':u.get('promptTokenCount',inp),
+                    'cached_input_tokens':cached,'reasoning_tokens':reasoning,'visible_output_tokens':visible,
+                    'rate_based_estimated_usd':estimated,'actual_billed_cost':'UNKNOWN'},ensure_ascii=False)+'\n')
+            if global_budget['rate_based_estimated_usd']>FUSE_USD or global_budget['rate_based_estimated_usd']>CAP_USD:
+                raise RuntimeError('post-call estimated budget ceiling exceeded; response preserved')
+            return response_text(data),data
+        except Exception as exc:
+            # If response was already persisted, preserve it; interruption/error is separate.
+            write_new(folder/'failure.json',{'type':type(exc).__name__,'message':str(exc),'elapsed_seconds':time.monotonic()-start,'exit_status':'FAILED_OR_INTERRUPTED'})
+            raise
+
+    runner=REPO/'experiments/exp-01-parity-dumbbell/runner'
+    java_cmd=['java','-cp','target/classes:target/dependency/*','research.morphogenesis.CsvParity']
+    feedback=[]
+    for task in tasks:
+        tid=task['task_id']
+        predict_prompt=(protocol/'prompts/worker.md').read_text()+"\n\nTASK AND COMMON CONTRACT\n"+json.dumps(task,ensure_ascii=False)+"\n\nACTIVE KNOWLEDGE\n"+(active or '[none]')+"\n\nBefore execution, predict each adapter outcome and uncertainty. Return case and adapter labels with rationale and evidence. Do not run anything in this call."
+        pred,_=gen('worker-predict',predict_prompt)
+        tdir=run/f'tasks/{tid}'
+        tdir.mkdir(parents=True,exist_ok=False)
+        cases=tdir/'cases.jsonl'
+        with cases.open('x',encoding='utf-8') as f:
+            for cid,val in task['cases'].items(): f.write(json.dumps({'case_id':cid,'input':val},ensure_ascii=False)+'\n')
+        observations=[]
+        for label in ('raw','repeat'):
+            out=tdir/f'{label}.jsonl';err=tdir/f'{label}.stderr.log'
+            try:
+                with out.open('xb') as stdout,err.open('xb') as stderr:
+                    proc=subprocess.run(java_cmd+[str(cases.resolve())],cwd=runner,stdout=stdout,stderr=stderr,timeout=60)
+            except subprocess.TimeoutExpired:
+                write_new(tdir/f'{label}.interrupted.json',{'state':'INTERRUPTED','exit_code':'UNKNOWN; process timed out'})
+                raise
+            write_new(tdir/f'{label}.exit.json',{'code':proc.returncode})
+            observations.append(out.read_bytes())
+            if proc.returncode!=0: raise RuntimeError(f'{tid} Java {label} failed; evidence preserved')
+        write_new(tdir/'raw.sha256',{'sha256':hashlib.sha256(observations[0]).hexdigest(),'repeat_sha256':hashlib.sha256(observations[1]).hexdigest()})
+        if observations[0]!=observations[1]: raise RuntimeError(f'{tid} Java repeated output differs')
+        observed=[json.loads(x) for x in observations[0].splitlines()]
+        review_prompt=(protocol/'prompts/worker.md').read_text()+"\n\nTASK\n"+json.dumps(task,ensure_ascii=False)+"\n\nPREDICTION\n"+pred+"\n\nDETERMINISTIC JAVA OUTPUT\n"+json.dumps(observed,ensure_ascii=False)+"\n\nACTIVE KNOWLEDGE\n"+(active or '[none]')+"\n\nSeparate observed compliance, root cause, uncertainty, and provide the six requested feedback answers."
+        review,_=gen('worker-review',review_prompt)
+        write_new(tdir/'worker-record.json',{'task_id':tid,'prediction':pred,'feedback':review,'java_output':observed,'knowledge_version':'none' if not active else hashlib.sha256(active.encode()).hexdigest()})
+        feedback.append({'task_id':tid,'prediction':pred,'feedback':review,'java_output':observed})
+        prior_cycle=[]
+        for depth in range(1,4):
+            evolution_prompt=(protocol/'prompts/evolution.md').read_text()+"\n\nPUBLIC INITIAL FEEDBACK CORPUS\n"+json.dumps(corpus,ensure_ascii=False)+"\n\nCURRENT FEEDBACK BATCH\n"+json.dumps(feedback,ensure_ascii=False)+"\n\nCURRENT PUBLISHED WORKING KNOWLEDGE\n"+(active or '[none]')+"\n\nPRIOR RECURSIVE CYCLES\n"+json.dumps(prior_cycle,ensure_ascii=False)+"\n\nCYCLE\n"+str(depth)
+            proposal,_=gen('knowledge-evolution',evolution_prompt)
+            intro_prompt=(protocol/'prompts/introspection.md').read_text()+"\n\nEVOLUTION INPUT AND PROPOSAL\n"+evolution_prompt+"\n\nEVOLUTION MODEL RESPONSE\n"+proposal+"\n\nIf recommending CONTINUE, state `Expected information or verification: ...` and `Expected evidence path: experiments/...`. A next cycle will retrieve that existing public artifact; no new external result is assumed."
+            decision,_=gen('evolution-introspection',intro_prompt)
+            ddir=run/f'evolution/{tid}/cycle-{depth}';ddir.mkdir(parents=True,exist_ok=False)
+            write_new(ddir/'proposal.json',{'text':proposal})
+            write_new(ddir/'introspection.json',{'text':decision})
+            disposition=re.search(r'(?im)^\s*(?:final\s+)?(?:decision|disposition)\s*:\s*(CONTINUE|PUBLISH|SUSPEND|DISCARD)\b',decision)
+            status=disposition.group(1).upper() if disposition else 'SUSPEND'
+            expected=re.search(r'(?im)^\s*expected\s+(?:new\s+)?(?:information|verification)[^:]*:\s*(.+)$',decision)
+            evpath=re.search(r'(?im)^\s*expected\s+evidence\s+path\s*:\s*(experiments/[A-Za-z0-9_./-]+)',decision)
+            record={'decision':status,'cycle':depth,'expected_new_information_or_verification':expected.group(1).strip() if expected else None,'expected_evidence_path':evpath.group(1) if evpath else None}
+            write_new(ddir/'disposition.json',record)
+            if status=='SUSPEND': raise RuntimeError(f'{tid} evolution suspended; all records preserved')
+            if status=='PUBLISH':
+                refs=sorted(set(re.findall(r'experiments/[A-Za-z0-9_./-]+',proposal)))
+                valid=bool(refs) and all((REPO/ref).exists() and not ref.startswith(('experiments/ms008b/holdout','experiments/ms008c/holdout')) for ref in refs)
+                write_new(ddir/'candidate-validation.json',{'status':'PASS' if valid else 'REJECTED','source_references':refs,'scope':'mechanical provenance/path check only; semantic truth remains unvalidated'})
+                if valid:
+                    version=f"published-v{len(list(run.glob('published-v*')))+1:02d}.md"
+                    path=run/version
+                    with path.open('x',encoding='utf-8') as f: f.write('# Exploratory working knowledge — development evidence only\n\n'+proposal+'\n')
+                    active=path.read_text()
+                    write_new(ddir/'publication-disposition.json',{'decision':'PUBLISH','knowledge_version':version,'validation':'provenance/path only; not semantic validation'})
+                else:
+                    record['decision']='DISCARD'
+                    record['reason']='Candidate failed mechanical evidence-reference gate; previous publication retained.'
+                    write_new(ddir/'publication-disposition.json',{'decision':'DISCARD','reason':record['reason'],'previous_knowledge_retained':bool(active)})
+                break
+            if status=='DISCARD':
+                write_new(ddir/'publication-disposition.json',{'decision':'DISCARD','previous_knowledge_retained':bool(active)})
+                break
+            if status=='CONTINUE':
+                if not expected or not evpath:
+                    record['decision']='SUSPEND'
+                    record['reason']='CONTINUE omitted an expected verification or retrievable evidence path; recursion stopped.'
+                    raise RuntimeError(f'{tid} requested CONTINUE without expected new information/verification')
+                ref=evpath.group(1)
+                if ref.startswith(('experiments/ms008b/','experiments/ms008c/')) or not (REPO/ref).is_file():
+                    record['decision']='SUSPEND';record['reason']='Expected evidence path unavailable or reserved.'
+                    raise RuntimeError(f'{tid} CONTINUE evidence path unavailable/reserved: {ref}')
+                raw=(REPO/ref).read_text(errors='replace')
+                prior_cycle.append({'cycle':depth,'proposal':proposal,'introspection':decision,'expected_check':expected.group(1).strip(),
+                    'retrieved_evidence':{'path':ref,'sha256':hashlib.sha256((REPO/ref).read_bytes()).hexdigest(),'text':raw[:20000]}})
+                if depth==3: break
+    write_new(run/'completion.json',{'status':'TWO_FEEDBACK_BOUNDARIES_COMPLETE','generation_calls':call_index,
+        'rate_based_estimated_usd':ledger['estimated_usd'],'rate_based_estimated_jpy':ledger['estimated_jpy'],
+        'actual_billed_cost':'UNKNOWN','human_attention':'UNKNOWN','claims':'exploratory observations only; no independent causal evaluation'})
+    print(f'Completed {len(tasks)} feedback boundaries in {call_index} calls; this run estimated JPY {ledger["estimated_jpy"]:.2f}; cumulative estimated JPY {global_budget["rate_based_estimated_jpy"]:.2f}; actual billed cost UNKNOWN')
+
+if __name__=='__main__': main()
+
+```
+
+
+### experiments/ms008d/resume_loop.py
+```python
+"""Continue MS008D-v2 without repeating already completed E1 worker calls.
+
+Uses the saved truncated evolution answer as partial context, requests one
+complete continuation with a 55k output ceiling, then proceeds to E2 if the
+introspection disposition permits. The global budget is shared across runs.
+"""
+import argparse,csv,hashlib,json,os,re,subprocess,time,urllib.request
+from pathlib import Path
+
+HERE=Path(__file__).resolve().parent
+REPO=HERE.parents[1]
+MODEL='gemini-helium'; IN_RATE=1.5; OUT_RATE=7.5; FX=200; FUSE_USD=2.0; CAP_USD=2.5; MAX_OUTPUT=55000; MAX_CALLS=16
+RUN_ID='20261219T100915Z-v2'
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,*args): return None
+
+def write_new(p,value):
+    p.parent.mkdir(parents=True,exist_ok=True)
+    with p.open('x',encoding='utf-8') as f:json.dump(value,f,ensure_ascii=False,indent=2);f.write('\n')
+
+def request(method,body,key):
+    req=urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:{method}',
+        data=json.dumps(body,ensure_ascii=False).encode(),headers={'x-goog-api-key':key,'Content-Type':'application/json'})
+    with urllib.request.build_opener(NoRedirect).open(req,timeout=300) as r:return json.load(r)
+
+def visible(data):
+    c=(data.get('candidates') or [{}])[0]
+    return ''.join(x.get('text','') for x in c.get('content',{}).get('parts',[]) if not x.get('thought'))
+
+def final_disposition(text):
+    m=re.search(r'(?im)^\s*final\s+decision\s*:\s*(CONTINUE|PUBLISH|SUSPEND|DISCARD)\b',text)
+    return m.group(1).upper() if m else 'SUSPEND'
+
+def worker_payload(candidate_text):
+    """Extract only explicit worker-facing entries from a fenced JSON candidate."""
+    for block in re.findall(r'(?s)```json\s*(.*?)\s*```', candidate_text):
+        try:
+            obj=json.loads(block)
+        except json.JSONDecodeError:
+            continue
+        entries=obj.get('published_worker_entries')
+        if isinstance(entries,list) and entries:
+            return json.dumps({'published_worker_entries':entries},ensure_ascii=False,indent=2)
+    raise ValueError('no explicit published_worker_entries JSON payload found')
+
+def continuation_fields(text):
+    expected=(re.search(r'(?im)^.*?expected\s+check\s*:?\*{0,2}\s*(.+)$',text)
+              or re.search(r'(?im)^.*?expected\s+(?:new\s+)?(?:information|verification)[^:]*:?\*{0,2}\s*(.+)$',text)
+              or re.search(r'(?im)^.*?expected\s+value\s+of\s+another\s+cycle\s*:?\*{0,2}\s*(.+)$',text))
+    path=re.search(r'(?im)^.*?(?:expected\s+evidence\s+path|existing\s+public\s+evidence\s+path)\s*:?\*{0,2}\s*`?(experiments/[A-Za-z0-9_./-]+)',text)
+    return (expected.group(1).strip() if expected else None,path.group(1) if path else None)
+
+def main():
+    ap=argparse.ArgumentParser();ap.add_argument('--approved-cap-jpy',type=int,required=True);args=ap.parse_args()
+    if args.approved_cap_jpy!=500:raise SystemExit('Approved cap mismatch; no calls made.')
+    key=os.environ.get('GEMINI_API_KEY','').strip()
+    if not key:raise SystemExit('Existing provider key unavailable; no calls made.')
+    run=HERE/'runs'/RUN_ID;protocol=HERE/'protocol-v3'
+    lock=json.loads((protocol/'lock.json').read_text())
+    for rel,digest in lock['files'].items():
+        if hashlib.sha256((protocol/rel).read_bytes()).hexdigest()!=digest:raise SystemExit(f'protocol digest mismatch: {rel}')
+    gp=HERE/'runs/budget-ledger.json';g=json.loads(gp.read_text());ledger={'calls':[]}
+    folders=list((run/'calls').glob('[0-9][0-9]-*'))
+    next_index=max(int(p.name[:2]) for p in folders)+1
+    config={'protocol':'MS008D-v3','protocol_lock_sha256':hashlib.sha256((protocol/'lock.json').read_bytes()).hexdigest(),
+        'starting_generate_calls_used':g['generate_calls_used'],'starting_estimated_usd':g['rate_based_estimated_usd'],
+        'starting_reserved_usd':g.get('reserved_usd',0),'resume_code_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
+    cfg_no=1
+    while (run/f'resume-config-{cfg_no:02d}.json').exists():cfg_no+=1
+    write_new(run/f'resume-config-{cfg_no:02d}.json',config)
+
+    def gen(role,prompt):
+        nonlocal next_index,g
+        if g['generate_calls_used']>=MAX_CALLS:raise RuntimeError('global generation call limit reached')
+        idx=next_index;next_index+=1;folder=run/f'calls/{idx:02d}-{role}';folder.mkdir(parents=True,exist_ok=False)
+        contents=[{'role':'user','parts':[{'text':prompt}]}]
+        try:
+            count=request('countTokens',{'contents':contents},key);write_new(folder/'count.json',count)
+            with (HERE/'runs/budget-events.jsonl').open('a') as f:f.write(json.dumps({'event_type':'countTokens-success','run_id':RUN_ID,'role':role,'counted_tokens':count.get('totalTokens'),'actual_billed_cost':'UNKNOWN'})+'\n')
+        except Exception as exc:
+            write_new(folder/'count-error.json',{'type':type(exc).__name__,'message':str(exc),'exit_status':'FAILED_OR_INTERRUPTED'});raise
+        inp=count.get('totalTokens',0);input_usd=inp*IN_RATE/1e6
+        reserve0=g['reserved_usd']
+        available=FUSE_USD-g['rate_based_estimated_usd']-reserve0-input_usd
+        full_cap_cost=MAX_OUTPUT*OUT_RATE/1e6
+        if available<full_cap_cost:
+            write_new(folder/'budget-stop.json',{'remaining_fuse_usd':available,'full_output_ceiling_reserve_usd':full_cap_cost})
+            raise RuntimeError('rate fuse stopped before generation rather than lowering output ceiling')
+        outcap=MAX_OUTPUT
+        reservation=input_usd+outcap*OUT_RATE/1e6
+        body={'contents':contents,'generationConfig':{'maxOutputTokens':outcap,'thinkingConfig':{'thinkingLevel':'HIGH'}}}
+        write_new(folder/'request.json',body);write_new(folder/'reservation.json',{'input_tokens':inp,'output_token_ceiling':outcap,'worst_case_usd':reservation,'fuse_remaining_before_call':available})
+        g['generate_calls_used']+=1;g['reserved_usd']=reserve0+reservation;g['reserved_jpy']=g['reserved_usd']*FX;g['latest_run_id']=RUN_ID;gp.write_text(json.dumps(g,ensure_ascii=False,indent=2)+'\n')
+        with (HERE/'runs/budget-events.jsonl').open('a') as f:f.write(json.dumps({'event_type':'generateContent-reserved','run_id':RUN_ID,'call_id':idx,'role':role,'reservation_usd':reservation})+'\n')
+        start=time.monotonic()
+        try:
+            data=request('generateContent',body,key);write_new(folder/'response.raw.json',data)
+            c=(data.get('candidates') or [{}])[0];u=data.get('usageMetadata',{});v=u.get('candidatesTokenCount',0);th=u.get('thoughtsTokenCount',0)
+            estimated=(u.get('promptTokenCount',inp)*IN_RATE+(v+th)*OUT_RATE)/1e6
+            finish=c.get('finishReason');txt=visible(data)
+            usage={'input_tokens':u.get('promptTokenCount',inp),'cached_input_tokens':u.get('cachedContentTokenCount'),
+                'reasoning_tokens':th,'visible_output_tokens':v,'rate_based_estimated_usd':estimated,
+                'actual_billed_cost':'UNKNOWN','elapsed_seconds':time.monotonic()-start,'model_version':data.get('modelVersion'),
+                'response_id':data.get('responseId'),'finish_reason':finish,'output_ceiling':outcap}
+            write_new(folder/'usage.json',usage);write_new(folder/'visible.txt',{'text':txt})
+            g['reserved_usd']=max(0,g.get('reserved_usd',0)-reservation);g['reserved_jpy']=g['reserved_usd']*FX
+            g['rate_based_estimated_usd']+=estimated;g['rate_based_estimated_jpy']=g['rate_based_estimated_usd']*FX;g['actual_billed_cost']='UNKNOWN';gp.write_text(json.dumps(g,ensure_ascii=False,indent=2)+'\n')
+            event={'event_type':'generateContent-response','run_id':RUN_ID,'call_id':idx,'role':role,**usage}
+            with (HERE/'runs/budget-events.jsonl').open('a') as f:f.write(json.dumps(event,ensure_ascii=False)+'\n')
+            ledger['calls'].append({'call_id':idx,'role':role,**usage})
+            if finish!='STOP':
+                write_new(folder/'incomplete.json',{'finish_reason':finish,'note':'Preserved and excluded as a complete response; no automatic retry.'})
+                raise RuntimeError(f'{role} response incomplete ({finish}); no retry made')
+            return txt
+        except Exception as exc:
+            if not (folder/'failure.json').exists():write_new(folder/'failure.json',{'type':type(exc).__name__,'message':str(exc),'provider_completion':'UNKNOWN if raw response absent'})
+            raise
+
+    ctext=(protocol/'prompts/evolution.md').read_text()
+    itext=(protocol/'prompts/introspection.md').read_text()
+    corpus=json.loads((protocol/'feedback_corpus.json').read_text())
+    w1=json.loads((run/'tasks/MS008D-E1/worker-record.json').read_text())
+    java1=[json.loads(x) for x in (run/'tasks/MS008D-E1/raw.jsonl').read_text().splitlines()]
+    partial_raw=json.loads((run/'calls/03-knowledge-evolution/response.raw.json').read_text())
+    partial=visible(partial_raw)
+    incomplete={'kind':'incomplete_attempt','evidence':'experiments/ms008d/runs/20261219T100915Z-v2/calls/03-knowledge-evolution/usage.json',
+        'finish_reason':'MAX_TOKENS','complete':False,'do_not_treat_as_final_proposal':True}
+    e1={'task_id':'MS008D-E1','worker':w1,'java_output':java1,'prior_partial_evolution':partial,'incomplete_attempt_record':incomplete}
+    evolution_prompt=ctext+'\n\nPUBLIC DEVELOPMENT CORPUS\n'+json.dumps(corpus,ensure_ascii=False)+'\n\nVALID E1 WORKER FEEDBACK AND JAVA OUTPUT\n'+json.dumps({'worker':w1,'java_output':java1},ensure_ascii=False)+'\n\nPRIOR EVOLUTION RESPONSE (INCOMPLETE; DO NOT TREAT AS ACCEPTED)\n'+partial+'\n\nComplete this analysis without repeating prior sections. Return a compact complete candidate decision or no-change result, retain evidence scope and exceptions, and end with `Evolution disposition: CANDIDATE` or `NO_CHANGE`. Keep the visible response concise (target <=2500 tokens); no need to restate corpus.'
+    ddir=run/'evolution/MS008D-E1/cycle-resume'
+    if (ddir/'introspection.json').exists():
+        continuation=json.loads((ddir/'continuation.json').read_text())['completed_continuation']
+        decision=json.loads((ddir/'introspection.json').read_text())['text']
+        status=json.loads((ddir/'disposition.json').read_text())['decision']
+    else:
+        continuation=gen('e1-evolution-continuation',evolution_prompt)
+        ddir.mkdir(parents=True,exist_ok=False)
+        write_new(ddir/'continuation.json',{'partial_response_status':'MAX_TOKENS','completed_continuation':continuation})
+        intro_prompt=itext+'\n\nE1 OBSERVATIONS\n'+json.dumps({'worker':w1,'java':java1},ensure_ascii=False)+'\n\nTRUNCATED PRIOR DRAFT\n'+partial+'\n\nCOMPLETE EVOLUTION CONTINUATION\n'+continuation+'\n\nEvaluate the continuation, not the partial draft. End with `Final decision: CONTINUE|PUBLISH|SUSPEND|DISCARD`. For CONTINUE name one existing public evidence path and expected check. Keep response concise.'
+        decision=gen('e1-evolution-introspection',intro_prompt)
+        write_new(ddir/'introspection.json',{'text':decision})
+        status=final_disposition(decision)
+        write_new(ddir/'disposition.json',{'decision':status,'parser':'Final decision line only'})
+    continuation_parts=[continuation]
+    for depth in range(2,3):
+        if status!='CONTINUE':break
+        expected_text,ref=continuation_fields(decision)
+        if not expected_text or not ref:raise RuntimeError('CONTINUE lacked expected verifiable information/path; suspend')
+        if ref.startswith(('experiments/ms008b/','experiments/ms008c/')) or not (REPO/ref).is_file():raise RuntimeError('CONTINUE evidence path unavailable or reserved')
+        evidence=(REPO/ref).read_text(errors='replace')
+        nextdir=run/f'evolution/MS008D-E1/cycle-{depth}';nextdir.mkdir(parents=True,exist_ok=False)
+        retrieval={'path':ref,'sha256':hashlib.sha256((REPO/ref).read_bytes()).hexdigest(),'text':evidence}
+        write_new(nextdir/'retrieved-evidence.json',retrieval)
+        remaining_calls=MAX_CALLS-g['generate_calls_used']
+        next_prompt=ctext+'\n\nPUBLIC CORPUS\n'+json.dumps(corpus,ensure_ascii=False)+'\n\nE1 WORKER/JAVA RECORD\n'+json.dumps({'worker':w1,'java':java1},ensure_ascii=False)+'\n\nPRIOR EVOLUTION AND INTROSPECTION\n'+json.dumps({'proposal':'\n\n'.join(continuation_parts),'decision':decision},ensure_ascii=False)+'\n\nREQUESTED NEW CHECK\n'+expected_text+'\n\nRETRIEVED EVIDENCE '+ref+'\n'+evidence[:20000]+'\n\nRESOURCE STATUS\n'+json.dumps({'generation_attempts_remaining_before_this_cycle':remaining_calls,'this_cycle_calls':2,'after_this_cycle_calls':remaining_calls-2,'fresh_E2_boundary_calls_reserved':4,'total_rate_fuse_usd':FUSE_USD,'estimated_spend_usd':g['rate_based_estimated_usd'],'open_reservations_usd':g.get('reserved_usd',0)},ensure_ascii=False)+'\n\nReassess only the requested check, then give a compact disposition and candidate delta. Do not reprint the prior record. If more cycles would prevent the frozen E2 feedback boundary from completing within the cap, use PUBLISH, DISCARD, or SUSPEND rather than CONTINUE.'
+        continuation=gen(f'e1-evolution-cycle-{depth}',next_prompt)
+        continuation_parts.append(continuation)
+        decision=gen(f'e1-introspection-cycle-{depth}',itext+'\n\nPrior evidence and operation\n'+json.dumps({'worker':w1,'java':java1,'proposal':continuation},ensure_ascii=False)+'\n\nResource status: '+str(MAX_CALLS-g['generate_calls_used'])+' generation attempts remain after this response; four are required for E2. End with Final decision: CONTINUE|PUBLISH|SUSPEND|DISCARD. If CONTINUE, name expected verification and an existing public path.')
+        write_new(nextdir/'proposal.json',{'text':continuation});write_new(nextdir/'introspection.json',{'text':decision})
+        status=final_disposition(decision)
+        write_new(nextdir/'disposition.json',{'decision':status,'cycle':depth})
+    if status=='CONTINUE':
+        write_new(run/'evolution/MS008D-E1/resource-stop.json',{'decision':'SUSPEND_RESOURCE_LIMIT','reason':'A third E1 cycle would consume the generation calls reserved for the fresh E2 boundary. The requested E1 check and two bounded cycles are preserved.','generation_calls_remaining':MAX_CALLS-g['generate_calls_used']})
+        raise RuntimeError('E1 requested another cycle, but remaining global call budget is reserved for the fresh E2 boundary')
+    active=''
+    if status=='SUSPEND':raise RuntimeError('E1 introspection suspended; preserve state and stop')
+    if status=='PUBLISH':
+        complete_candidate='\n\n'.join(continuation_parts)
+        refs=sorted(set(re.findall(r'experiments/[A-Za-z0-9_./-]+',complete_candidate)))
+        valid=bool(refs) and all((REPO/x).is_file() and not x.startswith(('experiments/ms008b/holdout','experiments/ms008c/holdout')) for x in refs)
+        write_new(ddir/'candidate-validation.json',{'status':'PASS' if valid else 'REJECTED','references':refs,'scope':'path and provenance existence only; semantic evidence remains provisional'})
+        if valid:
+            active=worker_payload(continuation_parts[-1])
+            p=run/'published-worker-entry-v02.md'
+            with p.open('x') as f:f.write('# Exploratory worker-facing knowledge v0.2 (development only)\n\n'+active+'\n')
+            write_new(ddir/'publication-disposition.json',{'decision':'PUBLISH','validation':'path/provenance only; explicit worker entries extracted from fenced JSON','active_payload_sha256':hashlib.sha256(active.encode()).hexdigest()})
+        else:
+            status='DISCARD';write_new(ddir/'publication-disposition.json',{'decision':'DISCARD','reason':'candidate reference gate failed','previous_knowledge_retained':False})
+    elif status=='DISCARD':write_new(ddir/'publication-disposition.json',{'decision':'DISCARD','previous_knowledge_retained':False})
+
+    task=json.loads((protocol/'tasks.json').read_text())['tasks'][1];tid=task['task_id'];tdir=run/f'tasks/{tid}';tdir.mkdir(parents=True,exist_ok=False)
+    common=(protocol/'prompts/worker.md').read_text()
+    pred=gen('e2-worker-predict',common+'\n\nTASK\n'+json.dumps(task,ensure_ascii=False)+'\n\nACTIVE EXPLORATORY KNOWLEDGE\n'+(active or '[none]')+'\n\nPredict before execution. Identify each adapter separately.')
+    cases=tdir/'cases.jsonl'
+    with cases.open('x') as f:
+        for cid,val in task['cases'].items():f.write(json.dumps({'case_id':cid,'input':val},ensure_ascii=False)+'\n')
+    runner=REPO/'experiments/exp-01-parity-dumbbell/runner';cmd=['java','-cp','target/classes:target/dependency/*','research.morphogenesis.CsvParity',str(cases.resolve())]
+    outputs=[]
+    for label in ('raw','repeat'):
+        out=tdir/f'{label}.jsonl';err=tdir/f'{label}.stderr.log'
+        try:
+            with out.open('xb') as stdout,err.open('xb') as stderr:proc=subprocess.run(cmd,cwd=runner,stdout=stdout,stderr=stderr,timeout=60)
+            write_new(tdir/f'{label}.exit.json',{'code':proc.returncode})
+        except subprocess.TimeoutExpired:
+            write_new(tdir/f'{label}.interrupted.json',{'state':'INTERRUPTED','exit_code':'UNKNOWN'});raise
+        if proc.returncode:raise RuntimeError(f'{tid} Java run failed ({proc.returncode})')
+        outputs.append(out.read_bytes())
+    if outputs[0]!=outputs[1]:raise RuntimeError(f'{tid} deterministic replay differs')
+    obs=[json.loads(x) for x in outputs[0].splitlines()]
+    write_new(tdir/'raw.sha256',{'sha256':hashlib.sha256(outputs[0]).hexdigest(),'repeat_sha256':hashlib.sha256(outputs[1]).hexdigest()})
+    review=gen('e2-worker-review',common+'\n\nTASK\n'+json.dumps(task,ensure_ascii=False)+'\n\nPREDICTION\n'+pred+'\n\nJAVA OUTPUT\n'+json.dumps(obs,ensure_ascii=False)+'\n\nACTIVE EXPLORATORY KNOWLEDGE\n'+(active or '[none]')+'\n\nReport observed contract outcome, root cause separately, uncertainty, and the six feedback questions.')
+    w2={'task_id':tid,'prediction':pred,'feedback':review,'java_output':obs,'knowledge_version':'published-v01' if active else 'none'}
+    write_new(tdir/'worker-record.json',w2)
+    feedback=[e1,{'task_id':tid,'worker':w2,'java_output':obs}]
+    evo2=gen('e2-knowledge-evolution',ctext+'\n\nPUBLIC CORPUS\n'+json.dumps(corpus,ensure_ascii=False)+'\n\nBATCHES E1 AND E2\n'+json.dumps(feedback,ensure_ascii=False)+'\n\nACTIVE KNOWLEDGE\n'+(active or '[none]')+'\n\nReturn a concise evidence-scoped decision/candidate; no tables or repeated corpus. End with Evolution disposition: CANDIDATE or NO_CHANGE.')
+    intro2=gen('e2-evolution-introspection',itext+'\n\nE1/E2 WORKER AND JAVA EVIDENCE\n'+json.dumps(feedback,ensure_ascii=False)+'\n\nEVOLUTION RESPONSE\n'+evo2+'\n\nEnd with Final decision: CONTINUE|PUBLISH|SUSPEND|DISCARD. Be concise and state missing verification.')
+    dm2=re.search(r'(?im)^\s*final\s+decision\s*:\s*(CONTINUE|PUBLISH|SUSPEND|DISCARD)\b',intro2)
+    status2=dm2.group(1).upper() if dm2 else 'SUSPEND'
+    if status2=='CONTINUE':
+        expected2,ref2=continuation_fields(intro2)
+        if g['generate_calls_used']+2>MAX_CALLS or not expected2 or not ref2 or ref2.startswith(('experiments/ms008b/','experiments/ms008c/')) or not (REPO/ref2).is_file():
+            status2='SUSPEND'
+        else:
+            ev2=(REPO/ref2).read_text(errors='replace')
+            evo3=gen('e2-evolution-cycle-2',ctext+'\n\nCORPUS\n'+json.dumps(corpus,ensure_ascii=False)+'\n\nE1/E2 FEEDBACK\n'+json.dumps(feedback,ensure_ascii=False)+'\n\nPRIOR E2 EVOLUTION\n'+evo2+'\n\nREQUESTED CHECK\n'+expected2+'\n\nEVIDENCE '+ref2+'\n'+ev2[:20000]+'\n\nReturn only findings about this check and candidate delta, compactly.')
+            intro3=gen('e2-introspection-cycle-2',itext+'\n\nPrior E2 introspection\n'+intro2+'\n\nNew evidence and evolution check\n'+evo3+'\n\nEnd with Final decision: CONTINUE|PUBLISH|SUSPEND|DISCARD.')
+            evo2+='\n\nRecursive check:\n'+evo3;intro2+='\n\nRecursive introspection:\n'+intro3
+            dm3=re.search(r'(?im)^\s*final\s+decision\s*:\s*(CONTINUE|PUBLISH|SUSPEND|DISCARD)\b',intro3)
+            status2=dm3.group(1).upper() if dm3 else 'SUSPEND'
+    write_new(run/'evolution/MS008D-E2-result.json',{'proposal':evo2,'introspection':intro2,'decision':status2,
+        'suspension_reason':'Insufficient global generation-call capacity for another complete E2 evolution/introspection cycle.' if status2=='SUSPEND' and 'CONTINUE' in intro2 else None,
+        'post_cycle_action':'STOP after at most one further E2 cycle in this continuation; any additional cycle is subject to the hard global call cap.'})
+    write_new(run/'resume-completion.json',{'feedback_boundaries_completed':1+(1 if w2 else 0),'generation_requests_this_resume':len(ledger['calls']),'rate_based_estimated_usd_this_resume':sum(x['rate_based_estimated_usd'] for x in ledger['calls']),'cumulative_estimated_usd':g['rate_based_estimated_usd'],'reserved_usd_unknown_completion':g.get('reserved_usd',0),'actual_billed_cost':'UNKNOWN','human_attention':'UNKNOWN','interpretation':'Exploratory only; inspect dispositions and do not claim causality or independent evaluation.'})
+    print('Resume calls complete; cumulative estimated JPY',round(g['rate_based_estimated_usd']*FX,2),'reserved JPY',round(g.get('reserved_usd',0)*FX,2),'actual billing UNKNOWN')
+
+if __name__=='__main__':main()
+
+```
