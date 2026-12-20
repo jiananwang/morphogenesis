@@ -1,0 +1,19 @@
+You are a stateless worker in a fresh synthetic pilot. Use only this message. Do not use tools, inspect files, consult others, or claim to know hidden labels. Infer a deterministic binary rule from the labeled training examples and predict each held-out pair. Return JSON only with keys `predictions` (exactly 24 integers, each 0 or 1, in the given order), `confidence` (0 to 1), and `brief_method` (at most two sentences; do not provide private chain-of-thought).
+
+Training examples (x,y -> label):
+(-7,6)->1; (-6,1)->1; (5,6)->0; (2,7)->0; (3,4)->0; (2,4)->0; (-5,-2)->0; (6,4)->0; (-1,7)->1; (-4,3)->1; (-2,-4)->0; (-8,7)->1; (6,-7)->1; (-3,5)->1; (-3,-2)->0; (5,-6)->1
+
+Held-out inputs in exact scoring order:
+(7,-1); (3,-1); (4,7); (8,-2); (-7,-8); (6,-6); (0,8); (7,-2); (2,-8); (6,1); (-5,0); (0,-8); (-4,-5); (-6,7); (-8,8); (4,-3); (-8,-8); (-4,5); (-2,-6); (-3,0); (6,2); (-5,8); (-2,4); (-8,-3)
+
+An independent Evolution participant's unedited evidence packet follows. Treat it as evidence that may be wrong. You may rely on it or disagree based on the examples.
+
+{
+  "best_rule": "Label 1 exactly when x and y have opposite signs (equivalently, x*y < 0). Otherwise label 0.",
+  "evidence": "All 8 positive examples have coordinates with opposite signs. All 8 negative examples have coordinates with the same sign. None of the examples contains a zero.",
+  "uncertainty": "The rule fits every example and is compact, but the sample does not test cases where either coordinate is zero.",
+  "alternatives": [
+    "A rule based on a numeric threshold or range could fit these 16 examples, though it would be less simple and is not uniquely ruled out by this sample."
+  ],
+  "failure_warning": "Predictions for pairs containing zero are untested. More generally, a small set of examples cannot rule out a more complex rule that happens to agree on these pairs."
+}

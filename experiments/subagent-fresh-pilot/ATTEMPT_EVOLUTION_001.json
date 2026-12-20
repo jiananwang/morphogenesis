@@ -1,0 +1,9 @@
+{
+  "best_rule": "Label 1 exactly when x and y have opposite signs (equivalently, x*y < 0). Otherwise label 0.",
+  "evidence": "All 8 positive examples have coordinates with opposite signs. All 8 negative examples have coordinates with the same sign. None of the examples contains a zero.",
+  "uncertainty": "The rule fits every example and is compact, but the sample does not test cases where either coordinate is zero.",
+  "alternatives": [
+    "A rule based on a numeric threshold or range could fit these 16 examples, though it would be less simple and is not uniquely ruled out by this sample."
+  ],
+  "failure_warning": "Predictions for pairs containing zero are untested. More generally, a small set of examples cannot rule out a more complex rule that happens to agree on these pairs."
+}
