@@ -1,0 +1,1 @@
+{"command":["python","-B","experiments/subagent-pilot/runs/subagent-pilot-01/score.py"],"environment":{"PYTHONDONTWRITEBYTECODE":"1","PYTHONUTF8":"1"},"automatic_retry":false}

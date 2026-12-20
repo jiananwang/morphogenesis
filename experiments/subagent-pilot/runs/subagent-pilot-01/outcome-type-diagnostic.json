@@ -1,0 +1,24 @@
+{
+  "run_id": "subagent-pilot-01",
+  "outcome_type_accuracy": {
+    "A": 13,
+    "B": 16,
+    "denominator": 16
+  },
+  "exception_class_exact_matches": {
+    "A": 0,
+    "B": 0,
+    "observed_exception_predictions": 3
+  },
+  "exact_output_accuracy": {
+    "A": 12,
+    "B": 13,
+    "denominator": 16
+  },
+  "c0_contract_accuracy": {
+    "A": 15,
+    "B": 13,
+    "denominator": 16
+  },
+  "interpretation": "B classified all three observed exception outcomes correctly at the outcome-type level but missed each exact exception class. This is one descriptive paired draw only."
+}
