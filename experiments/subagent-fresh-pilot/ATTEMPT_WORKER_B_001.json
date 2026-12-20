@@ -1,0 +1,1 @@
+{"predictions":[1,1,0,1,0,1,0,1,1,0,0,0,0,1,1,1,0,1,0,0,0,1,1,0],"confidence":0.94,"brief_method":"The training labels match a rule that returns 1 when the coordinates have opposite signs. I predict 0 when either coordinate is zero."}
