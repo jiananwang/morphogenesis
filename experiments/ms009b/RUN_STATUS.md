@@ -1,19 +1,21 @@
 # MOR-MS009B current run status
 
-## Historical Gemini path
+## Completion state
 
-The original Gemini path remains suspended. Three Evolution generation attempts returned HTTP 503 Service Unavailable. Provider completion and actual billing are UNKNOWN for all three. Their full reservations remain preserved in `runs/budget-ledger.json`. The original Gemini-specific input limits and records have not been rewritten.
+The owner-directed DeepSeek continuation completed the frozen T1/T2 sequence. Fourteen DeepSeek calls returned HTTP 200 with finish reason `stop`. Three earlier Gemini 503 attempts remain preserved and counted, with provider completion and billing UNKNOWN. The owner’s later “continue to completion” instruction expanded the total generation envelope from 14 to 17 attempts, the minimum required to finish the remaining frozen roles. All 17 are used.
 
-## Separate DeepSeek exploratory continuation
+The final Introspection disposition is `NO_CHANGE`. Candidate revision 2 remains provisional and is not published or integrated into historical source. The synthetic helper and ambiguity checks pass in Docker. A live unambiguous worker-entry payload did not traverse the generic `execute_loop.py` main publication path. The evidence therefore does not establish evaluator acceptance or a causal prediction benefit.
 
-The owner later directed use of DeepSeek and removal of the prior cumulative input-token ceiling. That instruction is recorded in `runs/20261220T013550Z/OWNER_PROVIDER_SWITCH_AMENDMENT.json`. The total cap remains ¥2,000, the rate fuse remains ¥1,600, the generation-request limit remains 14 including the three Gemini failures, and each request retains a 55,000-token output ceiling. Actual billing remains UNKNOWN.
+## Resource and evaluation summary
 
-DeepSeek calls 04 and 05 completed with HTTP 200 and finish reason `stop`. Evolution selected a narrow worker-payload filtering candidate. Development supplied a diff against a run-local source snapshot. No historical source file was changed. The first candidate test container attempt failed during import because its mount location had insufficient parent depth. That failure is preserved. The second attempt passed the public synthetic helper checks.
+The ¥2,000 total cap, ¥1,600 rate fuse, 55,000-token output ceiling per request and 1,000,000-token DeepSeek context remained in force. No aggregate input ceiling applied. The final rate-based exposure is about ¥413.89, including retained Gemini reservations and a separate DeepSeek smoke estimate. Actual billing is UNKNOWN.
 
-Docker access from the ordinary restricted shell returned named-pipe permission denied. An authorized `docker info` check succeeded. The passing candidate test used a disposable container with network disabled, read-only root, no added capabilities, no-new-privileges, a non-root user and resource limits. Only the candidate source and public synthetic test were mounted read-only. No credential, answer/evaluation material, repository root, or Docker socket was mounted.
+T1 exact prediction scores were A 7/8 and B 8/8. T2 scores were A 7/8 and B 7/8. The paired prompts were textually identical, and neither arm received active knowledge in either task. These scores cannot be attributed to the candidate mechanism. Java output repeats were identical. The local C0 score record contains counts, not expected row values.
 
-This validation covers the helper's deterministic extraction behavior only. It does not establish full regression, publication-flow integration, prediction accuracy, mechanism benefit, or evaluator acceptance. The candidate remains run-local.
+## Gates and limitations
 
-The public-materials manifest and frozen commitment hashes match the canonical Git object bytes. This Windows checkout presents CRLF line endings for text files, so raw working-tree SHA-256 values differ from the committed LF bytes. Five generation requests are counted, leaving nine within the approved request limit. The rate-based exposure estimate is about ¥394.52 before another request. Reserving one further maximum-sized DeepSeek request gives an estimated exposure of about ¥467.78, below the ¥1,600 fuse and ¥2,000 cap. These are not actual billing amounts.
+The unfiltered 28-test suite failed in the Windows checkout because CRLF conversion broke frozen hash checks and a Python default-codepage decode failed. That run included one existing filename-only scan under the MS008C path and opened no MS008C file. A sparse LF checkout excluded the entire MS008C directory. The MS008D scoring and MS009 preflight suites passed 19 tests. The MS008A module was excluded because it imports from the excluded MS008C tree.
 
-**No formal controlled experiment has started.** MS008C was not accessed. PR #1 was not merged. See `runs/20261220T013550Z/README.md` and its manifest for detailed evidence.
+Candidate revisions were run only in disposable network-disabled Docker containers with read-only mounts for candidate source and public synthetic tests. No credential, evaluator answer, repository root or Docker socket was mounted. Public materials and frozen commitments were verified against canonical Git object bytes. The task and answer materials are public, so no blind or hidden-holdout claim is made.
+
+No MS008C contents were read. PR #1 was not merged. Detailed evidence is in `runs/20261220T024230Z/`.

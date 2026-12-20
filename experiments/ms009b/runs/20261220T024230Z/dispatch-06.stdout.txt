@@ -1,0 +1,1 @@
+{"call_id": "06-working-predict-t1-a", "http_status": 200, "finish_reason": "stop", "prompt_tokens": 613, "completion_tokens": 6135, "rate_estimate_usd": 0.0075458999999999995, "actual_billing": "UNKNOWN"}

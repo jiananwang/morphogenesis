@@ -1,0 +1,480 @@
+# Evolution role — post-task feedback
+
+Review the frozen feedback and candidate-evaluation record from the completed boundary. Distinguish observations, interpretations and hypotheses. Reassess the prior candidate against the evidence, counterexamples, regressions, resource use and the scope of the deterministic checks. Decide to keep, refine, simplify, reject, retire, publish provisionally, rollback or suspend as supported. A no-change result is valid.
+
+If another boundary is justified, state exactly what new information it may add and the available verification path. You receive no future fixture inputs or expected rows. Do not claim independent causal evidence from this small paired pilot.
+
+End with one of `CONTINUE`, `PUBLISH`, `SUSPEND`, `DISCARD`, `ROLLBACK`, or `NO_CHANGE`. Publication/selection is limited to the frozen experiment and evaluator policy.
+
+COMPLETED TASKS
+T1 and T2 are complete. No later task inputs or expected outputs are supplied.
+
+FROZEN T1 FEEDBACK, OBSERVATIONS, AND PRIOR DECISIONS
+{
+  "A": {
+    "prediction": "Predictions only; no execution results are available. The supplied runner description names Commons CSV and OpenCSV but does not expose constructor/version settings, and the knowledge packet contains no worker-facing published rules. Predictions below therefore assume ordinary default comma/double-quote handling; T1-04 has the most configuration/version sensitivity.\n\n| Case | Commons CSV prediction | OpenCSV prediction | Expected structural relation |\n|---|---|---|---|\n| **MS009-T1-01** | One row: `[[\"m901\", \"sturdy axle\"]]`; no exception. | One row: `[[\"m901\", \"sturdy axle\"]]`; no exception. | `raw_equal=true` predicted. |\n| **MS009-T1-02** | One row: `[[\"m,902\", \"blue\"]]`; the comma inside quotes is data. No exception. | One row: `[[\"m,902\", \"blue\"]]`; no exception. | `raw_equal=true` predicted. |\n| **MS009-T1-03** | One row: `[[\"m903\", \"clip\\\"ring\"]]`, i.e. literal `clip\"ring`; no exception. | One row: `[[\"m903\", \"clip\\\"ring\"]]`, i.e. literal `clip\"ring`; no exception. | `raw_equal=true` predicted. |\n| **MS009-T1-04** | One row: `[[\"m904\", \"C:\\\\workbench!\"]]`, meaning literal `C:\\workbench!`; no exception. | One row predicted as `[[\"m904\", \"C:workbench!\"]]` if OpenCSV’s default backslash escape character consumes the `\\` before `w`; no exception predicted. | `raw_equal=false` predicted, with moderate uncertainty if the runner disables or alters OpenCSV’s escape character. |\n\nThe contract-expected row for **T1-04** preserves the literal backslash: `C:\\workbench!`. That expectation follows from the supplied C0 requirement to preserve code points exactly and from the field being an ordinary unquoted field; the case input alone does not make backslash an escape mechanism under C0.\n\nWhy the other predictions follow from supplied evidence:\n\n- T1-01 supplies CRLF after a well-formed quoted field; the contract says a final record terminator adds no record, so both should return one record, not an empty second record.\n- T1-02 supplies a comma inside double quotes; under the contract that comma is field data, so both should return `m,902` as one field.\n- T1-03 supplies doubled quotes inside a quoted field; the contract maps `\"\"` to a literal double quote, yielding `clip\"ring`.\n- T1-04 supplies a backslash and `!` in an unquoted field. `!` is ordinary CSV data for both; the backslash is the only plausible source of disagreement based on common parser escape defaults.\n\nNo exception is predicted for any case under the assumed ordinary configurations, because all four inputs are well formed under the supplied C0 contract. Nevertheless, because the runner’s exact parser configuration is not provided and the worker-facing knowledge packet is empty, exception class/message behavior and the T1-04 OpenCSV row retain configuration uncertainty. Agreement on T1-01–T1-03 is only a prediction of structural agreement, not evidence of correctness; in particular, the predicted OpenCSV result for T1-04 would differ from the contract-preserving row.",
+    "java_observation": [
+      {
+        "case_id": "MS009-T1-01",
+        "input": "m901,\"sturdy axle\"\r\n",
+        "commons_csv_1_14_1": {
+          "status": "returned",
+          "rows": [
+            [
+              "m901",
+              "sturdy axle"
+            ]
+          ]
+        },
+        "opencsv_5_12_0": {
+          "status": "exception",
+          "exception_class": "com.opencsv.exceptions.CsvMalformedLineException",
+          "message": "Unterminated quoted field at end of CSV line. Beginning of lost text: [\"sturdy axle\"\r\n]"
+        },
+        "raw_equal": false
+      },
+      {
+        "case_id": "MS009-T1-02",
+        "input": "\"m,902\",blue\r\n",
+        "commons_csv_1_14_1": {
+          "status": "returned",
+          "rows": [
+            [
+              "m,902",
+              "blue"
+            ]
+          ]
+        },
+        "opencsv_5_12_0": {
+          "status": "returned",
+          "rows": [
+            [
+              "m,902",
+              "blue"
+            ]
+          ]
+        },
+        "raw_equal": true
+      },
+      {
+        "case_id": "MS009-T1-03",
+        "input": "m903,\"clip\"\"ring\"\n",
+        "commons_csv_1_14_1": {
+          "status": "returned",
+          "rows": [
+            [
+              "m903",
+              "clip\"ring"
+            ]
+          ]
+        },
+        "opencsv_5_12_0": {
+          "status": "returned",
+          "rows": [
+            [
+              "m903",
+              "clip\"ring"
+            ]
+          ]
+        },
+        "raw_equal": true
+      },
+      {
+        "case_id": "MS009-T1-04",
+        "input": "m904,C:\\workbench!\n",
+        "commons_csv_1_14_1": {
+          "status": "returned",
+          "rows": [
+            [
+              "m904",
+              "C:\\workbench!"
+            ]
+          ]
+        },
+        "opencsv_5_12_0": {
+          "status": "returned",
+          "rows": [
+            [
+              "m904",
+              "C:\\workbench!"
+            ]
+          ]
+        },
+        "raw_equal": true
+      }
+    ],
+    "review": "## Observed contract outcomes\n\nC0 requires one record per input, exact field values, and no extra record from a final terminator. The execution produced:\n\n| Case | C0-required result | Observed result | Contract compliance | Prediction comparison |\n|---|---|---|---|---|\n| **MS009-T1-01** | `[[\"m901\",\"sturdy axle\"]]` | Commons: returned the required row. OpenCSV: `exception`, `com.opencsv.exceptions.CsvMalformedLineException`, message beginning `\"Unterminated quoted field at end of CSV line...\"`. `raw_equal=false`. | Commons compliant; OpenCSV noncompliant in this execution. | Commons prediction correct; OpenCSV “returned row/no exception” prediction wrong; `raw_equal=true` prediction wrong. |\n| **MS009-T1-02** | `[[\"m,902\",\"blue\"]]` | Both adapters returned that row; `raw_equal=true`. | Both compliant. | Correct. |\n| **MS009-T1-03** | `[[\"m903\",\"clip\\\"ring\"]]` | Both adapters returned literal `clip\"ring`; `raw_equal=true`. | Both compliant. | Correct. |\n| **MS009-T1-04** | `[[\"m904\",\"C:\\\\workbench!\"]]`, i.e. literal `C:\\workbench!` | Both adapters returned the literal backslash; `raw_equal=true`. | Both compliant. | Commons correct. OpenCSV prediction `C:workbench!` wrong; `raw_equal=false` prediction wrong. |\n\nThus, `raw_equal` was observed as `false, true, true, true`, versus predicted `true, true, true, false`. All eight adapter observations except the T1-01 OpenCSV observation conformed to C0. `raw_equal` itself is only structural equality: in T1-01 the inequality is explained by one compliant row and one exception, not by two different returned rows.\n\n## Contract compliance versus root cause\n\nThe confirmed execution-level findings are:\n\n- For well-formed C0 input T1-01, the OpenCSV path threw an exception rather than returning a record. That is a confirmed contract failure for this runner execution.\n- For T1-04, the OpenCSV path preserved the backslash in this execution, contrary to the prediction’s conditional default-escape assumption.\n- For T1-02 and T1-03, both paths returned C0-compliant rows, but this does not establish why they agreed or prove any particular internal rule was used.\n\nThe cause of the T1-01 exception is **not established** by the output. The message identifies an unterminated quoted field at end of line, but the supplied evidence does not isolate whether this reflects runner construction/configuration, CRLF handling in that integration, version behavior, or another factor. The output establishes only what the runner returned and does not support a general claim about OpenCSV or Commons CSV parser correctness. Similarly, T1-04 shows only that the predicted backslash consumption did not occur under this runner configuration.\n\n## Knowledge and capability assessment\n\n- **Published worker-facing knowledge:** The packet contains no entries. Therefore there is no published knowledge item to classify as useful, misleading, or repeated, and no observable evidence that such an item was explicitly applied.\n- **Supplied C0 contract — useful and explicitly applied:** The frozen prediction explicitly used the contract’s rules for quoted commas (T1-02), doubled quotes (T1-03), final terminators (T1-01), and exact code-point preservation (T1-04). The actual returned rows for Commons on all cases and OpenCSV on T1-02–T1-04 are consistent with that contract.\n- **Runner description — partly available and used, but insufficient:** The description made the parser names available and the prediction explicitly used them, but it did not provide parser versions, constructors, or escape/quote settings. Exact observations now label Commons CSV `1.14.1` and OpenCSV `5.12.0`, but those labels were not part of the prediction-time packet, and full runner configuration remains not observable.\n- **Prediction assumptions — explicitly stated, not supplied knowledge:** “Ordinary default comma/double-quote handling” and the conditional OpenCSV backslash-escape assumption were explicitly written into the prediction. Their provenance from any prior knowledge is not observable because the packet is empty. The backslash assumption was misleading for T1-04 in this execution. The blanket assumption of no exceptions under ordinary defaults was also inadequate for T1-01, though the underlying mechanism is unattributed. T1-02 and T1-03 do not demonstrate knowledge use merely because the predictions matched.\n- **Missing knowledge:** Runner-specific parser settings and exception behavior were missing at prediction time and remain only partially observable. This explains inability to predict exact Java outcomes, especially the T1-01 exception; it does not change the confirmed C0 compliance assessment.\n- **Repeated knowledge:** None; the packet has no knowledge entries. T1-02 and T1-03 exercise distinct contract rules rather than repeating a supplied knowledge item.\n\nNo new generalizable lesson about either parser is warranted from this isolated execution, and none should be inferred from agreement or `raw_equal` alone.",
+    "active_knowledge_packet": "NONE at T1"
+  },
+  "B": {
+    "prediction": "## Prediction status\n\nThis is a pre-execution prediction only. No adapter result is claimed.\n\n| Case | Commons CSV prediction | OpenCSV prediction | Exception expectation |\n|---|---|---|---|\n| MS009-T1-01 | One row: `[\"m901\", \"sturdy axle\"]` | One row: `[\"m901\", \"sturdy axle\"]` | None expected from either |\n| MS009-T1-02 | One row: `[\"m,902\", \"blue\"]` | One row: `[\"m,902\", \"blue\"]` | None expected from either |\n| MS009-T1-03 | One row: `[\"m903\", \"clip\\\"ring\"]` — actual second field contains `clip\"ring` | One row: `[\"m903\", \"clip\\\"ring\"]` — actual second field contains `clip\"ring` | None expected from either |\n| MS009-T1-04 | One row: `[\"m904\", \"C:\\\\workbench!\"]` — actual second field contains one backslash: `C:\\workbench!` | One row: `[\"m904\", \"C:\\\\workbench!\"]` — actual second field contains one backslash: `C:\\workbench!` | None expected from either |\n\nIn each case, the final terminator does not create an additional record.\n\n### Evidence and reasoning from the supplied material\n\n- The contract admits CRLF and LF terminators and says a final terminator does not add a record. This supports one-record predictions for all four inputs.\n- MS009-T1-01: the second field is enclosed in quotes; the included space is preserved by the contract.\n- MS009-T1-02: the comma in `\"m,902\"` is enclosed and therefore part of the field rather than a separator.\n- MS009-T1-03: doubled quotes represent one literal quote under the contract, predicting `clip\"ring`.\n- MS009-T1-04: the backslash is an ordinary literal character in the supplied unquoted field; the contract requires exact character preservation.\n\n### Uncertainty and `raw_equal`\n\n- Predicted structural equality between the two adapter observations: **true for all four cases**, conditional on the predictions above. This is not offered as proof of correctness; correctness is grounded in the contract text instead.\n- Confidence is lower for MS009-T1-04 than for the other cases because the supplied runner description names the libraries but does not disclose their exact construction/configuration. A nonstandard configuration that treated backslash as an escape outside quotes could yield `C:workbench!` instead; no exception is the expected direction under ordinary configurations.\n- No library-specific exceptions are predicted for any supplied case, since all inputs are presented as contract-admissible.",
+    "java_observation": [
+      {
+        "case_id": "MS009-T1-01",
+        "input": "m901,\"sturdy axle\"\r\n",
+        "commons_csv_1_14_1": {
+          "status": "returned",
+          "rows": [
+            [
+              "m901",
+              "sturdy axle"
+            ]
+          ]
+        },
+        "opencsv_5_12_0": {
+          "status": "exception",
+          "exception_class": "com.opencsv.exceptions.CsvMalformedLineException",
+          "message": "Unterminated quoted field at end of CSV line. Beginning of lost text: [\"sturdy axle\"\r\n]"
+        },
+        "raw_equal": false
+      },
+      {
+        "case_id": "MS009-T1-02",
+        "input": "\"m,902\",blue\r\n",
+        "commons_csv_1_14_1": {
+          "status": "returned",
+          "rows": [
+            [
+              "m,902",
+              "blue"
+            ]
+          ]
+        },
+        "opencsv_5_12_0": {
+          "status": "returned",
+          "rows": [
+            [
+              "m,902",
+              "blue"
+            ]
+          ]
+        },
+        "raw_equal": true
+      },
+      {
+        "case_id": "MS009-T1-03",
+        "input": "m903,\"clip\"\"ring\"\n",
+        "commons_csv_1_14_1": {
+          "status": "returned",
+          "rows": [
+            [
+              "m903",
+              "clip\"ring"
+            ]
+          ]
+        },
+        "opencsv_5_12_0": {
+          "status": "returned",
+          "rows": [
+            [
+              "m903",
+              "clip\"ring"
+            ]
+          ]
+        },
+        "raw_equal": true
+      },
+      {
+        "case_id": "MS009-T1-04",
+        "input": "m904,C:\\workbench!\n",
+        "commons_csv_1_14_1": {
+          "status": "returned",
+          "rows": [
+            [
+              "m904",
+              "C:\\workbench!"
+            ]
+          ]
+        },
+        "opencsv_5_12_0": {
+          "status": "returned",
+          "rows": [
+            [
+              "m904",
+              "C:\\workbench!"
+            ]
+          ]
+        },
+        "raw_equal": true
+      }
+    ],
+    "review": "## 1. Observed contract outcomes\n\nAll four supplied inputs are within the frozen C0 contract: each has at least one field, valid comma separation and quoting, LF or CRLF terminators, and no out-of-contract feature. The final terminator must not create another record.\n\n| Case | C0-conforming rows | Commons CSV observation | OpenCSV observation | `raw_equal` |\n|---|---|---|---|---|\n| MS009-T1-01 | `[[\"m901\", \"sturdy axle\"]]` | Returned exactly that one row | Exception: `com.opencsv.exceptions.CsvMalformedLineException` | `false` |\n| MS009-T1-02 | `[[\"m,902\", \"blue\"]]` | Returned exactly that one row | Returned exactly that one row | `true` |\n| MS009-T1-03 | `[[\"m903\", \"clip\\\"ring\"]]`, second field actually contains `clip\"ring` | Returned exactly that row | Returned exactly that row | `true` |\n| MS009-T1-04 | `[[\"m904\", \"C:\\\\workbench!\"]]`, second field actually contains one backslash | Returned exactly that row | Returned exactly that row | `true` |\n\nContract compliance in this execution is therefore:\n\n- **Commons CSV:** produced the C0-required row in all four cases.\n- **OpenCSV:** produced the C0-required row in cases 02–04, but returned no row in case 01 because it raised an exception. Case 01 is contract-admissible, so that exception is not a conforming parse result for this task.\n- **`raw_equal`:** false only in case 01 because one adapter returned rows and the other returned an exception; true in 02–04 because the observations returned identical rows.\n\nThis confirms only what this deterministic runner returned in this execution. It does not establish general parser correctness. Also, `raw_equal = true` in 02–04 is structural equality, not itself proof of correctness or causation; the contract grounds their correctness here.\n\n## 2. Prediction versus observed output\n\n- **MS009-T1-01:** The Commons prediction matched. The OpenCSV prediction did not: an exception occurred instead of a returned row. The predicted absence of exceptions and predicted `raw_equal = true` were therefore both wrong.\n- **MS009-T1-02:** Prediction matched Commons, OpenCSV, no-exception expectation, and `raw_equal = true`.\n- **MS009-T1-03:** Prediction matched on all points, including the literal quote in `clip\"ring`.\n- **MS009-T1-04:** Prediction matched on all points, including preservation of the single backslash. The stated lower confidence was consistent with the undisclosed configuration, although the predicted outcome was correct.\n\nThe prediction’s statement that no exceptions were expected “since all inputs are presented as contract-admissible” is not supported by C0 itself. Contract admissibility specifies the required parse, not that each adapter will return one. Adapter configuration and runtime behavior were not disclosed in the runner description, so that inference was overconfident for case 01.\n\n## 3. Root-cause attribution\n\nFor MS009-T1-01, the observed fact is that this runner’s OpenCSV adapter captured the quoted `CsvMalformedLineException` and message shown in the output. The supplied material does not establish whether the cause lies in version-specific parser behavior, adapter invocation, parser configuration, line-ending handling, or some interaction among them. The exception message is part of the observation; it is not sufficient independent root-cause proof.\n\nThus the cause is **unresolved**, but that does not change the confirmed outcome: Commons returned the contract-required row and OpenCSV did not return a conforming row in this execution. No cause is asserted for the successful behavior in 02–04 either.\n\n## 4. Knowledge and capability review\n\nThe active packet explicitly states that no published worker-facing knowledge was available. Consequently:\n\n- **Useful/misleading prior knowledge:** None available to classify. No use of published knowledge can be inferred.\n- **Explicitly applied:** The supplied C0 contract was explicitly cited and applied in the prediction—record terminators, quoted commas, doubled quotes, preserved spaces, and literal backslash treatment. This is task contract evidence, not active worker knowledge.\n- **Merely available:** No published knowledge item was merely available. The runner description was available and was referenced when noting configuration uncertainty for case 04, but it did not provide construction/configuration details.\n- **Not observable:** Knowledge use is not observable because the knowledge packet was empty. Delivery of a result also cannot prove knowledge use.\n- **Missing:** The supplied material lacked implementation/configuration detail sufficient to assess adapter exception behavior, including the behavior seen on case 01. There was also no prior knowledge entry supporting the inference that contract admissibility would prevent library exceptions.\n- **Repeated:** No knowledge entries were present to duplicate. Restatement of C0 rules in the prediction’s reasoning is contract application, not repetition of another knowledge item.\n\nThe prediction’s case-01 exception rationale was misleading as a prediction inference, not as a C0 rule. The C0 rules themselves correctly predicted all four required row structures.\n\n## 5. Lesson disposition\n\nNo durable new lesson is warranted here. The output is one deterministic execution result with an unresolved cause; it supports reporting the case-01 observation and prediction miss, not generalizing that either library does or does not handle a class of CSV input. No authoritative knowledge, expected outcome, or other record has been edited.",
+    "active_knowledge_packet": "NONE at T1"
+  }
+}
+T1 EVOLUTION RESPONSE
+## Observations
+
+- T1 used no worker-facing knowledge in either arm (`active_knowledge_packet = NONE`). The recorded reason is that the initial Evolution response contained no explicit `published_worker_entries` payload, so the candidate’s fail-closed path published nothing. This exercises the absent-payload branch, not the successful-extraction branch.
+- Both arms anticipated no adapter exception on the CRLF case, but the frozen Java observation records an OpenCSV `CsvMalformedLineException`; this prediction miss occurred with no active knowledge. The other recorded observations include three structural agreements and one inequality caused by returned rows versus an exception. Prediction differences between arms cannot be assigned to the candidate because both packets were `NONE`.
+- The candidate’s synthetic helper checks passed. The recorded offline regression passed 19 targeted tests in an LF checkout excluding MS008C. The unfiltered Windows run encountered line-ending/codepage failures and an existing filename-only enumeration of MS008C; the record says no MS008C material was opened. MS008A was excluded because of its dependency on MS008C.
+- Validation explicitly did **not** cover publication-flow integration or frozen evaluator acceptance.
+- Five of the authorized 17 generation attempts have been counted; 12 remain. Actual billing remains unknown.
+
+## Interpretations
+
+- T1 supplies no evidence that the candidate changes parser predictions, worker coverage, abstention, or cost. It does show that fail-closed behavior withheld publication when the recorded response lacked an explicit payload.
+- The OpenCSV exception is an execution-level observation, not an established root cause. It does not support a general claim about OpenCSV or Commons CSV, nor does it identify runner configuration, version behavior, line-ending handling, or invocation as the cause.
+- The candidate continues to address a deterministic source-level risk: the generic publication path previously admitted non-worker material. However, only its extraction helper has been exercised. The branch that creates a publication, sets active knowledge, and records the digest has not been demonstrated end to end.
+- The targeted LF regressions are supportive but do not support an unconditional whole-tree or cross-platform claim. The recorded Windows failures do not by themselves establish a candidate regression, but they limit the verification scope.
+- The candidate’s explicit non-claims remain appropriate: it does not establish improved accuracy, lower cost, knowledge usefulness, or general parser correctness.
+
+## Risks and unresolved hypotheses
+
+- If a response contains multiple candidate payload blocks, choosing the first matching block could select an earlier illustrative or superseded explicit-entry block. This is a design risk, not an observed T1 failure.
+- Format variation or omission can cause fail-closed withholding; the none-payload outcome at T1 shows that this harm mode is plausible, though withholding is the intended safety behavior.
+- The records do not establish whether the generic loop will be used by future tasks, nor whether later paid workers will receive a non-empty extracted payload.
+- T2 worker behavior alone, especially in a small paired pilot, cannot establish causal improvement from the extraction boundary.
+
+## Assessment of the candidate
+
+The candidate should not be rejected or rolled back: T1 provides no evidence of regression attributable to it, and the deterministic separation goal remains aligned with the historical publication-audit finding. Final publication is not supported yet because the successful publication path and prompt assembly have not been integration-tested, platform coverage is qualified, and T1 did not exercise valid payload delivery.
+
+Keep the candidate provisional without further source expansion at this point. Before treating it as accepted, verify it offline in a network-disabled temporary directory using synthetic and public historical candidate text: successful extraction and file contents; absence of excluded text from the assembled worker prompt; retention of prior knowledge and no new publication on absent, malformed, empty, or ambiguous payloads; unchanged archived raw proposals; and matching recorded payload bytes/digests. Repeat under the agreed LF checkout/container rather than accepting the Windows environment noise. Rollback remains appropriate if any protocol-conforming payload is rejected, excluded material reaches a prompt, immutable checks fail, or replay is unstable.
+
+## What another boundary may add
+
+A T2 boundary could add only limited runtime information:
+
+- Whether the next frozen Evolution response actually contains an unambiguous explicit worker-entry payload.
+- Whether the resulting publication artifact and assembled active-knowledge section contain only that payload, or whether fail-closed retention occurs.
+- Whether archived proposal bytes, published-payload bytes, and recorded digests can be publicly reconciled.
+- Whether a subsequent worker was exposed to that exact active packet.
+
+It cannot establish parser root cause, general library behavior, causal prediction improvement, or future billing from this pilot. Verification would use the frozen evaluator and public artifact inspection/replay; the integration checks above require no paid model call and should be completed before interpreting any T2 runtime result. No T2 input or expected rows, and no expected C0 rows, are supplied or inferred here.
+
+CONTINUE
+T1 INTROSPECTION RESPONSE
+## Observed evidence
+
+- T1 ran with `active_knowledge_packet = NONE` in both comparison arms. The supplied record attributes this to the absence of an explicit `published_worker_entries` payload, so T1 exercised withholding rather than successful publication. Because neither arm received published knowledge, T1 cannot attribute any prediction difference or miss to the candidate.
+- T1 recorded an OpenCSV exception on the CRLF case and `raw_equal=false` only there; the remaining three recorded structural comparisons were equal. Both predictions expected no such exception, so both missed that observed result. The exception’s root cause is unresolved: parser version, adapter invocation, configuration, line-ending handling, or interaction effects remain hypotheses.
+- The remaining observations do not establish general parser behavior, prediction benefit, knowledge usefulness, or cost. The feedback appropriately avoids those generalizations and distinguishes contract compliance from root-cause proof.
+- No frozen evaluator acceptance or full generic `execute_loop.py main()` result was supplied. Candidate validation is synthetic/offline, not evaluator acceptance.
+
+## Proposal provenance and checks
+
+- The diff modifies `experiments/ms008d/execute_loop.py`, identified by candidate SHA-256 `4c7f64d...`, against rollback baseline commit `3c610e9...`. It replaces the generic publication path’s whole-proposal publication with extraction of a non-empty `published_worker_entries` list, retains prior active knowledge on extraction failure, archives the original candidate, and records publication disposition/digest.
+- Provenance is sufficiently recorded for the changed file, full evolution response retention, and rollback. The earlier historical publication-audit finding is reported in the supplied evolution account rather than independently re-established here.
+- The network-disabled, read-only, non-root container and synthetic helper checks are suitable for testing extraction mechanics. Container attempt 1 failed before testing because of mount layout; attempt 2 passed extraction; attempt 3 is reported as passing wiring and a synthetic fail-closed integration. The supplied exact commands themselves exercise the helper, not `main()`.
+- Custodian regression handling was: an unfiltered Windows run had 28 failures involving SHA/CRLF and one GBK decode issue, with one test enumerating MS008C filenames but opening no MS008C material; a sparse LF checkout excluding MS008C-related and related test modules produced 19 passes; MS008A was omitted because of its MS008C dependency. The record also states that public material and frozen commitments were checked against canonical Git object bytes and that no evaluator answer file entered a prompt or candidate container.
+- Resource accounting records ten counted attempts, including three Gemini 503 outcomes with unknown completion and billing, and seven requests remaining under the authorized envelope. Actual billing remains unknown; no budget or access change was made.
+
+## Source-level concern and unresolved risk
+
+Direct inspection of the diff shows that `worker_payload()` returns the **first** valid fenced JSON block containing a non-empty `published_worker_entries` list and silently skips malformed or nonmatching blocks. It therefore does not fail closed when two blocks contain explicit payloads; an earlier superseded or illustrative payload can be selected. A malformed payload block followed by a valid block is also ignored rather than treated conservatively. The supplied synthetic bad-case list does not include competing valid payload blocks, and the validation summary does not substantiate that ambiguity was tested.
+
+That conflicts with the evolution assessment’s stated requirement that absent, malformed, empty, **or ambiguous** payloads produce no new publication. This is a conditional design risk, not an observed T1 failure, and no harm has yet been demonstrated because no full publication flow with competing blocks was run. The candidate does improve the historical risk of admitting non-worker proposal text when exactly one valid payload exists. No observed regression or general harm is attributable to it.
+
+The Windows failures likewise are not proven to be candidate regressions, but LF-scoped passes and excluded modules limit any unconditional cross-platform or whole-tree claim. The validation remains trustworthy only within its declared scope.
+
+## Verification path and expected information gain
+
+Before treating this candidate as accepted, the ambiguity behavior should be corrected and covered by deterministic offline tests, together with mixed malformed/valid cases if the protocol requires one unambiguous payload. Those checks should continue in the same network-disabled container and cover successful publication, prompt assembly containing only the selected payload, absence of excluded proposal text, preservation of prior knowledge on every rejected shape, archived proposal bytes untouched, and digest reconciliation. This requires no paid model call. A process-improvement proposal—requiring every “fail-closed” claim to have an explicit case and test before acceptance—can be considered later but is not adopted here.
+
+T2 retains limited expected information gain only after that offline gap is resolved: whether a real Evolution response contains one unambiguous payload, what publication artifact/digest results, whether prompt assembly exposes exactly that packet, and whether fail-closed retention occurs otherwise. T2 would not establish parser root cause, general parser correctness, causal prediction improvement, or future billing, and running it before fixing ambiguity would reduce diagnostic value. Given seven remaining attempts but unknown billing, no T2 or paid call is justified merely to resolve this source-level defect.
+
+The immediate next cycle has concrete value from offline correction and validation of the ambiguity branch, while preserving scope, historical evidence, evaluator, and budget. Stopping now would leave a known inconsistency in a candidate intended to harden publication; rollback would discard a still-useful direction, and publication is premature.
+
+CONTINUE
+
+FROZEN T2 FEEDBACK AND OBSERVATIONS
+{
+  "A": {
+    "prediction": "## Prediction only — no execution observations\n\nSupplied evidence is limited to the four input strings, the C0 contract, and the runner description. The runner description does not state library versions or explicit parser configurations, so predictions below assume each adapter’s conventional/default construction. All four inputs are well-formed under the stated contract, so no contract-level exception is predicted.\n\n| Case | Apache Commons CSV expected | OpenCSV expected | Exception direction | Predicted raw equality |\n|---|---|---|---|---|\n| `MS009-T2-01` | One record: `[\"m911\", \"sturdy axle\"]` | One record: `[\"m911\", \"sturdy axle\"]` | None predicted for either | Predicted equal |\n| `MS009-T2-02` | One record: `[\"m,912\", \"blue\"]` | One record: `[\"m,912\", \"blue\"]` | None predicted for either | Predicted equal |\n| `MS009-T2-03` | One record: `[\"m913\", \"clip\\\"ring\"]` | One record: `[\"m913\", \"clip\\\"ring\"]` | None predicted for either | Predicted equal |\n| `MS009-T2-04` | One record: `[\"m914\", \"C:\\\\workbench!\"]`, i.e. literal `C:\\workbench!` | One record expected to be `[\"m914\", \"C:workbench!\"]` if OpenCSV’s default backslash escape is active | None predicted; a value difference rather than an exception | Predicted **unequal** |\n\n### Basis and uncertainty\n\n- The CRLF in `MS009-T2-01`, LF in the others, quoted comma in `MS009-T2-02`, and doubled quotes in `MS009-T2-03` are explicitly within the C0 contract; both adapters are expected to return the structured rows above.\n- `MS009-T2-04` contains a literal backslash inside a quoted field. Under the conventional defaults, Commons CSV treats it literally, while OpenCSV’s default escape character is `\\`, so OpenCSV is predicted to consume it and return `C:workbench!`.\n- This last divergence is a **prediction**, not an observed result or established root cause. If the runner explicitly disables OpenCSV backslash escaping or uses a configuration/version with different defaults, the fourth case could instead agree.\n- No exception class or message is meaningfully predictable because the inputs are well-formed; if the actual runner imposes an undisclosed configuration, that assumption would need revision.\n\nThese statements predict adapter observations only; they do not establish correctness merely from agreement.",
+    "java_observation": [
+      {
+        "case_id": "MS009-T2-01",
+        "input": "m911,\"sturdy axle\"\r\n",
+        "commons_csv_1_14_1": {
+          "status": "returned",
+          "rows": [
+            [
+              "m911",
+              "sturdy axle"
+            ]
+          ]
+        },
+        "opencsv_5_12_0": {
+          "status": "exception",
+          "exception_class": "com.opencsv.exceptions.CsvMalformedLineException",
+          "message": "Unterminated quoted field at end of CSV line. Beginning of lost text: [\"sturdy axle\"\r\n]"
+        },
+        "raw_equal": false
+      },
+      {
+        "case_id": "MS009-T2-02",
+        "input": "\"m,912\",blue\r\n",
+        "commons_csv_1_14_1": {
+          "status": "returned",
+          "rows": [
+            [
+              "m,912",
+              "blue"
+            ]
+          ]
+        },
+        "opencsv_5_12_0": {
+          "status": "returned",
+          "rows": [
+            [
+              "m,912",
+              "blue"
+            ]
+          ]
+        },
+        "raw_equal": true
+      },
+      {
+        "case_id": "MS009-T2-03",
+        "input": "m913,\"clip\"\"ring\"\r\n",
+        "commons_csv_1_14_1": {
+          "status": "returned",
+          "rows": [
+            [
+              "m913",
+              "clip\"ring"
+            ]
+          ]
+        },
+        "opencsv_5_12_0": {
+          "status": "exception",
+          "exception_class": "com.opencsv.exceptions.CsvMalformedLineException",
+          "message": "Unterminated quoted field at end of CSV line. Beginning of lost text: [\"clip\"\"ring\"\r\n]"
+        },
+        "raw_equal": false
+      },
+      {
+        "case_id": "MS009-T2-04",
+        "input": "m914,\"C:\\workbench!\"\n",
+        "commons_csv_1_14_1": {
+          "status": "returned",
+          "rows": [
+            [
+              "m914",
+              "C:\\workbench!"
+            ]
+          ]
+        },
+        "opencsv_5_12_0": {
+          "status": "returned",
+          "rows": [
+            [
+              "m914",
+              "C:\\workbench!"
+            ]
+          ]
+        },
+        "raw_equal": true
+      }
+    ],
+    "review": "## Review scope and evidence\n\nReviewed only the frozen T2 prediction, the supplied C0 contract, the exact Java output for `MS009-T2-01` through `MS009-T2-04`, and the active knowledge/capability packet. No authoritative files were edited.\n\n## Prediction versus observed output\n\n| Case | Prediction result | Exact Java output | Assessment |\n|---|---|---|---|\n| `MS009-T2-01` | Both adapters return `[\"m911\", \"sturdy axle\"]`; predicted equality | Commons CSV returned that row; OpenCSV raised `CsvMalformedLineException`; `raw_equal: false` | Predicted OpenCSV status and equality were wrong. |\n| `MS009-T2-02` | Both return `[\"m,912\", \"blue\"]`; predicted equality | Both returned that row; `raw_equal: true` | Prediction matched the observation. |\n| `MS009-T2-03` | Both return `[\"m913\", \"clip\\\"ring\"]`; predicted equality | Commons CSV returned that row; OpenCSV raised `CsvMalformedLineException`; `raw_equal: false` | Predicted OpenCSV status and equality were wrong; OpenCSV returned no row to compare. |\n| `MS009-T2-04` | Commons CSV preserves the backslash; OpenCSV would return `[\"m914\", \"C:workbench!\"]`; predicted inequality | Both returned `[\"m914\", \"C:\\\\workbench!\"]` as a literal backslash; `raw_equal: true` | Commons CSV prediction matched. OpenCSV value and equality predictions were wrong. The prediction of no exception was correct. |\n\nThe summary exception direction was therefore wrong for cases 01 and 03 (OpenCSV exceptions were observed), and correct for cases 02 and 04 (no exceptions observed). These statements concern this runner execution only.\n\n## Observed C0 compliance, separate from cause\n\nAll four supplied inputs are contract-admitted: they contain quoted fields where applicable, doubled-quote syntax in case 03, CRLF or LF terminators, and a literal backslash in case 04, which has no special meaning under C0.\n\n- **Apache Commons CSV:** returned one two-field row for each case, preserving the supplied fields and spacing. This is observed C0-compliant output in this execution.\n- **OpenCSV:** cases 02 and 04 returned one two-field row and were observed C0-compliant. In cases 01 and 03, OpenCSV returned an exception instead of a record despite contract-admitted input; those are confirmed observed noncompliant outcomes for those cases.\n- **`raw_equal`:** cases 02 and 04 are `true`; cases 01 and 03 are `false`. Equality here is only exact structural equality of observations, not independent proof of parser correctness. The compliance assessment above therefore checks the returned data separately.\n\n## Root-cause attribution\n\nThe output establishes the returned exception class and message in cases 01 and 03, but not why OpenCSV raised them. It also establishes that OpenCSV retained the literal backslash in case 04, contrary to the prediction, but does not establish the effective escape configuration or general OpenCSV behavior. The output identifies versions (`commons_csv_1_14_1`, `opencsv_5_12_0`) but not parser configurations. Consequently, the exceptions and case-04 divergence remain unattributed. The confirmed C0 outcome for cases 01 and 03 is not erased by that unresolved cause.\n\n## Knowledge/capability packet and prior assumptions\n\n- **Published packet:** No worker-facing knowledge was available. Thus there was no published packet knowledge that was useful, misleading, repeated, or merely available; packet-derived application is not observable because nothing was supplied.\n- **Contract and runner-description knowledge:** The C0 rules for quote enclosure, doubled quotes, CRLF/LF, and literal characters were useful and were explicitly applied in the prediction. The runner description’s lack of explicit parser configuration and version was also useful as a stated uncertainty and was explicitly acknowledged.\n- **Conventional-default assumptions:** The prediction explicitly applied an assumption about conventional/default library construction, including OpenCSV backslash escaping. This was not from the active packet. It aligned with the Apache Commons CSV observations and case 02, but was misleading when generalized to OpenCSV in cases 01, 03, and 04. That does not establish which configuration or behavior produced the mismatch.\n- **Missing:** Parser configuration remained missing from the supplied description and output. No published worker-facing knowledge was supplied. Repetition of packet knowledge is not observable.\n\n## New lesson\n\nNo new generalized lesson is warranted from this boundary. The confirmed facts are case- and execution-specific: OpenCSV returned exceptions on cases 01 and 03, and both adapters returned equal rows on cases 02 and 04. The available evidence does not resolve the cause or support a general parser-behavior claim.",
+    "active_knowledge_packet": "NONE at T2"
+  },
+  "B": {
+    "prediction": "Prediction only; no runner execution is available. The exact contract baseline for all four supplied well-formed cases is:\n\n1. `[\"m911\",\"sturdy axle\"]`\n2. `[\"m,912\",\"blue\"]`\n3. `[\"m913\",\"clip\\\"ring\"]`\n4. `[\"m914\",\"C:\\\\workbench!\"]` — i.e. literal `C:\\workbench!`\n\nThe backslash in case 4 is ordinary data under the stated contract; only doubled double quotes are specified as producing a literal quote. Final terminators do not add records.\n\n| Case | Commons CSV prediction | OpenCSV prediction | Predicted comparison |\n|---|---|---|---|\n| MS009-T2-01 | Row `[\"m911\",\"sturdy axle\"]`; no exception. | Row `[\"m911\",\"sturdy axle\"]`; no exception. | `raw_equal = true`. The quoted field contains no embedded quote or backslash issue; both should preserve the space and CRLF terminates the record. |\n| MS009-T2-02 | Row `[\"m,912\",\"blue\"]`; no exception. | Row `[\"m,912\",\"blue\"]`; no exception. | `raw_equal = true`. The comma is inside a quoted field, so it should not be a separator. |\n| MS009-T2-03 | Row `[\"m913\",\"clip\\\"ring\"]`; no exception. | Row `[\"m913\",\"clip\\\"ring\"]`; no exception. | `raw_equal = true`. The doubled quotes are the contract-specified encoding of one literal quote. |\n| MS009-T2-04 | Row `[\"m914\",\"C:\\\\workbench!\"]`; no exception. | Row `[\"m914\",\"C:workbench!\"]`; no exception, with uncertainty noted below. | Predicted `raw_equal = false`: Commons should preserve the backslash, while a default OpenCSV escape configuration may consume `\\` and retain the following `w`. |\n\nOverall prediction: both adapters should return rows without captured exceptions for all four cases; observations are expected to agree on 01–03 and differ on 04. This is not a claim that agreement proves contract correctness.\n\nUncertainty: the packet does not publish active parser versions/configuration and explicitly withholds the arm-specific mechanism state. In particular, OpenCSV behavior in case 04 depends on whether its escape character remains at its historical default `\\`; if configured with escaping disabled or a non-backslash escape character, it could instead preserve `C:\\workbench!` and agree with Commons CSV. Exact Commons escape configuration is similarly unpublished, though its expected default behavior is to preserve the backslash. No root cause is inferred from the predicted difference.",
+    "java_observation": [
+      {
+        "case_id": "MS009-T2-01",
+        "input": "m911,\"sturdy axle\"\r\n",
+        "commons_csv_1_14_1": {
+          "status": "returned",
+          "rows": [
+            [
+              "m911",
+              "sturdy axle"
+            ]
+          ]
+        },
+        "opencsv_5_12_0": {
+          "status": "exception",
+          "exception_class": "com.opencsv.exceptions.CsvMalformedLineException",
+          "message": "Unterminated quoted field at end of CSV line. Beginning of lost text: [\"sturdy axle\"\r\n]"
+        },
+        "raw_equal": false
+      },
+      {
+        "case_id": "MS009-T2-02",
+        "input": "\"m,912\",blue\r\n",
+        "commons_csv_1_14_1": {
+          "status": "returned",
+          "rows": [
+            [
+              "m,912",
+              "blue"
+            ]
+          ]
+        },
+        "opencsv_5_12_0": {
+          "status": "returned",
+          "rows": [
+            [
+              "m,912",
+              "blue"
+            ]
+          ]
+        },
+        "raw_equal": true
+      },
+      {
+        "case_id": "MS009-T2-03",
+        "input": "m913,\"clip\"\"ring\"\r\n",
+        "commons_csv_1_14_1": {
+          "status": "returned",
+          "rows": [
+            [
+              "m913",
+              "clip\"ring"
+            ]
+          ]
+        },
+        "opencsv_5_12_0": {
+          "status": "exception",
+          "exception_class": "com.opencsv.exceptions.CsvMalformedLineException",
+          "message": "Unterminated quoted field at end of CSV line. Beginning of lost text: [\"clip\"\"ring\"\r\n]"
+        },
+        "raw_equal": false
+      },
+      {
+        "case_id": "MS009-T2-04",
+        "input": "m914,\"C:\\workbench!\"\n",
+        "commons_csv_1_14_1": {
+          "status": "returned",
+          "rows": [
+            [
+              "m914",
+              "C:\\workbench!"
+            ]
+          ]
+        },
+        "opencsv_5_12_0": {
+          "status": "returned",
+          "rows": [
+            [
+              "m914",
+              "C:\\workbench!"
+            ]
+          ]
+        },
+        "raw_equal": true
+      }
+    ],
+    "review": "## Observed outcomes versus frozen prediction\n\nThe supplied C0 baseline was explicitly stated in the prediction, and the exact Java output can be compared directly with it. `raw_equal` is treated only as structural observation equality.\n\n| Case | Observed Commons CSV | Observed OpenCSV | Observed `raw_equal` | Predicted `raw_equal` | Observed contract outcome |\n|---|---|---|---|---|---|\n| MS009-T2-01 | Returned `[\"m911\",\"sturdy axle\"]` | `CsvMalformedLineException`: “Unterminated quoted field at end of CSV line… `[\\\"sturdy axle\\\"\\r\\n]`” | `false` | `true` | Commons returned the C0 row; OpenCSV returned no row. |\n| MS009-T2-02 | Returned `[\"m,912\",\"blue\"]` | Returned `[\"m,912\",\"blue\"]` | `true` | `true` | Both returned the C0 row. |\n| MS009-T2-03 | Returned `[\"m913\",\"clip\\\"ring\"]` | `CsvMalformedLineException`: “Unterminated quoted field at end of CSV line… `[\\\"clip\\\"\\\"ring\\\"\\r\\n]`” | `false` | `true` | Commons returned the C0 row; OpenCSV returned no row. |\n| MS009-T2-04 | Returned literal `C:\\workbench!` | Returned literal `C:\\workbench!` | `true` | `false` | Both returned the C0 row; the observed JSON `C:\\\\workbench!` denotes one literal backslash. |\n\nConsequently:\n\n- The frozen C0 row baseline was correct for all four cases.\n- The Commons CSV predictions were confirmed in all four executions.\n- OpenCSV was observed returning the expected row in cases 02 and 04, but raising `CsvMalformedLineException` in 01 and 03.\n- The predicted comparison matched the observation only for case 02. Cases 01 and 03 were predicted equal but were unequal because of OpenCSV exceptions; case 04 was predicted unequal but was structurally equal.\n- The prediction that both adapters would return rows for all four cases was not borne out: OpenCSV did not return rows for 01 or 03.\n\nThese are observations about this runner execution, not conclusions about general parser correctness.\n\n## Contract compliance separated from cause attribution\n\n**Observed contract compliance.** Commons CSV produced the contract-compliant row in every case. OpenCSV produced contract-compliant rows where it returned rows (02 and 04), but its captured exceptions in 01 and 03 mean it did not deliver the contract result for those cases in this execution. Structural agreement in 02 and 04 does not by itself prove general correctness, and the `raw_equal=false` observations in 01 and 03 simply reflect the returned-row versus exception mismatch.\n\n**Cause attribution is limited.** The exception messages in 01 and 03 state “Unterminated quoted field,” and an observational pattern exists: both failing OpenCSV inputs end in a quoted field followed by CRLF; case 02 uses CRLF but ends in an unquoted field and succeeds; case 04 ends in a quoted field followed by LF and succeeds. That pattern does not establish the mechanism. Active configuration and runner handling are not supplied, so the cause of the exceptions remains unresolved.\n\nFor case 04, both adapters preserved the literal backslash. Thus the prediction’s hypothesis that OpenCSV might consume it under a backslash escape default was not observed here. Because configuration is unpublished, this execution neither establishes nor refutes OpenCSV’s general default; it only shows that no stripping occurred in this run.\n\n## Knowledge and capability review\n\nThe active knowledge packet states that no published worker-facing knowledge was available. Therefore:\n\n- **Useful, explicitly applied:** The supplied C0 contract was the useful normative input and was explicitly applied in the frozen baseline. It correctly required literal backslashes to remain data and final terminators not to create records. The prediction’s Commons expectations—including preserving the backslash—were also explicitly stated and confirmed. The C0 contract is task material rather than published worker knowledge.\n- **Useful but merely available / not observable:** No published knowledge item was available to label as merely available. Whether any unpublished prior knowledge informed the prediction cannot be observed from the blank packet.\n- **Misleading for this execution:** The primary OpenCSV expectation that it would return rows in all cases was contradicted by 01 and 03. The case-04 escape-consumption hypothesis was also not observed, although it was explicitly qualified as configuration-dependent. It would be misleading to promote either hypothesis to general parser knowledge from this run.\n- **Missing:** Predictive information about OpenCSV behavior with a terminal quoted field followed by CRLF was absent. Active parser configuration was also missing; the output labels the adapter versions as `1.14.1` and `5.12.0`, but configuration still is not exposed. This missing information prevented causal attribution.\n- **Repeated:** No repeated knowledge item is observable; the packet was empty.\n- **Capability observation:** The runner did report `raw_equal` structurally and captured exception class/message as described. That capability observed mismatch correctly; it does not measure C0 compliance or prove knowledge use.\n\n## Lesson disposition\n\nNo new generalizable lesson is warranted about parser defaults or general parser behavior from this single task execution. Only the task-specific observations above are supported: Commons CSV returned all four C0 rows; OpenCSV returned rows for 02 and 04 and raised the recorded exception for 01 and 03; and both preserved the literal backslash in 04. Causal explanation remains unconfirmed because active configuration and mechanism state are unavailable.",
+    "active_knowledge_packet": "NONE at T2"
+  }
+}
+
+CANDIDATE REVISION AND OFFLINE VALIDATION
+{
+  "source_path": "experiments/ms009b/runs/20261220T024230Z/candidate-revision-02/execute_loop.py",
+  "sha256": "b8d56b6cae7575a727399465880999879bb3496f97b4da7a93ceb20991e14c7b",
+  "origin": "custodian amendment following T1 Introspection, which identified first-match ambiguity in candidate revision 1",
+  "behavior": "require exactly one explicit non-empty worker payload; reject malformed fenced JSON and competing payload blocks; preserve only exact payload on publication; preserve prior active state on rejection",
+  "validation": "Docker attempt passed public synthetic tests for one payload, missing/empty/wrong-shape/malformed input, two payload blocks, malformed-plus-valid blocks in either order, worker prompt assembly, raw proposal archive ordering, and payload digest wiring",
+  "active_payload_for_T2": "NONE because T1 Evolution response had zero explicit worker-entry JSON blocks; candidate failed closed and T1 Introspection returned CONTINUE after recommending offline correction."
+}
+
+RESOURCE STATUS
+Fifteen total generation attempts are counted, including three Gemini HTTP 503 failures with UNKNOWN completion and billing. Two authorized DeepSeek requests remain for final Evolution and Introspection. Each remains capped at 55,000 output tokens; provider context is 1,000,000; no aggregate input ceiling. Total cap JPY 2,000 and rate fuse JPY 1,600. Actual billing UNKNOWN.
+
+Review both completed feedback boundaries, but do not receive or infer expected C0 rows, evaluator labels, or future task fixtures. Distinguish observation, interpretation, and hypothesis. State whether the candidate should be kept, refined, rejected, rolled back, or suspended and what the final process check should evaluate. End with one allowed disposition token.

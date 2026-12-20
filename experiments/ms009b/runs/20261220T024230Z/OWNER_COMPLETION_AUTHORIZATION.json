@@ -1,0 +1,49 @@
+{
+  "authorization_id": "owner-completion-20261220T024230Z",
+  "recorded_at_utc": "2026-12-20T02:42:30Z",
+  "source": "Owner instruction in current conversation: continue MS009B through completion",
+  "interpretation": "The frozen plan has 12 investigator/process calls remaining after 2 successful stages. Three earlier Gemini 503 attempts remain counted. The completion instruction therefore authorizes a minimum 17 total counted requests and a B-arm maximum of 13, with A-arm maximum 4, so the remaining frozen sequence can finish without combining stateless roles.",
+  "provider": "DeepSeek API",
+  "model": "deepseek-flash",
+  "reasoning_mode": "provider default",
+  "generation_request_limit_total": 17,
+  "generation_requests_already_counted": 5,
+  "generation_requests_authorized_remaining": 12,
+  "arm_call_limits": {
+    "A": 4,
+    "B": 13
+  },
+  "per_request_output_ceiling_tokens": 55000,
+  "total_output_ceiling_tokens": 935000,
+  "provider_context_limit_tokens": 1000000,
+  "aggregate_input_token_ceiling": null,
+  "monetary_limits_jpy": {
+    "total_cap": 2000,
+    "rate_fuse": 1600
+  },
+  "planning_fx_jpy_per_usd": 200,
+  "peak_reserve_rates_usd_per_million": {
+    "input": 0.3,
+    "output": 1.2
+  },
+  "per_remaining_request_max_reservation_usd": 0.3663072,
+  "remaining_full_reservations_usd": 4.3956864,
+  "prior_rate_based_exposure_usd_including_smoke_and_reserved_gemini_failures": 1.97260245,
+  "projected_max_exposure_usd": 6.36828885,
+  "projected_max_exposure_jpy": 1273.65777,
+  "stop_conditions": [
+    "any incomplete or interrupted response",
+    "missing usage metadata",
+    "per-request context exceeded",
+    "request count exceeded",
+    "rate fuse exceeded",
+    "total cap exceeded",
+    "T1 disposition SUSPEND, DISCARD, or ROLLBACK"
+  ],
+  "answer_handling": "Expected C0 rows and mechanism evaluator fixtures remain local only. No answer file may enter a model prompt or candidate container.",
+  "prohibited_access": [
+    "MS008C materials",
+    "PR #1 merge"
+  ],
+  "formal_controlled_run_authorized_by_latest_owner_instruction": true
+}

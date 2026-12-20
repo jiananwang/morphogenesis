@@ -1,0 +1,33 @@
+{
+  "command": [
+    "python",
+    "dispatch_deepseek_once.py",
+    "--run-root",
+    "C:\\github-work\\morphogenesis\\.worktrees\\ms009-exp01\\experiments\\ms009b\\runs\\20261220T024230Z",
+    "--call-id",
+    "14-working-review-t2-a",
+    "--arm",
+    "A",
+    "--role",
+    "working-review-t2",
+    "--prompt-role",
+    "WORKING",
+    "--task-id",
+    "T2",
+    "--prompt",
+    "C:\\github-work\\morphogenesis\\.worktrees\\ms009-exp01\\experiments\\ms009b\\runs\\20261220T024230Z\\prompts\\14-15-working-review-t2-a.txt"
+  ],
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "provider": "DeepSeek API",
+  "model": "deepseek-flash",
+  "reasoning_mode": "provider default",
+  "environment": {
+    "DEEPSEEK_API_KEY": "PRESENT_VALUE_NOT_LOGGED",
+    "MS009_MATERIALS_DIR": "public-materials path; value recorded in run metadata"
+  },
+  "api_key_value_included": false,
+  "output_ceiling": 55000,
+  "prompt_sha256": "ca5013a379e8ba5b49b39d2612b6b3b2bba2411e7c01bbc967cc7659eb1b71de",
+  "request_body_sha256": "50a43ea1c12ee5d4e5e93c37b2bcf8da6b14ab031309e2238951b215b59c39d5",
+  "actual_billing": "UNKNOWN"
+}

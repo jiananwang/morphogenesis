@@ -1,0 +1,16 @@
+{
+  "arm": "A",
+  "command": [
+    "python",
+    "experiments/ms009b/audit_prompt.py",
+    "--role",
+    "WORKING",
+    "--task-id",
+    "T1",
+    "experiments\\ms009b\\runs\\20261220T024230Z\\prompts\\06-07-working-predict-t1-a.txt"
+  ],
+  "exit_code": 0,
+  "stdout": "PASS: no unauthorized future fixtures or evaluator answers detected\n",
+  "stderr": "",
+  "prompt_sha256": "476010f7c56380c7ec41111b6a23c245ca587eebc86990a883aa9e3221f4c5dd"
+}

@@ -1,0 +1,1 @@
+{"call_id": "11-introspection-t1", "http_status": 200, "finish_reason": "stop", "prompt_tokens": 8493, "completion_tokens": 6032, "rate_estimate_usd": 0.0097863, "actual_billing": "UNKNOWN"}

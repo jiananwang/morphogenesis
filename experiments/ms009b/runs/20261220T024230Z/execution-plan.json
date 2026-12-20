@@ -1,0 +1,23 @@
+{
+  "remaining_call_sequence": [
+    "06-working-predict-t1-a",
+    "07-working-predict-t1-b",
+    "08-working-review-t1-a",
+    "09-working-review-t1-b",
+    "10-evolution-t1",
+    "11-introspection-t1",
+    "12-working-predict-t2-a",
+    "13-working-predict-t2-b",
+    "14-working-review-t2-a",
+    "15-working-review-t2-b",
+    "16-evolution-t2",
+    "17-introspection-t2"
+  ],
+  "provider": "deepseek-flash",
+  "max_tokens": 55000,
+  "each_prompt_role_stateless": true,
+  "no_automatic_retry": true,
+  "candidate_container_has_no_answers": true,
+  "initial_full_reservation_usd": 0.3663072,
+  "available_reserved_envelope_jpy": 1273.65777
+}

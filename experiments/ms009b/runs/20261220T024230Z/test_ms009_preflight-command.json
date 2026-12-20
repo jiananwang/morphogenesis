@@ -1,0 +1,18 @@
+{
+  "command": "python -m unittest discover -s tests -p test_ms009_preflight.py -v",
+  "working_directory": "C:\\github-work\\morphogenesis\\.worktrees\\ms009-regression-e63b9b4",
+  "environment": {
+    "core_autocrlf": "false",
+    "MS008C_checkout": "excluded",
+    "GEMINI_API_KEY": "CLEARED",
+    "DEEPSEEK_API_KEY": "CLEARED",
+    "PYTHONUTF8": "1"
+  },
+  "stdout_file": "test_ms009_preflight.stdout.txt",
+  "stderr_file": "test_ms009_preflight.stderr.txt",
+  "exit_code": 0,
+  "sha256": {
+    "test_ms009_preflight.stderr.txt": "ee761f5fbc2dcb8f7be2d2c0c928c6c1feb1de8c2dba89ebe60e788f681d4388",
+    "test_ms009_preflight.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

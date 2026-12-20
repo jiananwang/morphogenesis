@@ -1,0 +1,1 @@
+{"call_id": "14-working-review-t2-a", "http_status": 200, "finish_reason": "stop", "prompt_tokens": 1756, "completion_tokens": 4216, "rate_estimate_usd": 0.005586, "actual_billing": "UNKNOWN"}

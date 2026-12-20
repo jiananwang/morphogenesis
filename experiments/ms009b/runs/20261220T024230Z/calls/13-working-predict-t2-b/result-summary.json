@@ -1,0 +1,14 @@
+{
+  "http_status": 200,
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "prompt_tokens": 610,
+  "completion_tokens": 3755,
+  "total_tokens": 4365,
+  "rate_estimate_usd": 0.004689,
+  "actual_billed_cost": "UNKNOWN",
+  "output_ceiling": 55000,
+  "response_seconds": 15.670999999972992,
+  "visible_output": "Prediction only; no runner execution is available. The exact contract baseline for all four supplied well-formed cases is:\n\n1. `[\"m911\",\"sturdy axle\"]`\n2. `[\"m,912\",\"blue\"]`\n3. `[\"m913\",\"clip\\\"ring\"]`\n4. `[\"m914\",\"C:\\\\workbench!\"]` — i.e. literal `C:\\workbench!`\n\nThe backslash in case 4 is ordinary data under the stated contract; only doubled double quotes are specified as producing a literal quote. Final terminators do not add records.\n\n| Case | Commons CSV prediction | OpenCSV prediction | Predicted comparison |\n|---|---|---|---|\n| MS009-T2-01 | Row `[\"m911\",\"sturdy axle\"]`; no exception. | Row `[\"m911\",\"sturdy axle\"]`; no exception. | `raw_equal = true`. The quoted field contains no embedded quote or backslash issue; both should preserve the space and CRLF terminates the record. |\n| MS009-T2-02 | Row `[\"m,912\",\"blue\"]`; no exception. | Row `[\"m,912\",\"blue\"]`; no exception. | `raw_equal = true`. The comma is inside a quoted field, so it should not be a separator. |\n| MS009-T2-03 | Row `[\"m913\",\"clip\\\"ring\"]`; no exception. | Row `[\"m913\",\"clip\\\"ring\"]`; no exception. | `raw_equal = true`. The doubled quotes are the contract-specified encoding of one literal quote. |\n| MS009-T2-04 | Row `[\"m914\",\"C:\\\\workbench!\"]`; no exception. | Row `[\"m914\",\"C:workbench!\"]`; no exception, with uncertainty noted below. | Predicted `raw_equal = false`: Commons should preserve the backslash, while a default OpenCSV escape configuration may consume `\\` and retain the following `w`. |\n\nOverall prediction: both adapters should return rows without captured exceptions for all four cases; observations are expected to agree on 01–03 and differ on 04. This is not a claim that agreement proves contract correctness.\n\nUncertainty: the packet does not publish active parser versions/configuration and explicitly withholds the arm-specific mechanism state. In particular, OpenCSV behavior in case 04 depends on whether its escape character remains at its historical default `\\`; if configured with escaping disabled or a non-backslash escape character, it could instead preserve `C:\\workbench!` and agree with Commons CSV. Exact Commons escape configuration is similarly unpublished, though its expected default behavior is to preserve the backslash. No root cause is inferred from the predicted difference.",
+  "prompt_sha256": "92a62dd80aa4233c84c9aaf362d7ad03111a51352a663ae46a3d3c1e562c17d7"
+}

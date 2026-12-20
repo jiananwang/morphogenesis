@@ -1,0 +1,67 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network=none",
+    "--read-only",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--user=65534:65534",
+    "--pids-limit=64",
+    "--memory=512m",
+    "--cpus=1",
+    "--tmpfs",
+    "/tmp:rw,noexec,nosuid,nodev,size=16m",
+    "--mount",
+    "type=bind,source=C:\\github-work\\morphogenesis\\.worktrees\\ms009-exp01\\experiments\\ms009b\\runs\\20261220T013550Z\\candidate\\execute_loop.py,target=/usr/local/lib/python3.12/site-packages/execute_loop.py,readonly",
+    "--mount",
+    "type=bind,source=C:\\github-work\\morphogenesis\\.worktrees\\ms009-exp01\\experiments\\ms009b\\runs\\20261220T013550Z\\public-tests\\test_worker_payload.py,target=/tests/test_worker_payload.py,readonly",
+    "--mount",
+    "type=bind,source=C:\\github-work\\morphogenesis\\.worktrees\\ms009-exp01\\experiments\\ms009b\\runs\\20261220T024230Z\\public-tests\\test_worker_payload_integration.py,target=/tests/test_worker_payload_integration.py,readonly",
+    "--env",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "--env",
+    "PYTHONHASHSEED=0",
+    "sha256:8a7e7cc04fd3e2bd787f7f24e22d5d119aa590d429b50c95dfe12b3abe52f48b",
+    "python",
+    "-c",
+    "import runpy; runpy.run_path(\"/tests/test_worker_payload.py\"); runpy.run_path(\"/tests/test_worker_payload_integration.py\")"
+  ],
+  "working_directory": "C:\\github-work\\morphogenesis\\.worktrees\\ms009-exp01",
+  "container_environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONHASHSEED": "0"
+  },
+  "host_environment_forwarded": "none",
+  "network": "none",
+  "mounts": [
+    {
+      "target": "/usr/local/lib/python3.12/site-packages/execute_loop.py",
+      "source": "C:\\github-work\\morphogenesis\\.worktrees\\ms009-exp01\\experiments\\ms009b\\runs\\20261220T013550Z\\candidate\\execute_loop.py",
+      "read_only": true
+    },
+    {
+      "target": "/tests/test_worker_payload.py",
+      "source": "C:\\github-work\\morphogenesis\\.worktrees\\ms009-exp01\\experiments\\ms009b\\runs\\20261220T013550Z\\public-tests\\test_worker_payload.py",
+      "read_only": true
+    },
+    {
+      "target": "/tests/test_worker_payload_integration.py",
+      "source": "C:\\github-work\\morphogenesis\\.worktrees\\ms009-exp01\\experiments\\ms009b\\runs\\20261220T024230Z\\public-tests\\test_worker_payload_integration.py",
+      "read_only": true
+    }
+  ],
+  "image": "sha256:8a7e7cc04fd3e2bd787f7f24e22d5d119aa590d429b50c95dfe12b3abe52f48b",
+  "stdout_file": "candidate-container-attempt-03.stdout.txt",
+  "stderr_file": "candidate-container-attempt-03.stderr.txt",
+  "exit_code": 0,
+  "sha256": {
+    "candidate-container-attempt-03.stdout.txt": "1d16297b596a0196977310d0736ca4eefb13361b30639dd017af580d645d82b7",
+    "candidate-container-attempt-03.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "test_worker_payload.py": "0bb9c3dff8bf2788f28935cdd4abebf166c9e070fe8a6e27aa6596358355553c",
+    "test_worker_payload_integration.py": "8f728340dc3cb05fb72693ec64413f800869d5ae51f91c1950ed3949e22aa30a",
+    "execute_loop.py": "4c7f64d035772a8358ac2c618e5a0f7981b280487acd3257af7dcf52726977aa"
+  },
+  "captured_utc": "2026-12-20T03:02:35.3229065Z"
+}

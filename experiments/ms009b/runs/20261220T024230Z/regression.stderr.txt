@@ -1,0 +1,166 @@
+test_c1_c3_case_level_comparison_is_exact (test_ms008a.MS008ARegressionTests.test_c1_c3_case_level_comparison_is_exact) ... ERROR
+test_evidence_reconstruction_and_denominators (test_ms008a.MS008ARegressionTests.test_evidence_reconstruction_and_denominators) ... ERROR
+test_historical_artifacts_immutable_by_manifest (test_ms008a.MS008ARegressionTests.test_historical_artifacts_immutable_by_manifest) ... FAIL
+test_historical_scores_reconcile (test_ms008a.MS008ARegressionTests.test_historical_scores_reconcile) ... ok
+test_knowledge_ids_unique_and_source_exists (test_ms008a.MS008ARegressionTests.test_knowledge_ids_unique_and_source_exists) ... ERROR
+test_metrics_boundaries_and_zero_denominators (test_ms008a.MS008ARegressionTests.test_metrics_boundaries_and_zero_denominators) ... ok
+test_mutation_traceability (test_ms008a.MS008ARegressionTests.test_mutation_traceability) ... ERROR
+test_no_holdout_answers_in_prepared_protocol (test_ms008a.MS008ARegressionTests.test_no_holdout_answers_in_prepared_protocol) ... ok
+test_unknown_not_scored_correct_or_zero (test_ms008a.MS008ARegressionTests.test_unknown_not_scored_correct_or_zero) ... ok
+test_all_ms007c_predictions_and_reviews_audited (test_ms008d_scoring.AdapterAwareScoringTests.test_all_ms007c_predictions_and_reviews_audited) ... ERROR
+test_continuation_decision_formats (test_ms008d_scoring.AdapterAwareScoringTests.test_continuation_decision_formats) ... ok
+test_duplicate_adapter_headers_rejected (test_ms008d_scoring.AdapterAwareScoringTests.test_duplicate_adapter_headers_rejected) ... ok
+test_feedback_corpus_evidence_digests (test_ms008d_scoring.AdapterAwareScoringTests.test_feedback_corpus_evidence_digests) ... FAIL
+test_incomplete_adapter_mapping_rejected (test_ms008d_scoring.AdapterAwareScoringTests.test_incomplete_adapter_mapping_rejected) ... ok
+test_ms007c_arm_b_additive_correction (test_ms008d_scoring.AdapterAwareScoringTests.test_ms007c_arm_b_additive_correction) ... ok
+test_protocol_v3_lock_and_budget_amendment (test_ms008d_scoring.AdapterAwareScoringTests.test_protocol_v3_lock_and_budget_amendment) ... FAIL
+test_reordered_columns_map_by_header (test_ms008d_scoring.AdapterAwareScoringTests.test_reordered_columns_map_by_header) ... ok
+test_worker_payload_extracts_only_declared_entries (test_ms008d_scoring.AdapterAwareScoringTests.test_worker_payload_extracts_only_declared_entries) ... ok
+test_worker_payload_rejects_unstructured_proposal (test_ms008d_scoring.AdapterAwareScoringTests.test_worker_payload_rejects_unstructured_proposal) ... ok
+test_amended_budget_preserves_failures_and_authorizes_append_only_continuation (test_ms009_preflight.MS009PreflightTests.test_amended_budget_preserves_failures_and_authorizes_append_only_continuation) ... ok
+test_baseline_freeze_points_to_requested_start (test_ms009_preflight.MS009PreflightTests.test_baseline_freeze_points_to_requested_start) ... ok
+test_dispatch_and_prompt_sources_are_syntax_valid (test_ms009_preflight.MS009PreflightTests.test_dispatch_and_prompt_sources_are_syntax_valid) ... ok
+test_dispatch_fails_closed_without_owner_approval (test_ms009_preflight.MS009PreflightTests.test_dispatch_fails_closed_without_owner_approval) ... ok
+test_evidence_packet_is_hashed_and_contains_no_future_fixture_ids (test_ms009_preflight.MS009PreflightTests.test_evidence_packet_is_hashed_and_contains_no_future_fixture_ids) ... ERROR
+test_historical_source_inventory_excludes_reserved_material (test_ms009_preflight.MS009PreflightTests.test_historical_source_inventory_excludes_reserved_material) ... FAIL
+test_prompt_audit_rejects_private_fixture_and_allows_task_scoped_worker (test_ms009_preflight.MS009PreflightTests.test_prompt_audit_rejects_private_fixture_and_allows_task_scoped_worker) ... ok
+test_public_material_manifest_preserves_prior_commitments (test_ms009_preflight.MS009PreflightTests.test_public_material_manifest_preserves_prior_commitments) ... FAIL
+test_resource_envelope_math_and_full_output_no_retry (test_ms009_preflight.MS009PreflightTests.test_resource_envelope_math_and_full_output_no_retry) ... ok
+
+======================================================================
+ERROR: test_c1_c3_case_level_comparison_is_exact (test_ms008a.MS008ARegressionTests.test_c1_c3_case_level_comparison_is_exact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\github-work\morphogenesis\.worktrees\ms009-exp01\tests\test_ms008a.py", line 18, in test_c1_c3_case_level_comparison_is_exact
+    c1=reconstruct.verdict_rows(json.loads((root/'predict/C1/result.json').read_text())['text'],'predict','C1')
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mylen\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\pathlib.py", line 1059, in read_text
+    return f.read()
+           ^^^^^^^^
+UnicodeDecodeError: 'gbk' codec can't decode byte 0x94 in position 3600: illegal multibyte sequence
+
+======================================================================
+ERROR: test_evidence_reconstruction_and_denominators (test_ms008a.MS008ARegressionTests.test_evidence_reconstruction_and_denominators)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\github-work\morphogenesis\.worktrees\ms009-exp01\tests\test_ms008a.py", line 11, in test_evidence_reconstruction_and_denominators
+    rows=reconstruct.build()
+         ^^^^^^^^^^^^^^^^^^^
+  File "C:\github-work\morphogenesis\.worktrees\ms009-exp01\experiments\ms008a\reconstruct.py", line 157, in build
+    text=read(artifact).get('text','') if available else ''
+         ^^^^^^^^^^^^^^
+  File "C:\github-work\morphogenesis\.worktrees\ms009-exp01\experiments\ms008a\reconstruct.py", line 16, in read
+    def read(p): return json.loads(Path(p).read_text())
+                                   ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mylen\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\pathlib.py", line 1059, in read_text
+    return f.read()
+           ^^^^^^^^
+UnicodeDecodeError: 'gbk' codec can't decode byte 0x94 in position 1140: illegal multibyte sequence
+
+======================================================================
+ERROR: test_knowledge_ids_unique_and_source_exists (test_ms008a.MS008ARegressionTests.test_knowledge_ids_unique_and_source_exists)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\github-work\morphogenesis\.worktrees\ms009-exp01\tests\test_ms008a.py", line 28, in test_knowledge_ids_unique_and_source_exists
+    d=json.loads((ROOT/'experiments/ms008a/knowledge_units.json').read_text())
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mylen\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\pathlib.py", line 1059, in read_text
+    return f.read()
+           ^^^^^^^^
+UnicodeDecodeError: 'gbk' codec can't decode byte 0x94 in position 6908: illegal multibyte sequence
+
+======================================================================
+ERROR: test_mutation_traceability (test_ms008a.MS008ARegressionTests.test_mutation_traceability)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\github-work\morphogenesis\.worktrees\ms009-exp01\tests\test_ms008a.py", line 33, in test_mutation_traceability
+    ids={u['knowledge_id'] for u in json.loads((ROOT/'experiments/ms008a/knowledge_units.json').read_text())['units']}
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mylen\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\pathlib.py", line 1059, in read_text
+    return f.read()
+           ^^^^^^^^
+UnicodeDecodeError: 'gbk' codec can't decode byte 0x94 in position 6908: illegal multibyte sequence
+
+======================================================================
+ERROR: test_all_ms007c_predictions_and_reviews_audited (test_ms008d_scoring.AdapterAwareScoringTests.test_all_ms007c_predictions_and_reviews_audited)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\github-work\morphogenesis\.worktrees\ms009-exp01\tests\test_ms008d_scoring.py", line 35, in test_all_ms007c_predictions_and_reviews_audited
+    d=json.loads((ROOT/'experiments/ms008d/mapping_audit.json').read_text())
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mylen\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\pathlib.py", line 1059, in read_text
+    return f.read()
+           ^^^^^^^^
+UnicodeDecodeError: 'gbk' codec can't decode byte 0x94 in position 1458: illegal multibyte sequence
+
+======================================================================
+ERROR: test_evidence_packet_is_hashed_and_contains_no_future_fixture_ids (test_ms009_preflight.MS009PreflightTests.test_evidence_packet_is_hashed_and_contains_no_future_fixture_ids)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\github-work\morphogenesis\.worktrees\ms009-exp01\tests\test_ms009_preflight.py", line 31, in test_evidence_packet_is_hashed_and_contains_no_future_fixture_ids
+    packet = json.loads(packet_path.read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mylen\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\pathlib.py", line 1059, in read_text
+    return f.read()
+           ^^^^^^^^
+UnicodeDecodeError: 'gbk' codec can't decode byte 0x94 in position 9170: illegal multibyte sequence
+
+======================================================================
+FAIL: test_historical_artifacts_immutable_by_manifest (test_ms008a.MS008ARegressionTests.test_historical_artifacts_immutable_by_manifest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\github-work\morphogenesis\.worktrees\ms009-exp01\tests\test_ms008a.py", line 54, in test_historical_artifacts_immutable_by_manifest
+    self.assertEqual(hashlib.sha256((base/name).read_bytes()).hexdigest(),digest,name)
+AssertionError: '17029f1684eef8b7c4fdc4dcb9dcadede0f24ff4a18db3f32a651e08bfd6c9eb' != '71e06ba8e3861e818335c1a9957cb1e8977ee85c9b2f82d63ba526f89e2cecb5'
+- 17029f1684eef8b7c4fdc4dcb9dcadede0f24ff4a18db3f32a651e08bfd6c9eb
++ 71e06ba8e3861e818335c1a9957cb1e8977ee85c9b2f82d63ba526f89e2cecb5
+ : ./PROTOCOL.md
+
+======================================================================
+FAIL: test_feedback_corpus_evidence_digests (test_ms008d_scoring.AdapterAwareScoringTests.test_feedback_corpus_evidence_digests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\github-work\morphogenesis\.worktrees\ms009-exp01\tests\test_ms008d_scoring.py", line 45, in test_feedback_corpus_evidence_digests
+    self.assertEqual(hashlib.sha256((ROOT/ref).read_bytes()).hexdigest(),digest,ref)
+AssertionError: '0dcb17fc9521214a8ba5c79a707033aae602d5a12601fdab89708360614c2879' != 'f5aa7b837c523759dcb2fa40d4eb116ebdd4120eb9935036853c11daa5da2f82'
+- 0dcb17fc9521214a8ba5c79a707033aae602d5a12601fdab89708360614c2879
++ f5aa7b837c523759dcb2fa40d4eb116ebdd4120eb9935036853c11daa5da2f82
+ : experiments/exp-01-parity-dumbbell/runs/round0-20261218T204833Z-58321b5/summary.json
+
+======================================================================
+FAIL: test_protocol_v3_lock_and_budget_amendment (test_ms008d_scoring.AdapterAwareScoringTests.test_protocol_v3_lock_and_budget_amendment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\github-work\morphogenesis\.worktrees\ms009-exp01\tests\test_ms008d_scoring.py", line 51, in test_protocol_v3_lock_and_budget_amendment
+    self.assertEqual(hashlib.sha256((base/rel).read_bytes()).hexdigest(),digest,rel)
+AssertionError: '43ca1cffafb232e673ebd3d2da80592f4a502b96791ec770c0de8e65f76c6a3a' != '2ae5527851f9a9838af110eac8770f5cac0922cf603335dae87c1d607d7d1b75'
+- 43ca1cffafb232e673ebd3d2da80592f4a502b96791ec770c0de8e65f76c6a3a
++ 2ae5527851f9a9838af110eac8770f5cac0922cf603335dae87c1d607d7d1b75
+ : README.md
+
+======================================================================
+FAIL: test_historical_source_inventory_excludes_reserved_material (test_ms009_preflight.MS009PreflightTests.test_historical_source_inventory_excludes_reserved_material)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\github-work\morphogenesis\.worktrees\ms009-exp01\tests\test_ms009_preflight.py", line 27, in test_historical_source_inventory_excludes_reserved_material
+    self.assertEqual(hashlib.sha256(data).hexdigest(), row['sha256'], row['path'])
+AssertionError: 'beba166582121569e2ceb848315a3dcfd53f478e01619e0afe845113f6f9a9b1' != '1889def243250d05c54524684f91103ef86dffc37be05b66a946cbd6c9ef5961'
+- beba166582121569e2ceb848315a3dcfd53f478e01619e0afe845113f6f9a9b1
++ 1889def243250d05c54524684f91103ef86dffc37be05b66a946cbd6c9ef5961
+ : experiments/ms005/MANIFEST.sha256
+
+======================================================================
+FAIL: test_public_material_manifest_preserves_prior_commitments (test_ms009_preflight.MS009PreflightTests.test_public_material_manifest_preserves_prior_commitments)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\github-work\morphogenesis\.worktrees\ms009-exp01\tests\test_ms009_preflight.py", line 125, in test_public_material_manifest_preserves_prior_commitments
+    self.assertEqual(hashlib.sha256((materials / name).read_bytes()).hexdigest(), digest)
+AssertionError: '02a81ac4eff5c83d764ee9b63d8956c0c1615faa3546f11e8490ed500aedd439' != 'b4f3ee2287b7c728a6be5218a1590931616d8bf161a751cc6028df487f75248c'
+- 02a81ac4eff5c83d764ee9b63d8956c0c1615faa3546f11e8490ed500aedd439
++ b4f3ee2287b7c728a6be5218a1590931616d8bf161a751cc6028df487f75248c
+
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.184s
+
+FAILED (failures=5, errors=6)
