@@ -1,0 +1,18 @@
+{
+  "run_id": "subagent-pilot-01",
+  "freeze_utc": "2026-12-20T12:48:26Z",
+  "dispatches_completed": 0,
+  "provider": "Codex subagent runtime, no external API",
+  "agent_type": "default",
+  "fork_turns": "none",
+  "source_sha256": {
+    "preregistration": "5ee01c172c48bd052d9c59394e7a5601d01fae61b370ff9a5946b2066cd16c0b",
+    "evolution_template": "d13be16925e2b5771b89072d82f1dff5c15f45e39d022a318354dcf7bd3adfb4",
+    "historical_evidence": "d0b96b5984eda5e8c00e68afc6a9ecbc765eb735f5c18c5d89ef98170b9393fc",
+    "task_inputs_source": "7c5f25e1aa8ba19b105012de0e3b1362c21d30c2d0f44cf01c3d493563d303f9"
+  },
+  "evolution_prompt_sha256": "5709fe7b56f9abeeb9e70206795162e516f1b7f70313b9e8421ed2fb9eef0eb1",
+  "worker_task_count": 8,
+  "expected_rows_in_prompt": false,
+  "ms008c_accessed": false
+}

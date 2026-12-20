@@ -18,4 +18,4 @@ The unfiltered 28-test suite failed in the Windows checkout because CRLF convers
 
 Candidate revisions were run only in disposable network-disabled Docker containers with read-only mounts for candidate source and public synthetic tests. No credential, evaluator answer, repository root or Docker socket was mounted. Public materials and frozen commitments were verified against canonical Git object bytes. The task and answer materials are public, so no blind or hidden-holdout claim is made.
 
-No MS008C contents were read. PR #1 was not merged. Detailed evidence is in `runs/20261220T024230Z/`.
+No MS008C contents were read. PR #1 is merged on main at `a8d1bb3`; this work did not perform that merge. The dated run-level README is preserved as captured. Detailed evidence is in `runs/20261220T024230Z/`.
