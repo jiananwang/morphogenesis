@@ -1,0 +1,7 @@
+{
+  "arm": "B",
+  "exit_code": 0,
+  "stdout": "PASS: no unauthorized future fixtures or evaluator answers detected\n",
+  "stderr": "",
+  "prompt_sha256": "a5bc611125e5808530c9d7f82483af2a523e311d557937cd8953ee022f06a86e"
+}

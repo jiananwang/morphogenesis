@@ -1,0 +1,27 @@
+{
+  "model": "gemini-helium",
+  "responseId": "pwYma6qAGoWGsATW6snYBQ",
+  "start_unix": 1797654183.1360774,
+  "seconds": 23.05346369743347,
+  "finish": "STOP",
+  "usage": {
+    "promptTokenCount": 2833,
+    "candidatesTokenCount": 595,
+    "totalTokenCount": 7966,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2833
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 595
+      }
+    ],
+    "thoughtsTokenCount": 4538,
+    "serviceTier": "standard"
+  },
+  "text": "{\n  \"approach\": \"Baseline and starters cover plain ASCII/Unicode, one unquoted backslash (C:\\\\parts!), and one quoted comma, leaving common Java CSV escape and punctuation hazards untested. Because neither adapter is an oracle, each case probes a distinct contract requirement where typical defaults diverge: (1) a quoted field ending in a literal backslash followed by another field, exposing backslash-as-escape parsing; (2) unquoted trailing backslash, doubled backslash, and literal backslash-n, exposing delimiter escaping, backslash collapsing, and escape decoding; (3) doubled quotes (\\\"\\\") with semicolon and hash inside quotes; and (4) leading hash, semicolon, and single quotes in unquoted fields, exposing comment skipping or alternate quote/delimiter modes. Declined malformed quotes, embedded newlines, blank lines, and BOM as out-of-scope contract extensions. Also deferred multi-record inputs, whitespace preservation, and combined backslash-plus-doubled-quote cases to keep Round 1 sharply focused on backslash and punctuation mechanisms; later rounds will isolate any failing token or widen coverage where warranted.\",\n  \"cases\": [\n    {\n      \"input\": \"sku9,\\\"a,b\\\\\\\",ok\\n\",\n      \"expected_rows\": [\n        [\n          \"sku9\",\n          \"a,b\\\\\",\n          \"ok\"\n        ]\n      ],\n      \"purpose\": \"Tests whether a literal backslash immediately before a closing double quote is preserved instead of escaping the quote.\"\n    },\n    {\n      \"input\": \"sku10,a\\\\,b\\\\\\\\c,\\\\nd\\n\",\n      \"expected_rows\": [\n        [\n          \"sku10\",\n          \"a\\\\\",\n          \"b\\\\\\\\c\",\n          \"\\\\nd\"\n        ]\n      ],\n      \"purpose\": \"Tests unquoted backslashes before a comma delimiter, doubled backslashes, and literal backslash-n sequence.\"\n    },\n    {\n      \"input\": \"sku11,\\\"6\\\"\\\" hex-bolt; #1\\\"\\n\",\n      \"expected_rows\": [\n        [\n          \"sku11\",\n          \"6\\\" hex-bolt; #1\"\n        ]\n      ],\n      \"purpose\": \"Tests RFC 4180 doubled-quote escaping alongside semicolon and hash punctuation inside a quoted field.\"\n    },\n    {\n      \"input\": \"#sku12,nut; 'M6' (v1)\\n\",\n      \"expected_rows\": [\n        [\n          \"#sku12\",\n          \"nut; 'M6' (v1)\"\n        ]\n      ],\n      \"purpose\": \"Tests whether leading hash triggers comment skipping and whether semicolon or single quotes alter field splitting or quoting.\"\n    }\n  ]\n}"
+}

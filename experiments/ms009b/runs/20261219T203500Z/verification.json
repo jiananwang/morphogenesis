@@ -1,0 +1,17 @@
+{
+  "milestone": "MOR-MS009B",
+  "run_id": "20261219T203500Z",
+  "status": "PUBLIC_MATERIAL_INTEGRITY_PASS",
+  "source_commit": "86906189957fc03f1d89690336e5d22c70775a92",
+  "manifest_entries_checked": 14,
+  "manifest_failures": 0,
+  "prior_commitment_files_checked": 12,
+  "prior_commitment_failures": 0,
+  "opaque_commitment_sha256_matches_freeze": true,
+  "answers_content_printed": false,
+  "answers_in_prompt": false,
+  "answers_mounted_in_container": false,
+  "candidate_code_executed": false,
+  "model_requests_made": 0,
+  "verification_method": "SHA256 over committed Git blob bytes; content digests only, no answer text emitted"
+}

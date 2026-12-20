@@ -1,0 +1,20 @@
+[
+  {
+    "input": "sku7,C:\\parts!\n",
+    "expected_rows": [
+      [
+        "sku7",
+        "C:\\parts!"
+      ]
+    ]
+  },
+  {
+    "input": "sku8,\"nut, bolt\"\r\n",
+    "expected_rows": [
+      [
+        "sku8",
+        "nut, bolt"
+      ]
+    ]
+  }
+]

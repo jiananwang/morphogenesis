@@ -1,0 +1,8 @@
+Smoke replay: two identical 36-row payloads
+trial/A/probe STOP 148 28 88 USD 0.001092 count delta 67
+trial/A/r1-plan STOP 1849 623 3472 USD 0.033486 count delta 67
+trial/A/r1-report STOP 3121 653 1990 USD 0.024504 count delta 67
+trial/B/probe STOP 152 31 146 USD 0.0015555 count delta 67
+trial/B/r1-plan MAX_TOKENS 2833 430 5070 USD 0.0454995 count delta 67
+Pilot USD 0.106137
+Six C0 sanity checks, Java replay byte match, difference P1-2

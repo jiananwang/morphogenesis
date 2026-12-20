@@ -1,0 +1,27 @@
+{
+  "model": "gemini-helium",
+  "responseId": "Twcma53dDNTKn88P25PmmQs",
+  "start_unix": 1797654350.858947,
+  "seconds": 11.14244031906128,
+  "finish": "STOP",
+  "usage": {
+    "promptTokenCount": 4077,
+    "candidatesTokenCount": 579,
+    "totalTokenCount": 6402,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4077
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 579
+      }
+    ],
+    "thoughtsTokenCount": 1746,
+    "serviceTier": "standard"
+  },
+  "text": "{\"judgments\":{\"P1-1\":\"Pass (parity): both matched expected for unquoted backslash path with LF.\",\"P1-2\":\"Fail/Discrepancy: commons_csv_1_14_1 matched expected; opencsv_5_12_0 threw CsvMalformedLineException on quoted final field with CRLF, violating the CRLF contract.\",\"P1-3\":\"Pass (parity): both preserved literal backslash immediately before closing quote followed by another field and LF.\",\"P1-4\":\"Pass (parity): both preserved unquoted trailing backslash, doubled backslash, and literal \\\\n with LF.\",\"P1-5\":\"Pass (parity): both handled doubled quotes, semicolon, and hash inside a quoted final field with LF.\",\"P1-6\":\"Pass (parity): both preserved leading hash (no comment skipping), semicolon, and single quotes in unquoted fields with LF.\"},\"notes\":\"EVOLUTION: Hard anchor found in P1-2 (raw_equal=false). Under Round 1 scope (single-record, LF, tested cases), both adapters preserved literal backslashes (no escape-char behavior observed), doubled quotes, semicolons, single quotes, and leading hashes. However, opencsv_5_12_0 failed on P1-2 (`sku8,\\\"nut, bolt\\\"\\\\r\\\\n`) with `CsvMalformedLineException: Unterminated quoted field at end of CSV line. Beginning of lost text: [\\\"nut, bolt\\\"\\\\r\\\\n]`, while P1-5 (quoted final field with LF) passed. Hypothesis (unverified): opencsv_5_12_0 adapter mis-handles CRLF after a closing quote, possibly due to unstripped CR or parser/reader configuration. Keep P1-2 failure open—do not assume root cause or treat either adapter as oracle. Closed_under: commons_csv_1_14_1 and opencsv_5_12_0 in this runner, single-record well-formed inputs only; invalidation needed if adapter configs change. FRONTIER (Round 2 targets): (1) Isolate P1-2: unquoted CRLF; quoted non-final field with CRLF; quoted final field without comma with CRLF; quoted final field at EOF (no terminator); multi-record CRLF. (2) Untested backslash/punctuation combos: backslash before doubled quote (\\\\\\\"\\\\\\\"), trailing \\\\\\\" before CRLF/EOF, backslash in quoted field with spaces/punctuation. (3) Whitespace preservation and empty fields.\",\"continue\":true,\"reason\":\"P1-2 revealed a concrete contract failure and parity discrepancy in opencsv_5_12_0 that requires controlled isolation alongside remaining untested CRLF and backslash-plus-quote combinations. Budget allows two more rounds.\"}"
+}

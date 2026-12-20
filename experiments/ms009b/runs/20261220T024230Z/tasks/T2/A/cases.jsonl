@@ -1,0 +1,4 @@
+{"case_id":"MS009-T2-01","input":"m911,\"sturdy axle\"\r\n"}
+{"case_id":"MS009-T2-02","input":"\"m,912\",blue\r\n"}
+{"case_id":"MS009-T2-03","input":"m913,\"clip\"\"ring\"\r\n"}
+{"case_id":"MS009-T2-04","input":"m914,\"C:\\workbench!\"\n"}

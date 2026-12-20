@@ -1,0 +1,7 @@
+{
+  "exit_code": 0,
+  "stdout": "PASS: no unauthorized future fixtures or evaluator answers detected\n",
+  "stderr": "",
+  "prompt_sha256": "3fdaadee00ef6f8a88ce322918d8bf4757893521afefb19a61d5863f1531e4aa",
+  "prompt_bytes": 36621
+}

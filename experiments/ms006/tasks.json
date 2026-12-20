@@ -1,0 +1,7 @@
+[
+  ["Audit one inventory export", ["sku8,\"nut, bolt\"\r\n","sku8,\"nut, bolt\"\n","sku8,nut\r\n","sku7,C:\\parts!\n"]],
+  ["Review a supplier feed", ["v7,\"plain\"\r\n","\"v,7\",plain\r\n","v7,\"plain\"","v7,\"a\"\"b\"\r\n"]],
+  ["Check record boundaries in order files", ["a1,\"x\"\r\nb1,y\r\n","a1,\"x\"\nb1,y\r\n","a1,x\r\nb1,\"y\"\r\n","a1,x\r\nb1,y\r\n"]],
+  ["Assess preservation of empty and spaced fields", ["k1,\"\"\r\n","k1,\r\n","k1,\" \",\r\n","k1,\" \"\n"]],
+  ["Check a catalog release for regressions", ["sku8,\"nut, bolt\"\r\n","sku7,C:\\parts!\n","福岡,café\n","c9,\"福岡, café\"\r\n"]]
+]

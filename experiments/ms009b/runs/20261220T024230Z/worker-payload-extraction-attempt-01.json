@@ -1,0 +1,4 @@
+{
+  "status": "FAILED_BEFORE_MODEL_CALL",
+  "reason": "Initial extraction command used an over-escaped whitespace regex and found no fenced blocks. No source code was run and no API request was sent."
+}

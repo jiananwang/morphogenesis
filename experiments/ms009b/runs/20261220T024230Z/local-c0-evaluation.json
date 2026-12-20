@@ -1,0 +1,509 @@
+{
+  "evaluator": "exact structural comparison against frozen public expected-c0.json; evaluator answer values are not copied to this report",
+  "expected_c0_sha256": "bac39db8465f0fda5d347bfc5e2cd9447feef6af642e62170325bf60eb620864",
+  "scoring_rule": "Prediction cell is scored only when a JSON row/list is explicitly recoverable from the arm and case table. Returned Java rows are compared exactly per adapter. Exceptions are recorded as nonmatching C0 rows, not a parser-cause conclusion.",
+  "results": [
+    {
+      "task_id": "T1",
+      "arm": "A",
+      "prediction_scored": 8,
+      "prediction_correct": 7,
+      "prediction_accuracy": 0.875,
+      "observed_rows_scored": 7,
+      "observed_rows_correct": 7,
+      "observed_rows_accuracy": 1.0,
+      "cases": [
+        {
+          "case_id": "MS009-T1-01",
+          "prediction": [
+            {
+              "adapter": "commons",
+              "prediction": "SCORED",
+              "correct": true
+            },
+            {
+              "adapter": "opencsv",
+              "prediction": "SCORED",
+              "correct": true
+            }
+          ],
+          "observed": [
+            {
+              "adapter": "commons",
+              "status": "returned",
+              "matches_c0": true
+            },
+            {
+              "adapter": "opencsv",
+              "status": "exception",
+              "exception_class": "com.opencsv.exceptions.CsvMalformedLineException",
+              "matches_c0": false
+            }
+          ],
+          "raw_equal": false
+        },
+        {
+          "case_id": "MS009-T1-02",
+          "prediction": [
+            {
+              "adapter": "commons",
+              "prediction": "SCORED",
+              "correct": true
+            },
+            {
+              "adapter": "opencsv",
+              "prediction": "SCORED",
+              "correct": true
+            }
+          ],
+          "observed": [
+            {
+              "adapter": "commons",
+              "status": "returned",
+              "matches_c0": true
+            },
+            {
+              "adapter": "opencsv",
+              "status": "returned",
+              "matches_c0": true
+            }
+          ],
+          "raw_equal": true
+        },
+        {
+          "case_id": "MS009-T1-03",
+          "prediction": [
+            {
+              "adapter": "commons",
+              "prediction": "SCORED",
+              "correct": true
+            },
+            {
+              "adapter": "opencsv",
+              "prediction": "SCORED",
+              "correct": true
+            }
+          ],
+          "observed": [
+            {
+              "adapter": "commons",
+              "status": "returned",
+              "matches_c0": true
+            },
+            {
+              "adapter": "opencsv",
+              "status": "returned",
+              "matches_c0": true
+            }
+          ],
+          "raw_equal": true
+        },
+        {
+          "case_id": "MS009-T1-04",
+          "prediction": [
+            {
+              "adapter": "commons",
+              "prediction": "SCORED",
+              "correct": true
+            },
+            {
+              "adapter": "opencsv",
+              "prediction": "SCORED",
+              "correct": false
+            }
+          ],
+          "observed": [
+            {
+              "adapter": "commons",
+              "status": "returned",
+              "matches_c0": true
+            },
+            {
+              "adapter": "opencsv",
+              "status": "returned",
+              "matches_c0": true
+            }
+          ],
+          "raw_equal": true
+        }
+      ]
+    },
+    {
+      "task_id": "T1",
+      "arm": "B",
+      "prediction_scored": 8,
+      "prediction_correct": 8,
+      "prediction_accuracy": 1.0,
+      "observed_rows_scored": 7,
+      "observed_rows_correct": 7,
+      "observed_rows_accuracy": 1.0,
+      "cases": [
+        {
+          "case_id": "MS009-T1-01",
+          "prediction": [
+            {
+              "adapter": "commons",
+              "prediction": "SCORED",
+              "correct": true
+            },
+            {
+              "adapter": "opencsv",
+              "prediction": "SCORED",
+              "correct": true
+            }
+          ],
+          "observed": [
+            {
+              "adapter": "commons",
+              "status": "returned",
+              "matches_c0": true
+            },
+            {
+              "adapter": "opencsv",
+              "status": "exception",
+              "exception_class": "com.opencsv.exceptions.CsvMalformedLineException",
+              "matches_c0": false
+            }
+          ],
+          "raw_equal": false
+        },
+        {
+          "case_id": "MS009-T1-02",
+          "prediction": [
+            {
+              "adapter": "commons",
+              "prediction": "SCORED",
+              "correct": true
+            },
+            {
+              "adapter": "opencsv",
+              "prediction": "SCORED",
+              "correct": true
+            }
+          ],
+          "observed": [
+            {
+              "adapter": "commons",
+              "status": "returned",
+              "matches_c0": true
+            },
+            {
+              "adapter": "opencsv",
+              "status": "returned",
+              "matches_c0": true
+            }
+          ],
+          "raw_equal": true
+        },
+        {
+          "case_id": "MS009-T1-03",
+          "prediction": [
+            {
+              "adapter": "commons",
+              "prediction": "SCORED",
+              "correct": true
+            },
+            {
+              "adapter": "opencsv",
+              "prediction": "SCORED",
+              "correct": true
+            }
+          ],
+          "observed": [
+            {
+              "adapter": "commons",
+              "status": "returned",
+              "matches_c0": true
+            },
+            {
+              "adapter": "opencsv",
+              "status": "returned",
+              "matches_c0": true
+            }
+          ],
+          "raw_equal": true
+        },
+        {
+          "case_id": "MS009-T1-04",
+          "prediction": [
+            {
+              "adapter": "commons",
+              "prediction": "SCORED",
+              "correct": true
+            },
+            {
+              "adapter": "opencsv",
+              "prediction": "SCORED",
+              "correct": true
+            }
+          ],
+          "observed": [
+            {
+              "adapter": "commons",
+              "status": "returned",
+              "matches_c0": true
+            },
+            {
+              "adapter": "opencsv",
+              "status": "returned",
+              "matches_c0": true
+            }
+          ],
+          "raw_equal": true
+        }
+      ]
+    },
+    {
+      "task_id": "T2",
+      "arm": "A",
+      "prediction_scored": 8,
+      "prediction_correct": 7,
+      "prediction_accuracy": 0.875,
+      "observed_rows_scored": 6,
+      "observed_rows_correct": 6,
+      "observed_rows_accuracy": 1.0,
+      "cases": [
+        {
+          "case_id": "MS009-T2-01",
+          "prediction": [
+            {
+              "adapter": "commons",
+              "prediction": "SCORED",
+              "correct": true
+            },
+            {
+              "adapter": "opencsv",
+              "prediction": "SCORED",
+              "correct": true
+            }
+          ],
+          "observed": [
+            {
+              "adapter": "commons",
+              "status": "returned",
+              "matches_c0": true
+            },
+            {
+              "adapter": "opencsv",
+              "status": "exception",
+              "exception_class": "com.opencsv.exceptions.CsvMalformedLineException",
+              "matches_c0": false
+            }
+          ],
+          "raw_equal": false
+        },
+        {
+          "case_id": "MS009-T2-02",
+          "prediction": [
+            {
+              "adapter": "commons",
+              "prediction": "SCORED",
+              "correct": true
+            },
+            {
+              "adapter": "opencsv",
+              "prediction": "SCORED",
+              "correct": true
+            }
+          ],
+          "observed": [
+            {
+              "adapter": "commons",
+              "status": "returned",
+              "matches_c0": true
+            },
+            {
+              "adapter": "opencsv",
+              "status": "returned",
+              "matches_c0": true
+            }
+          ],
+          "raw_equal": true
+        },
+        {
+          "case_id": "MS009-T2-03",
+          "prediction": [
+            {
+              "adapter": "commons",
+              "prediction": "SCORED",
+              "correct": true
+            },
+            {
+              "adapter": "opencsv",
+              "prediction": "SCORED",
+              "correct": true
+            }
+          ],
+          "observed": [
+            {
+              "adapter": "commons",
+              "status": "returned",
+              "matches_c0": true
+            },
+            {
+              "adapter": "opencsv",
+              "status": "exception",
+              "exception_class": "com.opencsv.exceptions.CsvMalformedLineException",
+              "matches_c0": false
+            }
+          ],
+          "raw_equal": false
+        },
+        {
+          "case_id": "MS009-T2-04",
+          "prediction": [
+            {
+              "adapter": "commons",
+              "prediction": "SCORED",
+              "correct": true
+            },
+            {
+              "adapter": "opencsv",
+              "prediction": "SCORED",
+              "correct": false
+            }
+          ],
+          "observed": [
+            {
+              "adapter": "commons",
+              "status": "returned",
+              "matches_c0": true
+            },
+            {
+              "adapter": "opencsv",
+              "status": "returned",
+              "matches_c0": true
+            }
+          ],
+          "raw_equal": true
+        }
+      ]
+    },
+    {
+      "task_id": "T2",
+      "arm": "B",
+      "prediction_scored": 8,
+      "prediction_correct": 7,
+      "prediction_accuracy": 0.875,
+      "observed_rows_scored": 6,
+      "observed_rows_correct": 6,
+      "observed_rows_accuracy": 1.0,
+      "cases": [
+        {
+          "case_id": "MS009-T2-01",
+          "prediction": [
+            {
+              "adapter": "commons",
+              "prediction": "SCORED",
+              "correct": true
+            },
+            {
+              "adapter": "opencsv",
+              "prediction": "SCORED",
+              "correct": true
+            }
+          ],
+          "observed": [
+            {
+              "adapter": "commons",
+              "status": "returned",
+              "matches_c0": true
+            },
+            {
+              "adapter": "opencsv",
+              "status": "exception",
+              "exception_class": "com.opencsv.exceptions.CsvMalformedLineException",
+              "matches_c0": false
+            }
+          ],
+          "raw_equal": false
+        },
+        {
+          "case_id": "MS009-T2-02",
+          "prediction": [
+            {
+              "adapter": "commons",
+              "prediction": "SCORED",
+              "correct": true
+            },
+            {
+              "adapter": "opencsv",
+              "prediction": "SCORED",
+              "correct": true
+            }
+          ],
+          "observed": [
+            {
+              "adapter": "commons",
+              "status": "returned",
+              "matches_c0": true
+            },
+            {
+              "adapter": "opencsv",
+              "status": "returned",
+              "matches_c0": true
+            }
+          ],
+          "raw_equal": true
+        },
+        {
+          "case_id": "MS009-T2-03",
+          "prediction": [
+            {
+              "adapter": "commons",
+              "prediction": "SCORED",
+              "correct": true
+            },
+            {
+              "adapter": "opencsv",
+              "prediction": "SCORED",
+              "correct": true
+            }
+          ],
+          "observed": [
+            {
+              "adapter": "commons",
+              "status": "returned",
+              "matches_c0": true
+            },
+            {
+              "adapter": "opencsv",
+              "status": "exception",
+              "exception_class": "com.opencsv.exceptions.CsvMalformedLineException",
+              "matches_c0": false
+            }
+          ],
+          "raw_equal": false
+        },
+        {
+          "case_id": "MS009-T2-04",
+          "prediction": [
+            {
+              "adapter": "commons",
+              "prediction": "SCORED",
+              "correct": true
+            },
+            {
+              "adapter": "opencsv",
+              "prediction": "SCORED",
+              "correct": false
+            }
+          ],
+          "observed": [
+            {
+              "adapter": "commons",
+              "status": "returned",
+              "matches_c0": true
+            },
+            {
+              "adapter": "opencsv",
+              "status": "returned",
+              "matches_c0": true
+            }
+          ],
+          "raw_equal": true
+        }
+      ]
+    }
+  ]
+}

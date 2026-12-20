@@ -28,6 +28,13 @@ def parse_json(text):
                       object_pairs_hook=unique_object)
 
 
+def required_formats():
+    checker = FormatChecker()
+    if "date-time" not in checker.checkers:
+        raise RuntimeError("Missing date-time validator. Install jsonschema[format]==4.26.0")
+    return checker
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("schema", type=Path, help="Draft 2020-12 schema file")
@@ -37,8 +44,8 @@ def main(argv=None):
     try:
         schema = parse_json(args.schema.read_text(encoding="utf-8"))
         Draft202012Validator.check_schema(schema)
-        validator = Draft202012Validator(schema, format_checker=FormatChecker())
-    except (OSError, ValueError, SchemaError) as exc:
+        validator = Draft202012Validator(schema, format_checker=required_formats())
+    except (OSError, ValueError, SchemaError, RuntimeError) as exc:
         print(f"{args.schema}: schema error: {exc}", file=sys.stderr)
         return 2
 

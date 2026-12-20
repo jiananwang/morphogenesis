@@ -1,0 +1,6 @@
+{
+  "input_tokens": 27546,
+  "output_token_ceiling": 55000,
+  "worst_case_usd": 0.453819,
+  "fuse_remaining_before_call": 1.0107905
+}

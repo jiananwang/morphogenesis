@@ -1,0 +1,9 @@
+{
+  "prompt_sha256": "723ccd59b5d9672fe0d93c901ab3627a8d63194d3c583acd19618469a5b96e18",
+  "stdout_sha256": "3a2df6c90246da38fc147522c184061c14686141b3a694036650db91e909e1f4",
+  "command": "POST https://api.deepseek.com/chat/completions model=deepseek-flash max_tokens=55000; prompt=experiments/ms009b/runs/20261220T013550Z/prompts/development.txt; auth=Windows User DEEPSEEK_API_KEY (value omitted)",
+  "api_key_value_recorded": false,
+  "exit_code": 0,
+  "http_status": 200,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

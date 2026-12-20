@@ -1,0 +1,18 @@
+{
+  "command": "python -m unittest discover -s tests -p test_ms008d_scoring.py -v",
+  "working_directory": "C:\\github-work\\morphogenesis\\.worktrees\\ms009-regression-e63b9b4",
+  "environment": {
+    "core_autocrlf": "false",
+    "MS008C_checkout": "excluded",
+    "GEMINI_API_KEY": "CLEARED",
+    "DEEPSEEK_API_KEY": "CLEARED",
+    "PYTHONUTF8": "1"
+  },
+  "stdout_file": "test_ms008d_scoring.stdout.txt",
+  "stderr_file": "test_ms008d_scoring.stderr.txt",
+  "exit_code": 0,
+  "sha256": {
+    "test_ms008d_scoring.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "test_ms008d_scoring.stderr.txt": "13b0450530a2ee7b97c628f74f3e71b6dce30aac69003197d962b890da061c28"
+  }
+}

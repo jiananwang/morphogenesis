@@ -1,0 +1,8 @@
+{
+  "attempt": "regression-lf-dispatch-01",
+  "status": "FAILED_BEFORE_TEST_PROCESS_START",
+  "reason": "PowerShell stdout destination was resolved relative to the temporary worktree, but the evidence destination did not exist there.",
+  "test_process_started": false,
+  "candidate_code_executed": false,
+  "ms008c_material_accessed": false
+}

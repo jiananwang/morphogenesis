@@ -1,0 +1,7 @@
+{
+  "input_tokens": 146631,
+  "input_overhead_tokens": 1024,
+  "output_ceiling": 55000,
+  "reserved_usd": 0.6339825,
+  "fuse_exposure_before_request_usd": 0.6339825
+}

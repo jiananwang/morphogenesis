@@ -1,0 +1,36 @@
+README.md: OK
+build.log: OK
+cases-generation-repeat.jsonl: OK
+cases.jsonl: OK
+commands.sh: OK
+dependencies.txt: OK
+dependency-tree-build.log: OK
+environment.json: OK
+execution-first.stderr.log: OK
+execution-repeat.stderr.log: OK
+execution.log: OK
+maven-settings.xml: OK
+raw-observations-repeat.jsonl: OK
+raw-observations.jsonl: OK
+replay-build.log: OK
+summary.json: OK
+test.log: OK
+validation-evolution.log: OK
+validation-frontier.log: OK
+validation.log: OK
+Matched 985333f5fda79e8f04ab942963cfb7ec71a3e17f LICENSE LICENSE-CC-BY-4.0 CITATION.cff NOTICE README.md
+Matched 13c239eb75557d3ea5b82ec932471b994393ceaf experiments/exp-01-parity-dumbbell experiments/ms003 LAW.md ATTRACTOR.md MORPHOGENESIS.md EVOLUTION.jsonl FRONTIER.jsonl
+A cases.jsonl 7a2089c8d36e6a94a5dc6c95b99a1d54719f7212300f81e21cbf1acbd90a93d8
+A limits.json 46840bc96da8039811e72e78c72bbbbf4596c97224b22ad11914a4dda5603e70
+A prompt.md 35b43eb0b690ff5f91ef6a25e5343d547ccbdc542d6fe86ac335071926d86263
+A public.jsonl 2374a8fb6f0b0e48037e80e308ff771fd626604baec4913eceaf5d23d2e3d1c9
+A raw-observations.jsonl 366fc60da5e762c0a2701ca7795e6b9016b972bea5cec04d7c725f30524a47b8
+B ATTRACTOR.md 8db4735a3b11aa99240db406e6dca7352d1ec36d849a9007b9201028d2269d92
+B LAW.md dd30f1f3e29e31dcf86525eac63010152fbe52a697d2c1adc9847bbcdc04ece1
+B MORPHOGENESIS.md 2f285373a4940adce352de4ad28fc7645feda44d2ebcab2f71ec6a8a3eb15c34
+B cases.jsonl 7a2089c8d36e6a94a5dc6c95b99a1d54719f7212300f81e21cbf1acbd90a93d8
+B limits.json 46840bc96da8039811e72e78c72bbbbf4596c97224b22ad11914a4dda5603e70
+B prompt.md 99580ac8c7e95f0afce2a394bdcb62f181cd19908c502031319c58a0ee85d3ac
+B public.jsonl 2374a8fb6f0b0e48037e80e308ff771fd626604baec4913eceaf5d23d2e3d1c9
+B raw-observations.jsonl 366fc60da5e762c0a2701ca7795e6b9016b972bea5cec04d7c725f30524a47b8
+PASS public packet separation and fixed input inventory only

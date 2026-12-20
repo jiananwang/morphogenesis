@@ -1,0 +1,36 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "C:\\github-work\\morphogenesis\\.worktrees\\ms009-exp01\\experiments\\ms009b\\runs\\20261220T024230Z\\dispatch_deepseek_once.py",
+    "--run-root",
+    "C:\\github-work\\morphogenesis\\.worktrees\\ms009-exp01\\experiments\\ms009b\\runs\\20261220T024230Z",
+    "--call-id",
+    "09-working-review-t1-b",
+    "--arm",
+    "B",
+    "--role",
+    "working-review-t1",
+    "--prompt-role",
+    "WORKING",
+    "--task-id",
+    "T1",
+    "--prompt",
+    "C:\\github-work\\morphogenesis\\.worktrees\\ms009-exp01\\experiments\\ms009b\\runs\\20261220T024230Z\\prompts\\08-09-working-review-t1-b.txt"
+  ],
+  "working_directory": "C:\\github-work\\morphogenesis\\.worktrees\\ms009-exp01",
+  "environment": {
+    "MS009_MATERIALS_DIR": "experiments/ms009b/public-materials",
+    "DEEPSEEK_API_KEY": "PRESENT_USER_SCOPE_VALUE_NOT_LOGGED",
+    "PYTHONUTF8": "1",
+    "GEMINI_API_KEY": "CLEARED"
+  },
+  "stdout_file": "dispatch-09.stdout.txt",
+  "stderr_file": "dispatch-09.stderr.txt",
+  "exit_code": 0,
+  "sha256": {
+    "dispatch-09.stdout.txt": "9cbbb3e2ca13c9822b39dee720336f9f1f37221876da829fb9ecd098d2608ce8",
+    "dispatch-09.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "captured_utc": "2026-12-20T02:59:21.8691260Z"
+}

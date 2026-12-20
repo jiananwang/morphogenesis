@@ -1,0 +1,6 @@
+{"case_id":"T1-1","input":"sku8,\"nut, bolt\"\r\n","commons_csv_1_14_1":{"status":"returned","rows":[["sku8","nut, bolt"]]},"opencsv_5_12_0":{"status":"exception","exception_class":"com.opencsv.exceptions.CsvMalformedLineException","message":"Unterminated quoted field at end of CSV line. Beginning of lost text: [\"nut, bolt\"\r\n]"},"raw_equal":false}
+{"case_id":"T1-2","input":"sku8,\"nut, bolt\"\n","commons_csv_1_14_1":{"status":"returned","rows":[["sku8","nut, bolt"]]},"opencsv_5_12_0":{"status":"returned","rows":[["sku8","nut, bolt"]]},"raw_equal":true}
+{"case_id":"T1-3","input":"sku8,nut\r\n","commons_csv_1_14_1":{"status":"returned","rows":[["sku8","nut"]]},"opencsv_5_12_0":{"status":"returned","rows":[["sku8","nut"]]},"raw_equal":true}
+{"case_id":"T1-4","input":"sku7,C:\\parts!\n","commons_csv_1_14_1":{"status":"returned","rows":[["sku7","C:\\parts!"]]},"opencsv_5_12_0":{"status":"returned","rows":[["sku7","C:\\parts!"]]},"raw_equal":true}
+{"case_id":"T1-X1","input":"sku9,\"a\\\\b\"","commons_csv_1_14_1":{"status":"returned","rows":[["sku9","a\\\\b"]]},"opencsv_5_12_0":{"status":"returned","rows":[["sku9","a\\\\b"]]},"raw_equal":true}
+{"case_id":"T1-X2","input":"sku9,,\"a\"\"b\"","commons_csv_1_14_1":{"status":"returned","rows":[["sku9","","a\"b"]]},"opencsv_5_12_0":{"status":"returned","rows":[["sku9","","a\"b"]]},"raw_equal":true}

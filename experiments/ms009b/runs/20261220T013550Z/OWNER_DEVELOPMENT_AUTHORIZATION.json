@@ -1,0 +1,21 @@
+{
+  "authorization_id": "owner-development-continuation-20261220T013550Z",
+  "recorded_at_utc": "2026-12-20T01:35:50Z",
+  "source": "Owner instruction in current conversation to start the experiment using DeepSeek",
+  "authorized_role": "DEVELOPMENT",
+  "condition": "Evolution visible output selected a narrow candidate proposal",
+  "provider": "DeepSeek API",
+  "model": "deepseek-flash",
+  "reasoning_mode": "provider default",
+  "output_ceiling": 55000,
+  "monetary_limits_jpy": {
+    "total_cap": 2000,
+    "rate_fuse": 1600
+  },
+  "prior_failed_gemini_attempts_preserved": 3,
+  "aggregate_input_token_ceiling": null,
+  "provider_context_limit": 1000000,
+  "stop_if_incomplete": true,
+  "candidate_code_must_not_run_until_docker_and_isolation_gate_pass": true,
+  "candidate_container_must_exclude_answers_and_credentials": true
+}

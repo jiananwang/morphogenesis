@@ -1,0 +1,28 @@
+{
+  "checks": {
+    "activation_ready": true,
+    "dollar_caps_match": true,
+    "model_config_match": true,
+    "generation_count_within_limit": true,
+    "shared_input_within_limit": true,
+    "B_input_within_limit": true,
+    "rate_fuse_within_limit": true,
+    "total_spend_cap_within_limit": true,
+    "key_present_without_reading_value": true,
+    "prompt_hash_matches_frozen": true,
+    "candidate_code_executed": false
+  },
+  "all_passed": false,
+  "generation_calls_used_before": 1,
+  "projected_calls_used": 2,
+  "prior_reserved_usd": 0.6339825,
+  "new_reservation_usd": 0.6339825,
+  "projected_reserved_usd": 1.267965,
+  "projected_exposure_jpy": 253.593,
+  "projected_counted_input_tokens": 295310,
+  "projected_B_input_tokens": 295310,
+  "shared_input_limit": 300000,
+  "B_input_limit": 300000,
+  "prompt_sha256": "97d8843650e2e21cfc1faf937eb58b44225d2940b0b4ff6fd308f0c923a9d229",
+  "api_key_value_read": false
+}

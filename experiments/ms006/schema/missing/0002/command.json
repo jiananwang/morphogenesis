@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "experiments/schemas/validate_jsonl.py",
+    "experiments/schemas/evolution.schema.json",
+    "EVOLUTION.jsonl"
+  ],
+  "cwd": "/workspace/morphogenesis",
+  "previous_attempt": "0001"
+}

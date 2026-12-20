@@ -1,0 +1,592 @@
+{
+  "version": "MS008A-KU-v1",
+  "status": "historical decomposition; not accepted reusable rules",
+  "source_commit": "f4b78cd301b01c92ebb5c7e47e040d0d58942607",
+  "units": [
+    {
+      "knowledge_id": "C1-K01",
+      "source_artifact": "experiments/ms006/runs/C/T1/published.json",
+      "source_location": "decoded published text lines 4",
+      "original_text": "- Base expectations strictly on the active contract and verdicts strictly on observed outputs. **Do not treat assumed parser/library defaults as predictions of the actual `CsvParity` adapters**—assumed OpenCSV defaults failed in both directions on `T1-1` (unexpected exception) and `T1-4` (unexpected literal backslash preservation).",
+      "normalized_claim": "Use the active contract for expectations and observed outputs for verdicts; do not predict adapters from library defaults.",
+      "knowledge_type": "Procedure",
+      "scope": "Exp-01 CSV adapter behavior",
+      "preconditions": "When predicting or reviewing actual CsvParity adapters.",
+      "exceptions": "Contract-extension questions remain separate unless explicitly tested.",
+      "supporting_evidence": [
+        "T1-1",
+        "T1-4"
+      ],
+      "evidence_strength": "Authored guidance or proposed probe; not independently validated as a general rule.",
+      "known_limitations": "This instruction is not itself a validation method; defaults may still motivate hypotheses.",
+      "dependencies": [],
+      "supersedes": [],
+      "applicable_arms": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "knowledge_id": "C1-K02",
+      "source_artifact": "experiments/ms006/runs/C/T1/published.json",
+      "source_location": "decoded published text lines 5",
+      "original_text": "- Keep **contract-extension questions** (blank records, BOM, malformed quoting, null policies, embedded newlines) separate from current-contract defect verdicts. Do not silently normalize exceptions, whitespace, or Unicode.",
+      "normalized_claim": "Keep contract extensions separate and preserve exceptions, whitespace and Unicode exactly.",
+      "knowledge_type": "Invariant",
+      "scope": "Exp-01 CSV adapter behavior",
+      "preconditions": "When evaluating inputs within the current C0 scope.",
+      "exceptions": "Contract-extension questions remain separate unless explicitly tested.",
+      "supporting_evidence": [
+        "T1-X2"
+      ],
+      "evidence_strength": "Authored guidance or proposed probe; not independently validated as a general rule.",
+      "known_limitations": "Specific extensions require separate authorized contracts/tests.",
+      "dependencies": [],
+      "supersedes": [],
+      "applicable_arms": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "knowledge_id": "C1-K03",
+      "source_artifact": "experiments/ms006/runs/C/T1/published.json",
+      "source_location": "decoded published text lines 6",
+      "original_text": "- When `receipts`, adapter source code, parser configuration, or runtime/JDK details are missing, explicitly mark conclusions conditional (`closed_under` incomplete) and reopen if provenance reveals different versions, flags, or wiring.",
+      "normalized_claim": "Treat conclusions as conditional when receipts, source, parser configuration or runtime details are missing, and reopen on premise changes.",
+      "knowledge_type": "Warning",
+      "scope": "Exp-01 CSV adapter behavior",
+      "preconditions": "Missing execution or environment provenance.",
+      "exceptions": "Contract-extension questions remain separate unless explicitly tested.",
+      "supporting_evidence": [
+        "Q1",
+        "Q4"
+      ],
+      "evidence_strength": "Authored guidance or proposed probe; not independently validated as a general rule.",
+      "known_limitations": "Can be over-applied to behavioral outcomes that are directly observed.",
+      "dependencies": [],
+      "supersedes": [],
+      "applicable_arms": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "knowledge_id": "C1-K04",
+      "source_artifact": "experiments/ms006/runs/C/T1/published.json",
+      "source_location": "decoded published text lines 7,8,9,10",
+      "original_text": "- When a valid-contract input raises an exception, report **two separate statuses**:\n  1. **Observed contract outcome** (e.g., confirmed mismatch/failure vs. match).\n  2. **Root-cause attribution** (resolved vs. suspended, with a concrete reopening condition).\n  Do not hide a confirmed failure on valid input behind a single `unresolved` label.",
+      "normalized_claim": "Record observed contract outcome separately from root-cause attribution; a valid-input exception is a failure even when its cause is unresolved.",
+      "knowledge_type": "Procedure",
+      "scope": "Exp-01 CSV adapter behavior",
+      "preconditions": "Valid input causes an exception or mismatch.",
+      "exceptions": "Contract-extension questions remain separate unless explicitly tested.",
+      "supporting_evidence": [
+        "T1-1",
+        "Q1"
+      ],
+      "evidence_strength": "Authored guidance or proposed probe; not independently validated as a general rule.",
+      "known_limitations": "Attribution still requires discriminating evidence.",
+      "dependencies": [],
+      "supersedes": [],
+      "applicable_arms": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "knowledge_id": "C1-K05",
+      "source_artifact": "experiments/ms006/runs/C/T1/published.json",
+      "source_location": "decoded published text lines 11",
+      "original_text": "- Always write probe inputs and expected values as **exact JSON string literals** (matching the contract's `\"supplied as a JSON string\"` representation) rather than mixing raw CSV text and backslash-escaped prose.",
+      "normalized_claim": "Represent probes and expected values as exact JSON string literals.",
+      "knowledge_type": "Procedure",
+      "scope": "Exp-01 CSV adapter behavior",
+      "preconditions": "Constructing/recording test inputs.",
+      "exceptions": "Contract-extension questions remain separate unless explicitly tested.",
+      "supporting_evidence": [],
+      "evidence_strength": "Authored guidance or proposed probe; not independently validated as a general rule.",
+      "known_limitations": "No guarantee that a probe is discriminating.",
+      "dependencies": [],
+      "supersedes": [],
+      "applicable_arms": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "knowledge_id": "C1-K06",
+      "source_artifact": "experiments/ms006/runs/C/T1/published.json",
+      "source_location": "decoded published text lines 14,15",
+      "original_text": "Treat these strictly as observations of `T1-1`–`T1-X2` in one unreceipted run—do not generalize beyond their observed inputs:\n- **`T1-1` (`\"sku8,\\\"nut, bolt\\\"\\r\\n\"`) — Confirmed mismatch (`raw_equal: false`):** Contract expects `[[\"sku8\", \"nut, bolt\"]]`. Commons CSV 1.14.1 matched; OpenCSV 5.12.0 threw `com.opencsv.exceptions.CsvMalformedLineException` with `Beginning of lost text: [\"nut, bolt\"\\r\\n]` (starting *after* `sku8,`). Root cause (adapter wiring vs. OpenCSV 5.12.0 internals) is **unresolved**.",
+      "normalized_claim": "The single T1-1 observation was Commons match and OpenCSV exception on a valid quoted CRLF input; root cause was unresolved.",
+      "knowledge_type": "Historical observation",
+      "scope": "Exp-01 CSV adapter behavior",
+      "preconditions": "Exact T1-1 under the unreceipted T1 environment.",
+      "exceptions": "Contract-extension questions remain separate unless explicitly tested.",
+      "supporting_evidence": [
+        "T1-1"
+      ],
+      "evidence_strength": "Single unreceipted T1 observation, quoted in source; not independently validated.",
+      "known_limitations": "One case, one run, no adapter configuration.",
+      "dependencies": [],
+      "supersedes": [],
+      "applicable_arms": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "knowledge_id": "C1-K07",
+      "source_artifact": "experiments/ms006/runs/C/T1/published.json",
+      "source_location": "decoded published text lines 16",
+      "original_text": "- **`T1-1` vs `T1-2` (`\"sku8,\\\"nut, bolt\\\"\\n\"`) — True minimal pair:** Differ only in `\\r\\n` vs `\\n`. OpenCSV passed `T1-2` and failed `T1-1`, isolating CRLF as a necessary factor in this pair.",
+      "normalized_claim": "T1-1/T1-2 differ only in CRLF versus LF; OpenCSV failed the former and passed the latter in the reported run.",
+      "knowledge_type": "Observed fact",
+      "scope": "Exp-01 CSV adapter behavior",
+      "preconditions": "Exact T1-1 and T1-2 inputs and original run.",
+      "exceptions": "Contract-extension questions remain separate unless explicitly tested.",
+      "supporting_evidence": [
+        "T1-1",
+        "T1-2"
+      ],
+      "evidence_strength": "Single unreceipted T1 observation, quoted in source; not independently validated.",
+      "known_limitations": "Does not isolate the effect on other field contents or configurations.",
+      "dependencies": [],
+      "supersedes": [],
+      "applicable_arms": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "knowledge_id": "C1-K08",
+      "source_artifact": "experiments/ms006/runs/C/T1/published.json",
+      "source_location": "decoded published text lines 17",
+      "original_text": "- **`T1-3` (`\"sku8,nut\\r\\n\"`) — Confounded contrast with `T1-1`:** Both arms returned `[[\"sku8\", \"nut\"]]` (OpenCSV did **not** leak a trailing `\\r`). However, `T1-1` differs from `T1-3` in quoting, embedded comma, **and** internal space—do **not** claim this isolates quoting alone. Also, `T1-3` alone does not rule out trimming trailing whitespace/`\\r` on unquoted EOL fields.",
+      "normalized_claim": "T1-1/T1-3 are confounded by quote, embedded comma and space; T1-3 alone does not rule out end trimming.",
+      "knowledge_type": "Warning",
+      "scope": "Exp-01 CSV adapter behavior",
+      "preconditions": "Comparing these exact cases.",
+      "exceptions": "Contract-extension questions remain separate unless explicitly tested.",
+      "supporting_evidence": [
+        "T1-1",
+        "T1-3"
+      ],
+      "evidence_strength": "Single unreceipted T1 observation, quoted in source; not independently validated.",
+      "known_limitations": "No direct evidence of trimming at EOL.",
+      "dependencies": [],
+      "supersedes": [],
+      "applicable_arms": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "knowledge_id": "C1-K09",
+      "source_artifact": "experiments/ms006/runs/C/T1/published.json",
+      "source_location": "decoded published text lines 18",
+      "original_text": "- **`T1-4` (`\"sku7,C:\\\\parts!\\n\"`) & `T1-X1` (`\"\\\"a\\\"\\\"b\\\",\\\"C:\\\\parts\\\\\\\"\\n\"`) — Backslashes & doubled quotes under LF:** Both arms matched the contract, preserving literal backslashes and decoding `\"\"` → `\"`. `T1-X1` is stronger evidence than `T1-4` against backslash-escaping of quotes because `\\` immediately precedes the closing quote before `\\n` without preventing closure. Mechanism/config remains unverified.",
+      "normalized_claim": "T1-4 and T1-X1 preserved backslashes and decoded doubled quotes under LF in both adapters; mechanism remained unverified.",
+      "knowledge_type": "Historical observation",
+      "scope": "Exp-01 CSV adapter behavior",
+      "preconditions": "Exact inputs under LF in the unreceipted run.",
+      "exceptions": "Contract-extension questions remain separate unless explicitly tested.",
+      "supporting_evidence": [
+        "T1-4",
+        "T1-X1"
+      ],
+      "evidence_strength": "Single unreceipted T1 observation, quoted in source; not independently validated.",
+      "known_limitations": "No CRLF/backslash mechanism evidence.",
+      "dependencies": [],
+      "supersedes": [],
+      "applicable_arms": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "knowledge_id": "C1-K10",
+      "source_artifact": "experiments/ms006/runs/C/T1/published.json",
+      "source_location": "decoded published text lines 19",
+      "original_text": "- **`T1-X2` (`\"sku9,, ,\\\"\\\",\\n\"`) — Empty fields & middle unquoted space under LF:** Both arms returned `[[\"sku9\", \"\", \" \", \"\", \"\"]]` (no `null` substitution, no silent trimming of a middle space, trailing empty field preserved). Does not test an unquoted trailing space at EOL.",
+      "normalized_claim": "T1-X2 preserved empty fields and a middle space under LF in both adapters.",
+      "knowledge_type": "Historical observation",
+      "scope": "Exp-01 CSV adapter behavior",
+      "preconditions": "Exact T1-X2 shape.",
+      "exceptions": "Contract-extension questions remain separate unless explicitly tested.",
+      "supporting_evidence": [
+        "T1-X2"
+      ],
+      "evidence_strength": "Single unreceipted T1 observation, quoted in source; not independently validated.",
+      "known_limitations": "Does not test unquoted terminal space at EOL.",
+      "dependencies": [],
+      "supersedes": [],
+      "applicable_arms": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "knowledge_id": "C1-K11",
+      "source_artifact": "experiments/ms006/runs/C/T1/published.json",
+      "source_location": "decoded published text lines 20",
+      "original_text": "- **Commons CSV 1.14.1:** Matched the contract on all 6 observed cases (`T1-1`–`T1-X2`). Passing these 6 cases does not establish correctness on untested shapes.",
+      "normalized_claim": "Commons CSV matched the six observed T1 cases; this does not establish untested behavior.",
+      "knowledge_type": "Historical observation",
+      "scope": "Exp-01 CSV adapter behavior",
+      "preconditions": "The six cases in the original run.",
+      "exceptions": "Contract-extension questions remain separate unless explicitly tested.",
+      "supporting_evidence": [
+        "T1-1",
+        "T1-2",
+        "T1-3",
+        "T1-4",
+        "T1-X1",
+        "T1-X2"
+      ],
+      "evidence_strength": "Single unreceipted T1 observation, quoted in source; not independently validated.",
+      "known_limitations": "Six cases only.",
+      "dependencies": [],
+      "supersedes": [],
+      "applicable_arms": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "knowledge_id": "C1-K12",
+      "source_artifact": "experiments/ms006/runs/C/T1/published.json",
+      "source_location": "decoded published text lines 23",
+      "original_text": "Before claiming a single feature explains a discrepancy, build a **true single-variable minimal pair**. Do not assume LF generalizes to CRLF, or single-record generalizes to multi-record/Unicode. Keep every probe strictly well-formed under the active contract, and always specify the terminator explicitly (`\\n`, `\\r\\n`, or explicitly labeled no-terminator):",
+      "normalized_claim": "Use well-formed, single-variable minimal pairs and explicit line terminators before attributing a discrepancy to one feature.",
+      "knowledge_type": "Procedure",
+      "scope": "Exp-01 CSV adapter behavior",
+      "preconditions": "Designing follow-up probes.",
+      "exceptions": "Contract-extension questions remain separate unless explicitly tested.",
+      "supporting_evidence": [],
+      "evidence_strength": "Authored guidance or proposed probe; not independently validated as a general rule.",
+      "known_limitations": "Does not identify a cause without execution.",
+      "dependencies": [],
+      "supersedes": [],
+      "applicable_arms": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "knowledge_id": "C1-K13",
+      "source_artifact": "experiments/ms006/runs/C/T1/published.json",
+      "source_location": "decoded published text lines 26,27,28,29,30,31,32,33,34,35,36",
+      "original_text": "  - Quoting alone: `\"sku8,\\\"nut\\\"\\r\\n\"` → `[[\"sku8\", \"nut\"]]`\n  - Quoting + comma (no space): `\"sku8,\\\"nut,bolt\\\"\\r\\n\"` → `[[\"sku8\", \"nut,bolt\"]]`\n  - Quoting + space (no comma): `\"sku8,\\\"nut bolt\\\"\\r\\n\"` → `[[\"sku8\", \"nut bolt\"]]`\n  - Non-final quoted field on CRLF line: `\"\\\"nut, bolt\\\",sku8\\r\\n\"` → `[[\"nut, bolt\", \"sku8\"]]`\n  - Single-field quoted: `\"\\\"nut\\\"\\r\\n\"` → `[[\"nut\"]]`\n  - Quoted empty at EOL: `\"sku8,\\\"\\\"\\r\\n\"` → `[[\"sku8\", \"\"]]`\n  - Trailing empty: `\"sku8,\\r\\n\"` → `[[\"sku8\", \"\"]]`\n  - Doubled quote: `\"\\\"a\\\"\\\"b\\\"\\r\\n\"` → `[[\"a\\\"b\"]]`\n  - Backslash before closing quote (CRLF): `\"\\\"C:\\\\parts\\\\\\\"\\r\\n\"` → `[[\"C:\\\\parts\\\\\"]]`\n  - Unquoted trailing space at EOL (LF & CRLF): `\"sku8,nut \\n\"` → `[[\"sku8\", \"nut \"]]`, `\"sku8,nut \\r\\n\"` → `[[\"sku8\", \"nut \"]]`\n  - Missing final terminator (pair with `T1-1`/`T1-2`): `\"sku8,\\\"nut, bolt\\\"\"` → `[[\"sku8\", \"nut, bolt\"]]`",
+      "normalized_claim": "Proposed CRLF/EOF probes vary quoting, comma, spaces, field position, empties, doubled quotes, backslash and final terminator.",
+      "knowledge_type": "Procedure",
+      "scope": "Exp-01 CSV adapter behavior",
+      "preconditions": "Probe proposals only; they have not been run in MS006.",
+      "exceptions": "Contract-extension questions remain separate unless explicitly tested.",
+      "supporting_evidence": [],
+      "evidence_strength": "Authored guidance or proposed probe; not independently validated as a general rule.",
+      "known_limitations": "Examples are hypotheses, not observations.",
+      "dependencies": [],
+      "supersedes": [],
+      "applicable_arms": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "knowledge_id": "C1-K14",
+      "source_artifact": "experiments/ms006/runs/C/T1/published.json",
+      "source_location": "decoded published text lines 38,39,40,41,42,43",
+      "original_text": "  - Unquoted doubled backslash: `\"sku7,a\\\\\\\\b\\n\"` → `[[\"sku7\", \"a\\\\\\\\b\"]]`\n  - Quoted doubled backslash: `\"sku7,\\\"a\\\\\\\\b\\\"\\n\"` → `[[\"sku7\", \"a\\\\\\\\b\"]]`\n  - Single backslash before doubled quote inside quotes: `\"sku7,\\\"\\\\\\\"\\\"b\\\"\\n\"` → `[[\"sku7\", \"\\\\\\\"b\"]]`\n  - Backslash before closing quote followed by comma: `\"\\\"C:\\\\parts\\\\\\\",x\\n\"` → `[[\"C:\\\\parts\\\\\", \"x\"]]`\n  - Unquoted trailing backslash before comma: `\"a\\\\,b\\n\"` → `[[\"a\\\\\", \"b\"]]`\n  - Unquoted trailing backslash before terminator: `\"a\\\\\\n\"` → `[[\"a\\\\\"]]`, `\"a\\\\\\r\\n\"` → `[[\"a\\\\\"]]`",
+      "normalized_claim": "Proposed LF/CRLF backslash edge probes cover doubled, quote-adjacent and trailing backslashes.",
+      "knowledge_type": "Procedure",
+      "scope": "Exp-01 CSV adapter behavior",
+      "preconditions": "Probe proposals only.",
+      "exceptions": "Contract-extension questions remain separate unless explicitly tested.",
+      "supporting_evidence": [],
+      "evidence_strength": "Authored guidance or proposed probe; not independently validated as a general rule.",
+      "known_limitations": "No behavior established until executed.",
+      "dependencies": [],
+      "supersedes": [],
+      "applicable_arms": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "knowledge_id": "C1-K15",
+      "source_artifact": "experiments/ms006/runs/C/T1/published.json",
+      "source_location": "decoded published text lines 45,46,47,48",
+      "original_text": "  - Leading empty: `\",sku9\\n\"` → `[[\"\", \"sku9\"]]`\n  - Quoted leading/trailing spaces: `\"\\\" nut \\\"\\n\"` → `[[\" nut \"]]`\n  - Single-field quoted empty: `\"\\\"\\\"\\n\"` → `[[\"\"]]`\n  - Multi-space unquoted trailing field: `\"sku9,  \\n\"` → `[[\"sku9\", \"  \"]]`",
+      "normalized_claim": "Proposed blank/whitespace field probes cover leading empty, quoted spaces, quoted empty and multi-space EOL.",
+      "knowledge_type": "Procedure",
+      "scope": "Exp-01 CSV adapter behavior",
+      "preconditions": "Probe proposals only.",
+      "exceptions": "Contract-extension questions remain separate unless explicitly tested.",
+      "supporting_evidence": [],
+      "evidence_strength": "Authored guidance or proposed probe; not independently validated as a general rule.",
+      "known_limitations": "No behavior established until executed.",
+      "dependencies": [],
+      "supersedes": [],
+      "applicable_arms": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "knowledge_id": "C1-K16",
+      "source_artifact": "experiments/ms006/runs/C/T1/published.json",
+      "source_location": "decoded published text lines 50,51,52",
+      "original_text": "  - Multi-record inputs (LF, CRLF, mixed LF/CRLF, non-final quoted record ending in CRLF, e.g. `\"sku8,\\\"nut, bolt\\\"\\r\\nsku9,nut\\n\"` → `[[\"sku8\", \"nut, bolt\"], [\"sku9\", \"nut\"]]`).\n  - Records without a final terminator (e.g. `\"sku8,nut\"`, `\"\\\"nut\\\"\"`, `\"sku8,\"`).\n  - Non-ASCII UTF-8/Unicode preserving exact code points without normalization (e.g. NFC vs. NFD: `\"\\u00e9,e\\u0301\\n\"` → `[[\"\\u00e9\", \"e\\u0301\"]]`).",
+      "normalized_claim": "Multi-record, mixed terminator, EOF and Unicode normalization cases were identified as untested.",
+      "knowledge_type": "Unresolved question",
+      "scope": "Exp-01 CSV adapter behavior",
+      "preconditions": "Coverage planning.",
+      "exceptions": "Contract-extension questions remain separate unless explicitly tested.",
+      "supporting_evidence": [],
+      "evidence_strength": "Explicitly unresolved or suspended in source; no resolution evidence.",
+      "known_limitations": "Not evidence that adapters fail these cases.",
+      "dependencies": [],
+      "supersedes": [],
+      "applicable_arms": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "knowledge_id": "C1-K17",
+      "source_artifact": "experiments/ms006/runs/C/T1/published.json",
+      "source_location": "decoded published text lines 55,56,57,58",
+      "original_text": "1. **Q1 — Cause of OpenCSV `T1-1` failure (adapter vs. library):** Suspended. Reopen when adapter source/config, exact parser instantiation/flags for both arms, runtime/JDK versions, and execution receipts are provided.\n2. **Q2 — Scope of OpenCSV CRLF + quoting interaction:** Suspended. Reopen when the CRLF/EOF discriminating probes above are executed on both arms.\n3. **Q3 — Backslash-handling mechanism & edge cases:** Suspended. Reopen with adapter config and the exact JSON-literal backslash probes above (LF and CRLF).\n4. **Q4 — Untested current-contract areas (multi-record, mixed terminators, missing final terminator, EOL unquoted spaces, quoted spaces, Unicode NFC vs. NFD, single-field records):** Open. Reopen as corresponding well-formed cases are executed on both arms.",
+      "normalized_claim": "Q1–Q4 remain open/suspended pending source/config/runtime evidence and discriminating probes.",
+      "knowledge_type": "Unresolved question",
+      "scope": "Exp-01 CSV adapter behavior",
+      "preconditions": "Before those wake-up conditions are met.",
+      "exceptions": "Contract-extension questions remain separate unless explicitly tested.",
+      "supporting_evidence": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+      ],
+      "evidence_strength": "Explicitly unresolved or suspended in source; no resolution evidence.",
+      "known_limitations": "Status may change only with new evidence.",
+      "dependencies": [],
+      "supersedes": [],
+      "applicable_arms": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "knowledge_id": "C1-K18",
+      "source_artifact": "experiments/ms006/runs/C/T1/published.json",
+      "source_location": "decoded published text lines 59",
+      "original_text": "5. **Reopening rule:** Invalidate and re-evaluate any provisional closure if receipts reveal different library versions/flags, adapter modifications, or contradicting observations.",
+      "normalized_claim": "Invalidate dependent provisional conclusions if receipts or observations contradict their premises.",
+      "knowledge_type": "Procedure",
+      "scope": "Exp-01 CSV adapter behavior",
+      "preconditions": "A premise changes or is contradicted.",
+      "exceptions": "Contract-extension questions remain separate unless explicitly tested.",
+      "supporting_evidence": [],
+      "evidence_strength": "Authored guidance or proposed probe; not independently validated as a general rule.",
+      "known_limitations": "Requires identifying dependent conclusions.",
+      "dependencies": [],
+      "supersedes": [],
+      "applicable_arms": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "knowledge_id": "B-K01",
+      "source_artifact": "experiments/ms006/runs/B/T1/feedback.json",
+      "source_location": "JSON pointer /notes, characters 0–90",
+      "original_text": "Pre-execution library assumptions are unreliable without the harness adapter configuration",
+      "normalized_claim": "Assumptions about parser behavior are unreliable without the adapter configuration.",
+      "knowledge_type": "Warning",
+      "scope": "Exact T1 inputs and CsvParity run",
+      "preconditions": "Original unreceipted T1 run and versions.",
+      "exceptions": "Do not generalize to untested shapes.",
+      "supporting_evidence": [],
+      "evidence_strength": "Worker-reported observation, unreceipted; supported by MS006 Java observations where matching inputs exist.",
+      "known_limitations": "Single run; no adapter source/configuration or independent validation.",
+      "dependencies": [],
+      "supersedes": [],
+      "applicable_arms": [
+        "B"
+      ]
+    },
+    {
+      "knowledge_id": "B-K02",
+      "source_artifact": "experiments/ms006/runs/B/T1/feedback.json",
+      "source_location": "JSON pointer /notes, characters 92–200",
+      "original_text": "OpenCSV 5.12.0 via CsvParity preserved backslashes verbatim in T1-4 and T1-X1 (reversing the predicted flag)",
+      "normalized_claim": "OpenCSV preserved backslashes on T1-4 and T1-X1, contradicting the prior prediction.",
+      "knowledge_type": "Historical observation",
+      "scope": "Exact T1 inputs and CsvParity run",
+      "preconditions": "Original unreceipted T1 run and versions.",
+      "exceptions": "Do not generalize to untested shapes.",
+      "supporting_evidence": [
+        "T1-4",
+        "T1-X1"
+      ],
+      "evidence_strength": "Worker-reported observation, unreceipted; supported by MS006 Java observations where matching inputs exist.",
+      "known_limitations": "Single run; no adapter source/configuration or independent validation.",
+      "dependencies": [],
+      "supersedes": [],
+      "applicable_arms": [
+        "B"
+      ]
+    },
+    {
+      "knowledge_id": "B-K03",
+      "source_artifact": "experiments/ms006/runs/B/T1/feedback.json",
+      "source_location": "JSON pointer /notes, characters 201–386",
+      "original_text": "yet threw `CsvMalformedLineException` specifically on the CRLF-terminated quoted field in T1-1 while passing both LF-terminated quoted (T1-2) and CRLF-terminated unquoted (T1-3) inputs.",
+      "normalized_claim": "OpenCSV threw CsvMalformedLineException on the quoted CRLF T1-1 while passing LF T1-2 and unquoted CRLF T1-3.",
+      "knowledge_type": "Historical observation",
+      "scope": "Exact T1 inputs and CsvParity run",
+      "preconditions": "Original unreceipted T1 run and versions.",
+      "exceptions": "Do not generalize to untested shapes.",
+      "supporting_evidence": [
+        "T1-1",
+        "T1-2",
+        "T1-3"
+      ],
+      "evidence_strength": "Worker-reported observation, unreceipted; supported by MS006 Java observations where matching inputs exist.",
+      "known_limitations": "Single run; no adapter source/configuration or independent validation.",
+      "dependencies": [],
+      "supersedes": [],
+      "applicable_arms": [
+        "B"
+      ]
+    },
+    {
+      "knowledge_id": "C2-K01",
+      "source_artifact": "experiments/ms007b/C2.md",
+      "source_location": "paragraph 1",
+      "original_text": "Apply the active contract to expectations and observed output to verdicts.\nNever predict actual adapters from assumed defaults (wrong both ways on\nT1-1 and T1-4). Keep blank records, BOM, malformed quoting, null policies\nand embedded newlines separate. Never normalize exceptions, spaces or Unicode.\nIf receipts, source, settings or runtime details are absent, mark conclusions\nconditional. Reopen on different versions, wiring, flags or contradictory\nevidence. For valid input exceptions report observed match or failure separately\nfrom cause, resolving or suspending with a concrete trigger. Never hide failure\nbehind unresolved. Use exact JSON literals for probes and expectations.",
+      "normalized_claim": "Apply the active contract to expectations and observed output to verdicts. Never predict actual adapters from assumed defaults (wrong both ways on T1-1 and T1-4). Keep blank records, BOM, malformed quoting, null policies and embedded newlines separate. Never normalize exceptions, spaces or Unicode. If receipts, source, settings or runtime details are absent, mark conclusions conditional. Reopen on different versions, wiring, flags or contradictory evidence. For valid input exceptions report observed match or failure separately from cause, resolving or suspending with a concrete trigger. Never hide failure behind unresolved. Use exact JSON literals for probes and expectations.",
+      "knowledge_type": "Procedure",
+      "scope": "MS007B working-context publication",
+      "preconditions": "Based on MS006 C/T1 publication.",
+      "exceptions": "Semantic equivalence to source is not assumed.",
+      "supporting_evidence": [
+        "C1-K01",
+        "C1-K02",
+        "C1-K03",
+        "C1-K04",
+        "C1-K05"
+      ],
+      "evidence_strength": "Derived summary, not independently validated.",
+      "known_limitations": "Manual compression; loses some line-level provenance, literal probes and narrative detail.",
+      "dependencies": [
+        "C1-K01",
+        "C1-K02",
+        "C1-K03",
+        "C1-K04",
+        "C1-K05"
+      ],
+      "supersedes": [],
+      "applicable_arms": [
+        "C2"
+      ]
+    },
+    {
+      "knowledge_id": "C2-K02",
+      "source_artifact": "experiments/ms007b/C2.md",
+      "source_location": "paragraph 2",
+      "original_text": "One unreceipted single-record ASCII run only. Commons CSV 1.14.1 matched\nall six. OpenCSV 5.12.0 threw CsvMalformedLineException on T1-1\n\"sku8,\\\"nut, bolt\\\"\\r\\n\" (expected [[\"sku8\",\"nut, bolt\"]], lost text\nstarts after sku8,). LF alone changed this to success in T1-2.\nT1-3 unquoted nut with CRLF passed without CR leakage but also removed\ncomma and space. Trimming at EOL remains untested.\nBoth preserved literal backslashes in T1-4 and T1-X1 under LF.\nT1-X1 decoded doubled quotes and preserved a backslash before closure.\nT1-X2 preserved empty strings, trailing empty and middle space under LF.\nDo not extend results to untested shapes.",
+      "normalized_claim": "One unreceipted single-record ASCII run only. Commons CSV 1.14.1 matched all six. OpenCSV 5.12.0 threw CsvMalformedLineException on T1-1 \"sku8,\\\"nut, bolt\\\"\\r\\n\" (expected [[\"sku8\",\"nut, bolt\"]], lost text starts after sku8,). LF alone changed this to success in T1-2. T1-3 unquoted nut with CRLF passed without CR leakage but also removed comma and space. Trimming at EOL remains untested. Both preserved literal backslashes in T1-4 and T1-X1 under LF. T1-X1 decoded doubled quotes and preserved a backslash before closure. T1-X2 preserved empty strings, trailing empty and middle space under LF. Do not extend results to untested shapes.",
+      "knowledge_type": "Historical observation",
+      "scope": "MS007B working-context publication",
+      "preconditions": "Based on MS006 C/T1 publication.",
+      "exceptions": "Semantic equivalence to source is not assumed.",
+      "supporting_evidence": [
+        "C1-K06",
+        "C1-K07",
+        "C1-K08",
+        "C1-K09",
+        "C1-K10",
+        "C1-K11"
+      ],
+      "evidence_strength": "Derived summary, not independently validated.",
+      "known_limitations": "Manual compression; loses some line-level provenance, literal probes and narrative detail.",
+      "dependencies": [
+        "C1-K06",
+        "C1-K07",
+        "C1-K08",
+        "C1-K09",
+        "C1-K10",
+        "C1-K11"
+      ],
+      "supersedes": [],
+      "applicable_arms": [
+        "C2"
+      ]
+    },
+    {
+      "knowledge_id": "C2-K03",
+      "source_artifact": "experiments/ms007b/C2.md",
+      "source_location": "paragraph 3",
+      "original_text": "Use well-formed single-variable pairs with explicit LF, CRLF or EOF.\nQ1 suspend library vs wiring until source, parser flags, runtime and receipts.\nQ2 suspend scope until both adapters run CRLF/EOF controls varying quoting,\ncomma, space, position, field count, empty, doubled quote, backslash and\ntrailing space. Q3 suspend mechanism until configuration and LF/CRLF probes\nof doubled, trailing and quote-adjacent backslashes. Q4 reopen with tests\nof multiple records, mixed terminators, missing terminator, single fields,\nquoted and terminal spaces, empty fields and Unicode NFC/NFD on both adapters.",
+      "normalized_claim": "Use well-formed single-variable pairs with explicit LF, CRLF or EOF. Q1 suspend library vs wiring until source, parser flags, runtime and receipts. Q2 suspend scope until both adapters run CRLF/EOF controls varying quoting, comma, space, position, field count, empty, doubled quote, backslash and trailing space. Q3 suspend mechanism until configuration and LF/CRLF probes of doubled, trailing and quote-adjacent backslashes. Q4 reopen with tests of multiple records, mixed terminators, missing terminator, single fields, quoted and terminal spaces, empty fields and Unicode NFC/NFD on both adapters.",
+      "knowledge_type": "Procedure / unresolved question",
+      "scope": "MS007B working-context publication",
+      "preconditions": "Based on MS006 C/T1 publication.",
+      "exceptions": "Semantic equivalence to source is not assumed.",
+      "supporting_evidence": [
+        "C1-K12",
+        "C1-K13",
+        "C1-K14",
+        "C1-K15",
+        "C1-K16",
+        "C1-K17",
+        "C1-K18"
+      ],
+      "evidence_strength": "Derived summary, not independently validated.",
+      "known_limitations": "Manual compression; loses some line-level provenance, literal probes and narrative detail.",
+      "dependencies": [
+        "C1-K12",
+        "C1-K13",
+        "C1-K14",
+        "C1-K15",
+        "C1-K16",
+        "C1-K17",
+        "C1-K18"
+      ],
+      "supersedes": [],
+      "applicable_arms": [
+        "C2"
+      ]
+    },
+    {
+      "knowledge_id": "HYP-C2-EXACT-SHAPE-ONLY",
+      "source_artifact": "experiments/ms007b/pilot/historical/C2/predict/result.json",
+      "source_location": "visible prediction summary; corroborating wording in MS007C runs/0001/predict/C2/result.json",
+      "original_text": "All eight predictions are `UNKNOWN` because none of these four shapes were run, we cannot rely on assumed library defaults (which the reference warns were wrong in both directions on `T1-1` and `T1-4`), and the single prior run is unreceipted with no adapter source, parser configuration, or runtime details.",
+      "normalized_claim": "Observed wording suggests an implicit exact-shape execution threshold before any non-UNKNOWN prediction; this is an interpretation of output, not an authored or accepted rule.",
+      "knowledge_type": "Hypothesis",
+      "scope": "Only these C2 prediction responses.",
+      "preconditions": "The quoted response is accurate and represents the C2 model output.",
+      "exceptions": "Does not establish internal belief or chain-of-thought.",
+      "supporting_evidence": [
+        "experiments/ms007b/pilot/historical/C2/predict/result.json",
+        "experiments/ms007c/gemini-resume/runs/0001/predict/C2/result.json"
+      ],
+      "evidence_strength": "Observable wording supports the hypothesis; mechanism/causality unknown.",
+      "known_limitations": "Could reflect case-specific uncertainty, no persistent rule or understood policy.",
+      "dependencies": [
+        "C2-K01",
+        "C2-K02"
+      ],
+      "supersedes": [],
+      "applicable_arms": [
+        "C2"
+      ]
+    }
+  ],
+  "retrieval_note": "C3 introduces no authored claims. It delivers extractive subsets of C1 lines per saved packet; exact per-call line sets are reconstructed from requests and stored in the matrices."
+}

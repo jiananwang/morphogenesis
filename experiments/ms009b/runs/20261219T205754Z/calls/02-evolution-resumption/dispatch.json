@@ -1,0 +1,13 @@
+{
+  "arm": "PROCESS",
+  "role": "evolution-initial-resumption",
+  "model_alias_requested": "gemini-helium",
+  "reasoning": "HIGH",
+  "output_ceiling": 55000,
+  "prompt_role": "EVOLUTION",
+  "task_id": null,
+  "completed_task_ids": [],
+  "prompt_sha256": "97d8843650e2e21cfc1faf937eb58b44225d2940b0b4ff6fd308f0c923a9d229",
+  "prompt_file": "private prompt",
+  "actual_billing": "UNKNOWN"
+}

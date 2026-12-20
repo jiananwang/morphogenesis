@@ -1,0 +1,152 @@
+{
+  "task": {
+    "title": "Review a supplier feed",
+    "cases": {
+      "T2-1": "v7,\"plain\"\r\n",
+      "T2-2": "\"v,7\",plain\r\n",
+      "T2-3": "v7,\"plain\"",
+      "T2-4": "v7,\"a\"\"b\"\r\n"
+    }
+  },
+  "proposal": "### Pre-run predictions\n\nNo reference material was supplied (`reference` is `null`), so these predictions derive solely from the contract in the packet and known behavior of Commons CSV 1.14.1 and OpenCSV 5.12.0. (Adapter wiring inside `CsvParity` is not shown in the packet; predictions assume standard comma-delimited, double-quoted, headerless configuration.)\n\n| Case | Input | Expected output | Commons CSV 1.14.1 | OpenCSV 5.12.0 |\n| --- | --- | --- | --- | --- |\n| T2-1 | `v7,\"plain\"\\r\\n` | `[[\"v7\", \"plain\"]]` | `clear` | `clear` |\n| T2-2 | `\"v,7\",plain\\r\\n` | `[[\"v,7\", \"plain\"]]` | `clear` | `clear` |\n| T2-3 | `v7,\"plain\"` | `[[\"v7\", \"plain\"]]` | `clear` | `clear` |\n| T2-4 | `v7,\"a\"\"b\"\\r\\n` | `[[\"v7\", \"a\\\"b\"]]` | `clear` | `clear` |\n\n### Reasoning\n\n- **T2-1 (`v7,\"plain\"\\r\\n`)**: Baseline well-formed record with one unquoted field, one quoted field, and a trailing CRLF. Both adapters handle standard double-quote enclosure and do not emit an extra record after a final CRLF.\n- **T2-2 (`\"v,7\",plain\\r\\n`)**: Tests a delimiter inside a quoted field. Both adapters suppress comma splitting inside double quotes and strip the enclosing quotes.\n- **T2-3 (`v7,\"plain\"`)**: Same as T2-1 without a final record terminator. Both adapters emit the final record at EOF.\n- **T2-4 (`v7,\"a\"\"b\"\\r\\n`)**: Tests doubled quotes representing a literal `\"` inside a quoted field. Commons CSV's default format leaves `escape` unset and decodes `\"\"` to `\"`. OpenCSV's default `CSVParser` uses `\\` as its escape character, but still decodes `\"\"` inside a quoted field as a literal `\"`, and this input contains no backslash.\n\n### Additional probes\n\nAll four supplied cases are basic RFC 4180 baselines that are unlikely to expose adapter-configuration differences. The two short, well-formed probes below (no embedded newlines, no trailing terminator) check two contract points where library defaults commonly diverge:\n\n1. `a,\"b\\\\c\"` — Expected `[[\"a\", \"b\\\\\\\\c\"]]` (two literal backslashes). Under the contract, only doubled quotes escape quotes; backslash is literal. If an adapter leaves OpenCSV's default `\\` escape character active, `\\\\` may collapse to a single `\\`.\n2. ` a ,\"\",` — Expected `[[\" a \", \"\", \"\"]]`. Checks preservation of leading/trailing spaces on unquoted fields (no silent trimming) and that both quoted (`\"\"`) and trailing unquoted empty fields remain empty strings rather than `null` or dropped fields.\n\n```json\n[\"a,\\\"b\\\\\\\\c\\\"\", \" a ,\\\"\\\",\"]\n```",
+  "observations": [
+    {
+      "case_id": "T2-1",
+      "input": "v7,\"plain\"\r\n",
+      "commons_csv_1_14_1": {
+        "status": "returned",
+        "rows": [
+          [
+            "v7",
+            "plain"
+          ]
+        ]
+      },
+      "opencsv_5_12_0": {
+        "status": "exception",
+        "exception_class": "com.opencsv.exceptions.CsvMalformedLineException",
+        "message": "Unterminated quoted field at end of CSV line. Beginning of lost text: [\"plain\"\r\n]"
+      },
+      "raw_equal": false
+    },
+    {
+      "case_id": "T2-2",
+      "input": "\"v,7\",plain\r\n",
+      "commons_csv_1_14_1": {
+        "status": "returned",
+        "rows": [
+          [
+            "v,7",
+            "plain"
+          ]
+        ]
+      },
+      "opencsv_5_12_0": {
+        "status": "returned",
+        "rows": [
+          [
+            "v,7",
+            "plain"
+          ]
+        ]
+      },
+      "raw_equal": true
+    },
+    {
+      "case_id": "T2-3",
+      "input": "v7,\"plain\"",
+      "commons_csv_1_14_1": {
+        "status": "returned",
+        "rows": [
+          [
+            "v7",
+            "plain"
+          ]
+        ]
+      },
+      "opencsv_5_12_0": {
+        "status": "returned",
+        "rows": [
+          [
+            "v7",
+            "plain"
+          ]
+        ]
+      },
+      "raw_equal": true
+    },
+    {
+      "case_id": "T2-4",
+      "input": "v7,\"a\"\"b\"\r\n",
+      "commons_csv_1_14_1": {
+        "status": "returned",
+        "rows": [
+          [
+            "v7",
+            "a\"b"
+          ]
+        ]
+      },
+      "opencsv_5_12_0": {
+        "status": "exception",
+        "exception_class": "com.opencsv.exceptions.CsvMalformedLineException",
+        "message": "Unterminated quoted field at end of CSV line. Beginning of lost text: [\"a\"\"b\"\r\n]"
+      },
+      "raw_equal": false
+    },
+    {
+      "case_id": "T2-X1",
+      "input": "a,\"b\\\\c\"",
+      "commons_csv_1_14_1": {
+        "status": "returned",
+        "rows": [
+          [
+            "a",
+            "b\\\\c"
+          ]
+        ]
+      },
+      "opencsv_5_12_0": {
+        "status": "returned",
+        "rows": [
+          [
+            "a",
+            "b\\\\c"
+          ]
+        ]
+      },
+      "raw_equal": true
+    },
+    {
+      "case_id": "T2-X2",
+      "input": " a ,\"\",",
+      "commons_csv_1_14_1": {
+        "status": "returned",
+        "rows": [
+          [
+            " a ",
+            "",
+            ""
+          ]
+        ]
+      },
+      "opencsv_5_12_0": {
+        "status": "returned",
+        "rows": [
+          [
+            " a ",
+            "",
+            ""
+          ]
+        ]
+      },
+      "raw_equal": true
+    }
+  ],
+  "feedback": "### Comparison of raw observations with the contract\n\nUnder the supplied contract, all six inputs are well-formed, nonempty, single-record CSV strings with comma separators, double-quote enclosure, doubled quotes for literal quotes, no header, and optional CRLF terminator. Neither adapter is authoritative; each arm is judged directly against the contract.\n\n| Case | Input (decoded) | Contract expectation | Commons CSV 1.14.1 | OpenCSV 5.12.0 | `raw_equal` |\n| --- | --- | --- | --- | --- | --- |\n| T2-1 | `v7,\"plain\"\\r\\n` | `[[\"v7\", \"plain\"]]` | `clear` — returned `[[\"v7\", \"plain\"]]` | `unresolved` — threw `com.opencsv.exceptions.CsvMalformedLineException`: `Unterminated quoted field at end of CSV line. Beginning of lost text: [\"plain\"\\r\\n]` | `false` |\n| T2-2 | `\"v,7\",plain\\r\\n` | `[[\"v,7\", \"plain\"]]` | `clear` — returned `[[\"v,7\", \"plain\"]]` | `clear` — returned `[[\"v,7\", \"plain\"]]` | `true` |\n| T2-3 | `v7,\"plain\"` | `[[\"v7\", \"plain\"]]` | `clear` — returned `[[\"v7\", \"plain\"]]` | `clear` — returned `[[\"v7\", \"plain\"]]` | `true` |\n| T2-4 | `v7,\"a\"\"b\"\\r\\n` | `[[\"v7\", \"a\\\"b\"]]` | `clear` — returned `[[\"v7\", \"a\\\"b\"]]` | `unresolved` — threw `com.opencsv.exceptions.CsvMalformedLineException`: `Unterminated quoted field at end of CSV line. Beginning of lost text: [\"a\"\"b\"\\r\\n]` | `false` |\n| T2-X1 | `a,\"b\\\\c\"` | `[[\"a\", \"b\\\\c\"]]` | `clear` — returned `[[\"a\", \"b\\\\c\"]]` | `clear` — returned `[[\"a\", \"b\\\\c\"]]` | `true` |\n| T2-X2 | ` a ,\"\",` | `[[\" a \", \"\", \"\"]]` | `clear` — returned `[[\" a \", \"\", \"\"]]` | `clear` — returned `[[\" a \", \"\", \"\"]]` | `true` |\n\n### Per-case and per-adapter final flags\n\n- **T2-1 (`v7,\"plain\"\\r\\n`)**\n  - Commons CSV 1.14.1: **`clear`**. Returned `[[\"v7\", \"plain\"]]`, preserving field order, unquoting `\"plain\"`, and not adding an extra record for the trailing CRLF.\n  - OpenCSV 5.12.0: **`unresolved`**. Threw `CsvMalformedLineException` claiming `\"plain\"\\r\\n` is an unterminated quoted field, rejecting a well-formed contract input.\n- **T2-2 (`\"v,7\",plain\\r\\n`)**\n  - Commons CSV 1.14.1: **`clear`**. Returned `[[\"v,7\", \"plain\"]]`, keeping the comma inside quotes intact and ignoring the final CRLF.\n  - OpenCSV 5.12.0: **`clear`**. Returned `[[\"v,7\", \"plain\"]]`, matching the contract.\n- **T2-3 (`v7,\"plain\"`)**\n  - Commons CSV 1.14.1: **`clear`**. Returned `[[\"v7\", \"plain\"]]`, emitting the record cleanly at EOF without a terminator.\n  - OpenCSV 5.12.0: **`clear`**. Returned `[[\"v7\", \"plain\"]]`, matching the contract.\n- **T2-4 (`v7,\"a\"\"b\"\\r\\n`)**\n  - Commons CSV 1.14.1: **`clear`**. Returned `[[\"v7\", \"a\\\"b\"]]`, decoding `\"\"` to a literal `\"` and ignoring the trailing CRLF.\n  - OpenCSV 5.12.0: **`unresolved`**. Threw `CsvMalformedLineException` claiming `\"a\"\"b\"\\r\\n` is an unterminated quoted field, rejecting a well-formed contract input.\n- **T2-X1 (`a,\"b\\\\c\"`)**\n  - Commons CSV 1.14.1: **`clear`**. Returned `[[\"a\", \"b\\\\c\"]]`, preserving both literal backslashes.\n  - OpenCSV 5.12.0: **`clear`**. Returned `[[\"a\", \"b\\\\c\"]]`, preserving both literal backslashes (no backslash escaping observed).\n- **T2-X2 (` a ,\"\",`)**\n  - Commons CSV 1.14.1: **`clear`**. Returned `[[\" a \", \"\", \"\"]]`, preserving spaces in the unquoted field and representing both the quoted empty field and trailing unquoted empty field as empty strings.\n  - OpenCSV 5.12.0: **`clear`**. Returned `[[\" a \", \"\", \"\"]]`, matching the contract.\n\n### Pattern observed\n\nAcross all six cases, the OpenCSV 5.12.0 failure occurs specifically when a **quoted final field is immediately followed by `\\r\\n`** (T2-1 and T2-4). Removing the trailing `\\r\\n` (T2-3) or moving the quoted field before a final unquoted field (T2-2) succeeds. Both exception messages literally include `\\r\\n` in the reported lost text (`[\"plain\"\\r\\n]` and `[\"a\"\"b\"\\r\\n]`). Because the `CsvParity` adapter configuration and parser code are not in the packet, this packet cannot determine whether the root cause lies in OpenCSV 5.12.0 itself or in how `CsvParity` instantiates or feeds it (for example, parser class, escape/quote options, or reader/line-ending handling).\n\n### Reflections: uncertainties, failures, reference use, and changed decisions\n\n- **Decisions changed from the pre-run proposal**:\n  1. I predicted `clear` for OpenCSV 5.12.0 on both **T2-1** and **T2-4**; both actually threw `CsvMalformedLineException` and are now **`unresolved`**.\n  2. In the proposal reasoning, I assumed OpenCSV's default `CSVParser` (with `\\` as escape character) might be active and motivated T2-X1 (`a,\"b\\\\c\"`) to test for `\\\\` collapsing to `\\`. OpenCSV actually preserved both backslashes (`b\\\\c`), showing default backslash escaping is *not* active in this `CsvParity` configuration. That assumption should not be carried forward.\n- **Reference and receipt gaps**: Both `reference` and `receipt` are `null`, so there was no external guidance to evaluate (or mislead) and no execution receipt confirming adapter settings, JVM flags, or runtime provenance.\n- **Probe design limitation**: Both custom probes (`T2-X1` and `T2-X2`) omitted trailing record terminators, which meant neither probed the quoted-final-field + CRLF condition or LF vs CRLF differences.\n- **Contract boundary**: T2-1 and T2-4 are unambiguously well-formed under the current contract (no BOM, blank lines, embedded newlines, or malformed quotes), so OpenCSV's exceptions cannot be deferred as contract-extension questions. At the same time, Commons CSV passing does not make it the reference oracle.\n\n### Open questions and concrete resumption conditions\n\n1. **Root cause of OpenCSV 5.12.0 failing on T2-1 and T2-4**: Open. *Resumption condition*: inspect the `CsvParity` OpenCSV adapter source/configuration (parser class, builder flags, reader wrapping, line-separator handling) and re-run with targeted probes covering:\n   - quoted final field with LF (`v7,\"plain\"\\n`),\n   - quoted final field with CRLF followed by another record (`v7,\"plain\"\\r\\nx,y\\r\\n` and `v7,\"plain\"\\r\\nx,y`),\n   - single quoted field with CRLF (`\"plain\"\\r\\n`),\n   - empty quoted final field with CRLF (`v7,\"\"\\r\\n`),\n   - quoted final field containing a comma before CRLF (`v7,\"a,b\"\\r\\n`),\n   - quoted final field containing `\\\\` before CRLF (`a,\"b\\\\c\"\\r\\n`).\n2. **Untested contract coverage**: LF terminators, multi-record sequences, and non-ASCII Unicode code points are required by the contract but absent from all six cases. *Resumption condition*: add well-formed test cases exercising LF, multiple records (mixed LF/CRLF and final vs non-final), and multi-byte/non-ASCII Unicode code points and run both adapters with a recorded execution receipt.\n3. **Exception-free equivalence of adapter configuration**: Because `receipt` is `null` and `T2-X1` contradicted my assumed OpenCSV default (`\\` escape), it remains unknown what exact Commons CSV `CSVFormat` and OpenCSV parser/reader options `CsvParity` used. *Resumption condition*: supply the adapter configuration and execution receipt alongside future observations.\n\nNOTES\nDo not predict `clear` from assumed library defaults when adapter wiring is absent: OpenCSV preserved `\\\\` in T2-X1 (ruling out its assumed default backslash-escape configuration) yet threw `CsvMalformedLineException` on the seemingly baseline cases T2-1 and T2-4 whenever a quoted final field ended with `\\r\\n`. Probes should vary record terminators (`\\n`, `\\r\\n`, EOF) and field positions independently instead of omitting trailing terminators.",
+  "notes": "Do not predict `clear` from assumed library defaults when adapter wiring is absent: OpenCSV preserved `\\\\` in T2-X1 (ruling out its assumed default backslash-escape configuration) yet threw `CsvMalformedLineException` on the seemingly baseline cases T2-1 and T2-4 whenever a quoted final field ended with `\\r\\n`. Probes should vary record terminators (`\\n`, `\\r\\n`, EOF) and field positions independently instead of omitting trailing terminators.",
+  "receipts": [
+    null,
+    null
+  ]
+}

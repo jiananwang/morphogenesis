@@ -1,0 +1,29 @@
+{
+  "checks": {
+    "activation_ready": true,
+    "budget_caps_match": true,
+    "model_and_output_match": true,
+    "generation_limit": true,
+    "shared_input_limit": true,
+    "B_input_limit": true,
+    "rate_fuse": true,
+    "total_cost_cap": true,
+    "key_present_without_reading": true,
+    "frozen_prompt_hash": true
+  },
+  "all_passed": true,
+  "prior_calls": 2,
+  "projected_calls": 3,
+  "prior_reserved_usd": 1.267965,
+  "new_reservation_usd": 0.6339825,
+  "projected_reserved_usd": 1.9019475,
+  "projected_exposure_jpy": 380.3895,
+  "projected_input_tokens": 442965,
+  "projected_B_input_tokens": 442965,
+  "shared_input_limit": 450000,
+  "B_input_limit": 450000,
+  "remaining_input_after_request": 7035,
+  "prompt_sha256": "97d8843650e2e21cfc1faf937eb58b44225d2940b0b4ff6fd308f0c923a9d229",
+  "api_key_value_read": false,
+  "candidate_code_executed": false
+}

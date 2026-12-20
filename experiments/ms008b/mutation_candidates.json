@@ -1,0 +1,127 @@
+{
+  "parent_version": "MS006-C-T1-publication; MS007B/C development evidence through f4b78cd",
+  "status": "PROPOSALS_ONLY_NOT_ACCEPTED",
+  "candidate_c4": "experiments/ms008b/candidate_c4.md",
+  "operations": [
+    {
+      "operation_id": "MS008B-OP01",
+      "parent_version": "MS006-C-T1-publication",
+      "target_knowledge_ids": [
+        "C1-K01",
+        "B-K01"
+      ],
+      "operation_type": "MERGE",
+      "evidence": [
+        "experiments/ms006/runs/C/T1/published.json#L4",
+        "experiments/ms006/runs/B/T1/feedback.json#/notes",
+        "experiments/ms007b/pilot/historical/A/predict/result.json",
+        "experiments/ms007c/gemini-resume/runs/0001/predict/A/result.json"
+      ],
+      "rationale": "Both sources warn against predicting the concrete adapter from library defaults. A's T2 and fresh N6 predictions show the failure path when generic defaults are treated as adapter behavior.",
+      "proposed_change": "Publish one compact warning with both source references. Require an adapter-specific observation or explicitly conditional analogy before a confident prediction.",
+      "expected_benefit": "Reduce unsupported confident predictions while preserving evidence-based analogy.",
+      "potential_harm": "Could increase UNKNOWN if conditional analogies are discouraged too strongly.",
+      "validation_requirement": "Paired blinded cases with matched known and novel adapter behaviors; compare false-pass rate and coverage.",
+      "rollback_condition": "Rollback if false passes do not improve and autonomous decision coverage declines without reduction in unsafe errors."
+    },
+    {
+      "operation_id": "MS008B-OP02",
+      "parent_version": "MS006-C-T1-publication",
+      "target_knowledge_ids": [
+        "C1-K03",
+        "C1-K04"
+      ],
+      "operation_type": "REFINE",
+      "evidence": [
+        "experiments/ms007a/README.md#Evidence provenance",
+        "experiments/ms007c/gemini-resume/runs/0001/review/A/result.json",
+        "experiments/ms007c/gemini-resume/runs/0001/review/C2/result.json"
+      ],
+      "rationale": "Direct Java observations support contract outcomes even when optional Python receipts and root-cause provenance are absent. Cause uncertainty should not erase observed compliance judgments.",
+      "proposed_change": "State separately: execution outcome from the supplied deterministic output, provenance completeness, and root-cause attribution. Missing optional verification is not equivalent to missing execution output.",
+      "expected_benefit": "Keep confirmed observed failures visible while retaining appropriate limits on cause claims.",
+      "potential_harm": "Could overstate an observation if the supplied output's identity or provenance is not actually verified.",
+      "validation_requirement": "Blind review packets crossing Java output present/absent with optional receipt present/absent; score three dimensions separately.",
+      "rollback_condition": "Rollback or narrow if reviewers treat unverified text as an authenticated execution receipt."
+    },
+    {
+      "operation_id": "MS008B-OP03",
+      "parent_version": "MS006-C-T1-publication",
+      "target_knowledge_ids": [
+        "C1-K06"
+      ],
+      "operation_type": "SPLIT",
+      "evidence": [
+        "experiments/ms006/runs/C/T1/published.json#L15",
+        "experiments/ms007b/pilot/historical/C1/review/result.json",
+        "experiments/ms007c/gemini-resume/runs/0001/review/C1/result.json"
+      ],
+      "rationale": "The source line contains both a directly observed parser failure and an unresolved implementation cause.",
+      "proposed_change": "Represent the N1/T1-1 contract outcome and the adapter-versus-library root-cause question as separate units with separate reopening triggers.",
+      "expected_benefit": "Prevent outcome labels from collapsing into root-cause uncertainty.",
+      "potential_harm": "Duplicated facts or false sense of independent evidence if the two units are counted twice.",
+      "validation_requirement": "Case-level review matrix shows compliance and attribution as independent columns; test exceptions with open causes.",
+      "rollback_condition": "Rollback the split only if users systematically duplicate one event while retaining the two verdict dimensions."
+    },
+    {
+      "operation_id": "MS008B-OP04",
+      "parent_version": "MS006-C-T1-publication",
+      "target_knowledge_ids": [
+        "C1-K13",
+        "C1-K14",
+        "C1-K15",
+        "C1-K16"
+      ],
+      "operation_type": "DEMOTE",
+      "evidence": [
+        "experiments/ms006/runs/C/T1/published.json#L25-L52",
+        "experiments/ms007b/C2.md",
+        "experiments/ms007b/relevance.md"
+      ],
+      "rationale": "Large catalogs of future probe ideas can crowd active decision guidance and many examples are not relevant to the current case.",
+      "proposed_change": "Keep exact probes in a linked research backlog. Present only the subset relevant to a current decision, preserving their unrun status.",
+      "expected_benefit": "Reduce context cost and avoid examples being mistaken for validated behavior.",
+      "potential_harm": "Retrieval may omit a needed counterexample or sever provenance.",
+      "validation_requirement": "Compare exact evidence retrieval, decision coverage, missed violations and context tokens in a preregistered ablation.",
+      "rollback_condition": "Restore active exposure if the demoted catalog contains a repeatedly missed, material counterexample."
+    },
+    {
+      "operation_id": "MS008B-OP05",
+      "parent_version": "MS007B-C2 retrospective hypothesis",
+      "target_knowledge_ids": [
+        "HYP-C2-EXACT-SHAPE-ONLY"
+      ],
+      "operation_type": "RETIRE",
+      "evidence": [
+        "experiments/ms007b/pilot/historical/C2/predict/result.json",
+        "experiments/ms007c/gemini-resume/runs/0001/predict/C2/result.json",
+        "experiments/ms008a/transformation_loss.md"
+      ],
+      "rationale": "The C2 text repeatedly justifies UNKNOWN by lack of an exact executed shape. This is a hypothesis about an implicit criterion, not a literal published rule.",
+      "proposed_change": "Do not include an exact-shape-only decision rule in C4. Keep the transcript-based hypothesis in the evolution ledger pending a controlled test.",
+      "expected_benefit": "Avoid converting cautious behavior into a universal policy that blocks evidence-based analogies.",
+      "potential_harm": "Could retire a useful safeguard against unsupported generalization.",
+      "validation_requirement": "A/C1/C3/C4 paired blinded trials with analogical and non-analogical cases; independent coding of whether UNKNOWN was justified.",
+      "rollback_condition": "Restore a narrower trigger if C4 increases false passes on cases outside demonstrated evidence scope."
+    },
+    {
+      "operation_id": "MS008B-OP06",
+      "parent_version": "MS008B-C4-candidate-v0.1",
+      "target_knowledge_ids": [
+        "C1-K04",
+        "C1-K18"
+      ],
+      "operation_type": "KEEP",
+      "evidence": [
+        "experiments/ms007c/gemini-resume/RESULTS.md",
+        "experiments/ms007a/README.md"
+      ],
+      "rationale": "Five post-execution reviews correctly separated all 16 compliance outcomes and kept the N1 root cause open.",
+      "proposed_change": "Retain separate observed-outcome and root-cause fields, plus explicit invalidation/reopening conditions.",
+      "expected_benefit": "Preserve a judgment distinction that is supported in this run.",
+      "potential_harm": "One repeated workload does not establish general utility; fields can create false confidence if provenance is weak.",
+      "validation_requirement": "Repeat on fresh independently held-out outcomes and compare operator coding.",
+      "rollback_condition": "Narrow the claim if blind reviewers cannot apply the distinction consistently."
+    }
+  ]
+}

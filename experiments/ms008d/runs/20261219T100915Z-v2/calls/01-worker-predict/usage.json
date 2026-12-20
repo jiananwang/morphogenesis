@@ -1,0 +1,13 @@
+{
+  "input_tokens": 516,
+  "cached_input_tokens": null,
+  "reasoning_tokens": 1445,
+  "visible_output_tokens": 1291,
+  "estimated_usd": 0.021294,
+  "actual_billed_cost": null,
+  "actual_billed_status": "UNKNOWN",
+  "elapsed_seconds": 10.517038496000168,
+  "model_version": "gemini-helium",
+  "response_id": "NVoma-yIIZfEn88Po9Sa2Qg",
+  "finish_reason": "STOP"
+}

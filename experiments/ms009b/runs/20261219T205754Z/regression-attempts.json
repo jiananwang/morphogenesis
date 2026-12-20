@@ -1,0 +1,62 @@
+[
+  {
+    "command": "python -m unittest discover -s tests -p test_ms009_preflight.py -v",
+    "detail": "3 raw-hash checks failed under core.autocrlf=true",
+    "id": "regression-windows-crlf",
+    "stderr": "regression.stderr.txt",
+    "result": "FAILED",
+    "command_record": "regression-command.json",
+    "stdout": "regression.stdout.txt",
+    "exit_code": 1
+  },
+  {
+    "command": "python -m unittest discover -s tests -v",
+    "detail": "6 raw-hash checks failed because the validation archive copy did not preserve frozen file bytes",
+    "id": "regression-archive-validation-copy",
+    "stderr": "archive-regression-lf.stderr.txt",
+    "result": "FAILED",
+    "command_record": "archive-regression-lf-command.json",
+    "stdout": "archive-regression-lf.stdout.txt",
+    "exit_code": 1
+  },
+  {
+    "command": "python -m unittest discover -s tests -p test_ms009_preflight.py -v",
+    "detail": "9 MS009 preflight tests passed in the existing LF validation worktree",
+    "id": "regression-lf-targeted",
+    "stderr": "regression-lf2.stderr.txt",
+    "result": "PASS",
+    "command_record": "regression-lf2-command.json",
+    "stdout": "regression-lf2.stdout.txt",
+    "exit_code": 0
+  },
+  {
+    "command": "python -m unittest discover -s tests -v",
+    "detail": "28 offline tests passed in the existing LF validation worktree",
+    "id": "regression-lf-full",
+    "stderr": "regression-full.stderr.txt",
+    "result": "PASS",
+    "command_record": "regression-full-command.json",
+    "stdout": "regression-full.stdout.txt",
+    "exit_code": 0
+  },
+  {
+    "command": "python -m unittest discover -s tests -v",
+    "detail": "28 offline tests passed after activation gate changed to READY",
+    "id": "regression-lf-ready",
+    "stderr": "regression-ready.stderr.txt",
+    "result": "PASS",
+    "command_record": "regression-ready-command.json",
+    "stdout": "regression-ready.stdout.txt",
+    "exit_code": 0
+  },
+  {
+    "id": "regression-lf-final",
+    "command": "python -m unittest discover -s tests -v",
+    "result": "PASS",
+    "exit_code": 0,
+    "detail": "28 offline tests passed after final suspension state and whitespace check",
+    "stdout": "regression-final.stdout.txt",
+    "stderr": "regression-final.stderr.txt",
+    "command_record": "regression-final-command.json"
+  }
+]

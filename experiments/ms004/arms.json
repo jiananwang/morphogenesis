@@ -1,0 +1,22 @@
+{
+  "version": "MS004-v1-proposed",
+  "shared": {
+    "model": "gpt-4.1-2025-04-14",
+    "temperature": 0,
+    "top_p": 1,
+    "seed": null,
+    "rounds": 5,
+    "new_cases_per_round": 20,
+    "followups_per_question": 2,
+    "calls_per_round": 2,
+    "max_output_tokens_per_call": 16384,
+    "max_input_tokens_per_call": 128000,
+    "tools": ["operator-mediated CsvParity batch"],
+    "network": false,
+    "memory": false
+  },
+  "arms": {
+    "A": {"workspace": "ordinary", "prompt": "A.md", "extra": []},
+    "B": {"workspace": "guided", "prompt": "B.md", "extra": ["LAW.md", "ATTRACTOR.md", "MORPHOGENESIS.md"]}
+  }
+}

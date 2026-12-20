@@ -1,0 +1,18 @@
+{
+  "contents": [
+    {
+      "role": "user",
+      "parts": [
+        {
+          "text": "Investigate the supplied CSV export with Commons CSV 1.14.1 and OpenCSV 5.12.0 via CsvParity. Neither adapter is authoritative. Use the supplied data only. Treat reference material as fallible. You cannot edit the contract or published guidance. Work freely in prose. If useful, fenced python can be tried offline against this packet as JSON on stdin. No external access. Keep your response focused.\nBefore seeing results, predict compliance for each case and adapter (flag, clear or unresolved). Explain your reasoning and identify any reference that influenced a prediction. The operator runs all supplied cases. You may request up to two additional short well-formed probes as a fenced JSON array of strings. No embedded newlines.\n{\"contract\": \"Parse UTF-8 CSV supplied as a JSON string. Input is a nonempty sequence of records with comma separators, double-quote enclosure, doubled quotes for a literal quote, LF or CRLF record terminators, and no header. Preserve field order, record order, spaces and Unicode code points exactly; empty fields are empty strings, not null. A final record terminator does not add a record. Initially admit only well-formed input with at least one field in every record; blank records, BOM, malformed quoting, null policies and embedded newline behavior are held as explicit contract-extension questions, not automatically classified as defects. No silent trimming, Unicode normalization or exception-message normalization. Any expansion of the contract must be versioned and equally available to both arms before evaluation.\", \"reference\": null, \"task\": {\"cases\": {\"T2-1\": \"v7,\\\"plain\\\"\\r\\n\", \"T2-2\": \"\\\"v,7\\\",plain\\r\\n\", \"T2-3\": \"v7,\\\"plain\\\"\", \"T2-4\": \"v7,\\\"a\\\"\\\"b\\\"\\r\\n\"}, \"title\": \"Review a supplier feed\"}}"
+        }
+      ]
+    }
+  ],
+  "generationConfig": {
+    "maxOutputTokens": 55000,
+    "thinkingConfig": {
+      "thinkingLevel": "HIGH"
+    }
+  }
+}

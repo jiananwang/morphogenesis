@@ -1,0 +1,8 @@
+{
+  "protocol": "MS008D-v3",
+  "protocol_lock_sha256": "238f9f3e728fdd8512b99f272800c0c91a66f2e0c1849c77a6d7e1b0e7ccb315",
+  "starting_generate_calls_used": 8,
+  "starting_estimated_usd": 0.40590000000000004,
+  "starting_reserved_usd": 0.1100805,
+  "resume_code_sha256": "d8b85e9790b44fa6538fe4c26b422fd192b090971db3fa0fc235ad0ce3226250"
+}

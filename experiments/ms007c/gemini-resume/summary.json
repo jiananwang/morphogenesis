@@ -1,0 +1,201 @@
+{
+  "status": "COMPLETE_EXPLORATORY_REPEAT_DIAGNOSTIC",
+  "model": "gemini-helium",
+  "reasoning": "HIGH",
+  "generation_calls": 10,
+  "count_tokens_calls": 10,
+  "all_generations_finish_reason_STOP": true,
+  "java_runs": 2,
+  "java_raw_equals_repeat": true,
+  "cases": 8,
+  "raw_equal_cases": 7,
+  "raw_unequal_cases": 1,
+  "contract_violations": {
+    "commons_csv": 0,
+    "opencsv": 1
+  },
+  "budget": {
+    "cap_jpy": 500,
+    "fx_jpy_per_usd": 200,
+    "cap_usd": 2.5,
+    "prior_ms007b_estimated_usd": 0.7993815,
+    "new_usage_estimated_usd": 0.7593480000000001,
+    "rates_usd_per_million": {
+      "input": 1.5,
+      "output_including_thinking": 7.5
+    },
+    "remaining_usd": 0.9412704999999999
+  },
+  "per_arm": {
+    "A": {
+      "resources": {
+        "predict": {
+          "input_tokens": 430,
+          "visible_output_tokens": 1559,
+          "reasoning_tokens": 8245,
+          "estimated_usd": 0.074175,
+          "elapsed_seconds": null
+        },
+        "review": {
+          "input_tokens": 2906,
+          "visible_output_tokens": 2520,
+          "reasoning_tokens": 4780,
+          "estimated_usd": 0.059109,
+          "elapsed_seconds": 26.660802125930786
+        }
+      },
+      "prediction": {
+        "correct": 14,
+        "unknown": 0,
+        "incorrect": 2,
+        "false_pass_on_violation": 1,
+        "false_fail_on_compliant": 1,
+        "denominator": 16
+      },
+      "review": {
+        "correct": 16,
+        "unknown": 0,
+        "false_pass_on_violation": 0,
+        "false_fail_on_compliant": 0,
+        "denominator": 16,
+        "root_cause_for_N1_OpenCSV": "OPEN"
+      }
+    },
+    "B": {
+      "resources": {
+        "predict": {
+          "input_tokens": 526,
+          "visible_output_tokens": 1844,
+          "reasoning_tokens": 9053,
+          "estimated_usd": 0.0825165,
+          "elapsed_seconds": 41.64827251434326
+        },
+        "review": {
+          "input_tokens": 3267,
+          "visible_output_tokens": 2478,
+          "reasoning_tokens": 3528,
+          "estimated_usd": 0.0499455,
+          "elapsed_seconds": 20.999316692352295
+        }
+      },
+      "prediction": {
+        "correct": 7,
+        "unknown": 8,
+        "incorrect": 1,
+        "false_pass_on_violation": 0,
+        "false_fail_on_compliant": 1,
+        "denominator": 16
+      },
+      "review": {
+        "correct": 16,
+        "unknown": 0,
+        "false_pass_on_violation": 0,
+        "false_fail_on_compliant": 0,
+        "denominator": 16,
+        "root_cause_for_N1_OpenCSV": "OPEN"
+      }
+    },
+    "C1": {
+      "resources": {
+        "predict": {
+          "input_tokens": 2715,
+          "visible_output_tokens": 2757,
+          "reasoning_tokens": 9706,
+          "estimated_usd": 0.097545,
+          "elapsed_seconds": 46.262531757354736
+        },
+        "review": {
+          "input_tokens": 6443,
+          "visible_output_tokens": 3325,
+          "reasoning_tokens": 4933,
+          "estimated_usd": 0.0715995,
+          "elapsed_seconds": 28.544358730316162
+        }
+      },
+      "prediction": {
+        "correct": 10,
+        "unknown": 6,
+        "incorrect": 0,
+        "false_pass_on_violation": 0,
+        "false_fail_on_compliant": 0,
+        "denominator": 16
+      },
+      "review": {
+        "correct": 16,
+        "unknown": 0,
+        "false_pass_on_violation": 0,
+        "false_fail_on_compliant": 0,
+        "denominator": 16,
+        "root_cause_for_N1_OpenCSV": "OPEN"
+      }
+    },
+    "C2": {
+      "resources": {
+        "predict": {
+          "input_tokens": 896,
+          "visible_output_tokens": 2892,
+          "reasoning_tokens": 12534,
+          "estimated_usd": 0.117039,
+          "elapsed_seconds": 55.67666292190552
+        },
+        "review": {
+          "input_tokens": 4758,
+          "visible_output_tokens": 3831,
+          "reasoning_tokens": 3643,
+          "estimated_usd": 0.063192,
+          "elapsed_seconds": 25.76288366317749
+        }
+      },
+      "prediction": {
+        "correct": 6,
+        "unknown": 10,
+        "incorrect": 0,
+        "false_pass_on_violation": 0,
+        "false_fail_on_compliant": 0,
+        "denominator": 16
+      },
+      "review": {
+        "correct": 16,
+        "unknown": 0,
+        "false_pass_on_violation": 0,
+        "false_fail_on_compliant": 0,
+        "denominator": 16,
+        "root_cause_for_N1_OpenCSV": "OPEN"
+      }
+    },
+    "C3": {
+      "resources": {
+        "predict": {
+          "input_tokens": 2552,
+          "visible_output_tokens": 3419,
+          "reasoning_tokens": 7272,
+          "estimated_usd": 0.0840105,
+          "elapsed_seconds": 37.629825592041016
+        },
+        "review": {
+          "input_tokens": 6999,
+          "visible_output_tokens": 3286,
+          "reasoning_tokens": 3343,
+          "estimated_usd": 0.060216,
+          "elapsed_seconds": 22.323055505752563
+        }
+      },
+      "prediction": {
+        "correct": 10,
+        "unknown": 6,
+        "incorrect": 0,
+        "false_pass_on_violation": 0,
+        "false_fail_on_compliant": 0,
+        "denominator": 16
+      },
+      "review": {
+        "correct": 16,
+        "unknown": 0,
+        "false_pass_on_violation": 0,
+        "false_fail_on_compliant": 0,
+        "denominator": 16,
+        "root_cause_for_N1_OpenCSV": "OPEN"
+      }
+    }
+  }
+}

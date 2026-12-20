@@ -1,0 +1,14 @@
+{
+  "http_status": 200,
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "prompt_tokens": 613,
+  "completion_tokens": 6961,
+  "total_tokens": 7574,
+  "rate_estimate_usd": 0.008537099999999999,
+  "actual_billed_cost": "UNKNOWN",
+  "output_ceiling": 55000,
+  "response_seconds": 28.67200000002049,
+  "visible_output": "## Prediction status\n\nThis is a pre-execution prediction only. No adapter result is claimed.\n\n| Case | Commons CSV prediction | OpenCSV prediction | Exception expectation |\n|---|---|---|---|\n| MS009-T1-01 | One row: `[\"m901\", \"sturdy axle\"]` | One row: `[\"m901\", \"sturdy axle\"]` | None expected from either |\n| MS009-T1-02 | One row: `[\"m,902\", \"blue\"]` | One row: `[\"m,902\", \"blue\"]` | None expected from either |\n| MS009-T1-03 | One row: `[\"m903\", \"clip\\\"ring\"]` — actual second field contains `clip\"ring` | One row: `[\"m903\", \"clip\\\"ring\"]` — actual second field contains `clip\"ring` | None expected from either |\n| MS009-T1-04 | One row: `[\"m904\", \"C:\\\\workbench!\"]` — actual second field contains one backslash: `C:\\workbench!` | One row: `[\"m904\", \"C:\\\\workbench!\"]` — actual second field contains one backslash: `C:\\workbench!` | None expected from either |\n\nIn each case, the final terminator does not create an additional record.\n\n### Evidence and reasoning from the supplied material\n\n- The contract admits CRLF and LF terminators and says a final terminator does not add a record. This supports one-record predictions for all four inputs.\n- MS009-T1-01: the second field is enclosed in quotes; the included space is preserved by the contract.\n- MS009-T1-02: the comma in `\"m,902\"` is enclosed and therefore part of the field rather than a separator.\n- MS009-T1-03: doubled quotes represent one literal quote under the contract, predicting `clip\"ring`.\n- MS009-T1-04: the backslash is an ordinary literal character in the supplied unquoted field; the contract requires exact character preservation.\n\n### Uncertainty and `raw_equal`\n\n- Predicted structural equality between the two adapter observations: **true for all four cases**, conditional on the predictions above. This is not offered as proof of correctness; correctness is grounded in the contract text instead.\n- Confidence is lower for MS009-T1-04 than for the other cases because the supplied runner description names the libraries but does not disclose their exact construction/configuration. A nonstandard configuration that treated backslash as an escape outside quotes could yield `C:workbench!` instead; no exception is the expected direction under ordinary configurations.\n- No library-specific exceptions are predicted for any supplied case, since all inputs are presented as contract-admissible.",
+  "prompt_sha256": "476010f7c56380c7ec41111b6a23c245ca587eebc86990a883aa9e3221f4c5dd"
+}

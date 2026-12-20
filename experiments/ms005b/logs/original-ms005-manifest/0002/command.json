@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "sha256sum",
+    "-c",
+    "MANIFEST.sha256"
+  ],
+  "cwd": "/workspace/morphogenesis/experiments/ms005",
+  "previous_attempt": "0001"
+}

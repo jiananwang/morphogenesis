@@ -1,0 +1,15 @@
+{
+  "command": "mvn -B -ntp compile dependency:copy-dependencies",
+  "working_directory": "C:\\github-work\\morphogenesis\\.worktrees\\ms009-exp01\\experiments\\exp-01-parity-dumbbell\\runner",
+  "environment": {
+    "DEEPSEEK_API_KEY": "CLEARED",
+    "GEMINI_API_KEY": "CLEARED"
+  },
+  "stdout_file": "java-build.stdout.txt",
+  "stderr_file": "java-build.stderr.txt",
+  "exit_code": 0,
+  "sha256": {
+    "java-build.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "java-build.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

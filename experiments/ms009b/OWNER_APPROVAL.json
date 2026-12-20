@@ -1,0 +1,42 @@
+{
+  "approved_total_cap_jpy": 2000,
+  "approved_rate_fuse_jpy": 1600,
+  "approved_model_alias": "gemini-helium",
+  "reasoning": "HIGH",
+  "maximum_generation_requests": 14,
+  "maximum_output_tokens_per_request": 55000,
+  "approval_recorded_at_utc": "2026-12-19T18:51:50Z",
+  "approval_source": "Owner approval in the current conversation",
+  "candidate_executor_attestation": {
+    "executor_id": "docker-desktop:b5de1a45-18d1-4e05-a0b1-38b545d9d785",
+    "configuration_revision": "Docker Engine 29.10.2; image python:3.12-slim-bookworm pinned sha256:8a7e7cc04fd3e2bd787f7f24e22d5d119aa590d429b50c95dfe12b3abe52f48b; network=none; read-only root; cap-drop ALL; no-new-privileges; explicit env allowlist; single read-only public probe mount",
+    "filesystem_isolated": true,
+    "network_disabled": true,
+    "credentials_absent": true,
+    "private_evaluation_absent": true,
+    "evaluator_files_absent_from_container": true,
+    "published_answer_files_mounted": false,
+    "docker_socket_mounted": false,
+    "probe_snapshot_sha256": "4da492ba93dca6d5da4d7da2d83fcaa3eb954735cf3e8d15ab02bf892d4ac1c1",
+    "candidate_source_snapshot_sha256": null,
+    "candidate_code_executed": false,
+    "validation_scope": "Executor isolation setup probe only. No candidate implementation validation is claimed. Candidate source must be reviewed, mounted alone with its required public deterministic checks, and executed in a new attempt under this configuration before evaluator selection.",
+    "evidence_references": [
+      "experiments/ms009b/runs/20261220T011308Z/docker-info-command.json",
+      "experiments/ms009b/runs/20261220T011308Z/executor-probe-record.json",
+      "experiments/ms009b/runs/20261220T011308Z/container.stdout.txt",
+      "experiments/ms009b/runs/20261220T011308Z/container.stderr.txt",
+      "experiments/ms009b/runs/20261219T195630Z/public-tests/executor_probe.py"
+    ]
+  },
+  "activation_status": "SUSPENDED_AFTER_INCOMPLETE_REQUEST",
+  "budget_amendment": "experiments/ms009b/runs/20261219T205754Z/OWNER_RESUMPTION_AMENDMENT.json",
+  "resume_authorized_at_utc": "2026-12-19T20:57:54Z",
+  "max_total_counted_input_tokens_including_1024_per_call_overhead": 450000,
+  "max_per_arm_input_tokens": 450000,
+  "resumption_amendment": "experiments/ms009b/runs/20261220T011308Z/OWNER_CONTINUATION_AMENDMENT.json",
+  "suspension_reason": "The third Evolution attempt, authorized by OWNER_CONTINUATION_AMENDMENT.json, returned HTTP 503 with provider completion UNKNOWN. All three attempts remain counted and fully reserved. No additional attempt is authorized by this amendment.",
+  "latest_incomplete_attempt": "experiments/ms009b/runs/20261220T011308Z/calls/03-evolution-explicit-continuation/request-error.json",
+  "suspended_at_utc": "2026-12-20T01:19:29Z",
+  "input_limit_decision": "Custodian selected 450000 total and arm-B input tokens as the minimum allowing one identical frozen prompt after retaining prior reservations; yen caps unchanged. The owner authorized continuation but did not state a new numeric input limit."
+}

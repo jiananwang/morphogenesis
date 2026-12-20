@@ -1,0 +1,6 @@
+{
+  "error_type": "HTTPError",
+  "error": "HTTP Error 503: Service Unavailable",
+  "provider_completion": "UNKNOWN",
+  "automatic_retry": false
+}

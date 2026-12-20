@@ -1,0 +1,13 @@
+{
+  "limit_usd": 1.0,
+  "prior_successful_calls_estimated_usd": 0.127785,
+  "reserve_for_prior_unmetered_http_402_usd": 0.2,
+  "plan_max_worst_case_usd": 0.4395,
+  "report_max_worst_case_usd": 0.102,
+  "combined_worst_case_usd": 0.869285,
+  "fits_authorized_limit": true,
+  "rates_usd_per_million": {
+    "input": 1.5,
+    "candidate_and_thinking": 7.5
+  }
+}

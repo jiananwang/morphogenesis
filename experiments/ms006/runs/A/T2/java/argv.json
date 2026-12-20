@@ -1,0 +1,7 @@
+[
+  "java",
+  "-cp",
+  "target/classes:target/dependency/*",
+  "research.morphogenesis.CsvParity",
+  "/workspace/morphogenesis/experiments/ms006/runs/A/T2/java/cases.jsonl"
+]

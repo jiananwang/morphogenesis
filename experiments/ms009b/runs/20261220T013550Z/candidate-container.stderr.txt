@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/tests/test_worker_payload.py", line 8, in <module>
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/candidate/execute_loop.py", line 11, in <module>
+    REPO=HERE.parents[1]
+         ~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.12/pathlib.py", line 282, in __getitem__
+    raise IndexError(idx)
+IndexError: 1

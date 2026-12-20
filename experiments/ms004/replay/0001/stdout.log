@@ -1,0 +1,36 @@
+Replay directory /tmp/tmp.B9DTVjT0xo
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------< research.morphogenesis:exp01-csv-runner >---------------
+[INFO] Building exp01-csv-runner 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ exp01-csv-runner ---
+[INFO] skip non existing resourceDirectory /tmp/tmp.B9DTVjT0xo/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ exp01-csv-runner ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 1 source file with javac [debug release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ exp01-csv-runner ---
+[INFO] skip non existing resourceDirectory /tmp/tmp.B9DTVjT0xo/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ exp01-csv-runner ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ exp01-csv-runner ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --- dependency:3.8.1:copy-dependencies (default-cli) @ exp01-csv-runner ---
+[INFO] 
+[INFO] --- dependency:3.8.1:tree (default-cli) @ exp01-csv-runner ---
+[INFO] Wrote dependency tree to: /tmp/tmp.B9DTVjT0xo/dependencies.txt
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  7.869 s
+[INFO] Finished at: 2026-12-18T21:30:52Z
+[INFO] ------------------------------------------------------------------------
+run_1_exit_code=0
+run_2_exit_code=0

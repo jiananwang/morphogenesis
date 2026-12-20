@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-IB",
+    "experiments/ms004b/isolation.py",
+    "/workspace/scratch/ms004b-packets-01"
+  ],
+  "cwd": "/workspace/morphogenesis",
+  "previous_attempt": null
+}

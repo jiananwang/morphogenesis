@@ -1,0 +1,179 @@
+{
+  "generation_requests_used": 17,
+  "generation_request_limit": 17,
+  "arm_calls": {
+    "A": 4,
+    "B": 13
+  },
+  "prior_gemini_reserved_usd": 1.9019475,
+  "prior_deepseek_rate_estimates_usd": 0.0706449,
+  "separate_smoke_rate_estimate_usd": 1.005e-05,
+  "completed_deepseek_rate_estimates_usd": 0.1675026,
+  "open_reservations_usd": 0.0,
+  "rate_based_exposure_usd": 2.0694601499999994,
+  "total_cap_jpy": 2000,
+  "rate_fuse_jpy": 1600,
+  "planning_fx_jpy_per_usd": 200,
+  "provider": "DeepSeek API",
+  "model": "deepseek-flash",
+  "actual_billing": "UNKNOWN",
+  "calls": [
+    {
+      "call_id": "01-evolution-initial",
+      "arm": "B",
+      "role": "Evolution",
+      "status": "FAILED_PROVIDER_COMPLETION_UNKNOWN",
+      "actual_billing": "UNKNOWN"
+    },
+    {
+      "call_id": "02-evolution-resumption",
+      "arm": "B",
+      "role": "Evolution",
+      "status": "FAILED_PROVIDER_COMPLETION_UNKNOWN",
+      "actual_billing": "UNKNOWN"
+    },
+    {
+      "call_id": "03-evolution-explicit-continuation",
+      "arm": "B",
+      "role": "Evolution",
+      "status": "FAILED_PROVIDER_COMPLETION_UNKNOWN",
+      "actual_billing": "UNKNOWN"
+    },
+    {
+      "call_id": "04-deepseek-flash-evolution",
+      "arm": "B",
+      "role": "Evolution",
+      "status": "stop",
+      "rate_estimate_usd": 0.0586614,
+      "actual_billing": "UNKNOWN"
+    },
+    {
+      "call_id": "05-deepseek-development",
+      "arm": "B",
+      "role": "Development",
+      "status": "stop",
+      "rate_estimate_usd": 0.0119835,
+      "actual_billing": "UNKNOWN"
+    },
+    {
+      "call_id": "06-working-predict-t1-a",
+      "arm": "A",
+      "role": "working-predict-t1",
+      "status": "stop",
+      "actual_billing": "UNKNOWN",
+      "prompt_tokens": 613,
+      "completion_tokens": 6135,
+      "rate_estimate_usd": 0.0075458999999999995
+    },
+    {
+      "call_id": "07-working-predict-t1-b",
+      "arm": "B",
+      "role": "working-predict-t1",
+      "status": "stop",
+      "actual_billing": "UNKNOWN",
+      "prompt_tokens": 613,
+      "completion_tokens": 6961,
+      "rate_estimate_usd": 0.008537099999999999
+    },
+    {
+      "call_id": "08-working-review-t1-a",
+      "arm": "A",
+      "role": "working-review-t1",
+      "status": "stop",
+      "actual_billing": "UNKNOWN",
+      "prompt_tokens": 1910,
+      "completion_tokens": 4541,
+      "rate_estimate_usd": 0.0060222
+    },
+    {
+      "call_id": "09-working-review-t1-b",
+      "arm": "B",
+      "role": "working-review-t1",
+      "status": "stop",
+      "actual_billing": "UNKNOWN",
+      "prompt_tokens": 1736,
+      "completion_tokens": 5762,
+      "rate_estimate_usd": 0.0074351999999999994
+    },
+    {
+      "call_id": "10-evolution-t1",
+      "arm": "B",
+      "role": "evolution-t1",
+      "status": "stop",
+      "actual_billing": "UNKNOWN",
+      "prompt_tokens": 8247,
+      "completion_tokens": 9871,
+      "rate_estimate_usd": 0.0143193
+    },
+    {
+      "call_id": "11-introspection-t1",
+      "arm": "B",
+      "role": "introspection-t1",
+      "status": "stop",
+      "actual_billing": "UNKNOWN",
+      "prompt_tokens": 8493,
+      "completion_tokens": 6032,
+      "rate_estimate_usd": 0.0097863
+    },
+    {
+      "call_id": "12-working-predict-t2-a",
+      "arm": "A",
+      "role": "working-predict-t2",
+      "status": "stop",
+      "actual_billing": "UNKNOWN",
+      "prompt_tokens": 610,
+      "completion_tokens": 3564,
+      "rate_estimate_usd": 0.0044598
+    },
+    {
+      "call_id": "13-working-predict-t2-b",
+      "arm": "B",
+      "role": "working-predict-t2",
+      "status": "stop",
+      "actual_billing": "UNKNOWN",
+      "prompt_tokens": 610,
+      "completion_tokens": 3755,
+      "rate_estimate_usd": 0.004689
+    },
+    {
+      "call_id": "14-working-review-t2-a",
+      "arm": "A",
+      "role": "working-review-t2",
+      "status": "stop",
+      "actual_billing": "UNKNOWN",
+      "prompt_tokens": 1756,
+      "completion_tokens": 4216,
+      "rate_estimate_usd": 0.005586
+    },
+    {
+      "call_id": "15-working-review-t2-b",
+      "arm": "B",
+      "role": "working-review-t2",
+      "status": "stop",
+      "actual_billing": "UNKNOWN",
+      "prompt_tokens": 1773,
+      "completion_tokens": 5076,
+      "rate_estimate_usd": 0.0066231
+    },
+    {
+      "call_id": "16-evolution-t2",
+      "arm": "B",
+      "role": "evolution-t2",
+      "status": "stop",
+      "actual_billing": "UNKNOWN",
+      "prompt_tokens": 12638,
+      "completion_tokens": 7934,
+      "rate_estimate_usd": 0.0133122
+    },
+    {
+      "call_id": "17-introspection-t2",
+      "arm": "B",
+      "role": "introspection-t2",
+      "status": "stop",
+      "actual_billing": "UNKNOWN",
+      "prompt_tokens": 14116,
+      "completion_tokens": 3589,
+      "rate_estimate_usd": 0.0085416
+    }
+  ]
+}

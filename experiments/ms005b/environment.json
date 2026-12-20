@@ -1,0 +1,37 @@
+{
+  "run_id": "ms005b-b-r1-expanded-20261219",
+  "repository": "jiananwang/morphogenesis",
+  "branch": "exp/exp01-csv-preregistration",
+  "remote_starting_commit": "386c1805ee2fd0acc37d01ece63155050af4a5f8",
+  "local_starting_commit": "7098018c22b0e01cf7ce1e8ee33322da736bf674",
+  "local_and_remote_starting_tree_sha": "4296559739aa4dbf713556737d59c8482390410b",
+  "runtime": {
+    "os": "Debian GNU/Linux 13",
+    "kernel": "Linux 6.18.64",
+    "architecture": "x86_64",
+    "python": "3.12.14",
+    "java": "OpenJDK 21.0.13",
+    "bubblewrap": "0.12.0"
+  },
+  "model": {
+    "provider": "Google Gemini API",
+    "requested_identifier": "gemini-helium",
+    "returned_identifier": "gemini-helium",
+    "service_tier": "standard",
+    "reasoning": "HIGH",
+    "tools": false,
+    "prompt_source": "exact archived B Round 1 prompt; SHA256 equal to original",
+    "immutable_model_build_id": null
+  },
+  "limits": {
+    "previous_output_cap": 5500,
+    "retry_output_cap_per_generation": 55000,
+    "input_guard_tokens": 18000,
+    "generation_timeout_seconds": 180,
+    "owner_approved_combined_usd_cap": 1.0,
+    "automatic_retries": false,
+    "cumulative_reservation": "USD 0.127785 prior known estimates + USD 0.20 reserve for one unmetered HTTP 402 + worst-case retry output/input; under USD 1.00"
+  },
+  "quota_dashboard": "NOT_READ; AI Studio redirected to Google sign-in",
+  "credentials_in_artifacts": false
+}

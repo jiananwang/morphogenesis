@@ -1,0 +1,5 @@
+{
+  "type": "FileExistsError",
+  "message": "[Errno 17] File exists: '/workspace/morphogenesis/experiments/ms007c/gemini-resume/runs/0001/budget-ledger.json'",
+  "elapsed_seconds": 36.78200578689575
+}

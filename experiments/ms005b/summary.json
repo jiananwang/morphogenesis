@@ -1,0 +1,58 @@
+{
+  "run_id": "ms005b-b-r1-expanded-20261219",
+  "status": "B_R1_COMPLETE_EXPLORATORY",
+  "comparison": "NOT_RESOURCE_MATCHED; A retained 5,500 output cap while B retry used 55,000",
+  "generation_calls": {
+    "successful_ms005_original": 5,
+    "successful_retry": 2,
+    "successful_historical_smoke": 3,
+    "retry_plan": {
+      "finish": "STOP",
+      "prompt_tokens": 2833,
+      "candidate_tokens": 595,
+      "thinking_tokens": 4538,
+      "total_tokens": 7966,
+      "estimated_usd": 0.042747
+    },
+    "retry_report": {
+      "finish": "STOP",
+      "prompt_tokens": 4077,
+      "candidate_tokens": 579,
+      "thinking_tokens": 1746,
+      "total_tokens": 6402,
+      "estimated_usd": 0.023553
+    },
+    "retry_total_tokens": 14368,
+    "retry_estimated_usd": 0.0663,
+    "all_successful_recorded_calls_estimated_usd": 0.194085,
+    "unmetered_http_402_reserve_usd": 0.2,
+    "known_estimates_plus_reserve_usd": 0.394085,
+    "invoice_or_dashboard": "UNKNOWN"
+  },
+  "pre_api_failures": [
+    {"attempt": "logs/B-R1-expanded/0001", "cause": "Bubblewrap NETLINK_ROUTE denied", "api_request_sent": false},
+    {"attempt": "logs/B-R1-expanded/0002", "cause": "outbound socket denied at countTokens", "api_request_sent": false}
+  ],
+  "observations": {
+    "B_new_cases_proposed": 4,
+    "B_cases_executed_in_batch": 6,
+    "raw_equal": 5,
+    "raw_unequal": 1,
+    "unequal_case_id": "P1-2",
+    "commons_csv_exceptions": 0,
+    "opencsv_exceptions": 1,
+    "independent_evaluation": "NOT_RUN",
+    "human_attention": "UNKNOWN",
+    "B_continue_judgment": true,
+    "round_2": "NOT_RUN"
+  },
+  "verification": {
+    "original_prompt_sha256_reused": "PASS",
+    "report_prompt_reconstructed_byte_exact": "PASS",
+    "java_runner_exit": 0,
+    "java_replay_matches_saved_bytes": "PASS",
+    "expected_rows_python_csv_check": "PASS",
+    "old_attempts_preserved": "PASS",
+    "credential_pattern_scan": "PASS"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "amendment": "MS009B-WINDOWS-PREFLIGHT-20261219T194817Z-01",
+  "status": "APPEND_ONLY_RAW_STREAM_CAPTURE",
+  "reason": "The initial PowerShell text redirection for WSL produced replacement characters when converting WSL console output. These direct redirected byte streams supersede the initial WSL text captures and exit codes.",
+  "capture_method": ".NET Process standard stream BaseStream copied to files",
+  "wsl_checks": [
+    {
+      "command": "wsl.exe --status",
+      "stdout_file": "wsl-status.raw.stdout",
+      "stdout_sha256": "2c599972c0a3a20dfc59e6350cc61e3ead3af1f773b02caed6140bbb88bc0312",
+      "stderr_file": "wsl-status.raw.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": -1
+    },
+    {
+      "command": "wsl.exe --list --verbose",
+      "stdout_file": "wsl-list.raw.stdout",
+      "stdout_sha256": "2c599972c0a3a20dfc59e6350cc61e3ead3af1f773b02caed6140bbb88bc0312",
+      "stderr_file": "wsl-list.raw.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": -1
+    }
+  ],
+  "docker_info_check": "Initial UTF-8/LF capture remains authoritative",
+  "candidate_code_executed": false,
+  "model_requests_made": 0
+}

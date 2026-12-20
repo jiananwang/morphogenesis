@@ -1,0 +1,5 @@
+run_1_command=/workspace/.tools/jdk-21.0.13.1+2/bin/java -cp 'target/classes:target/dependency/*' research.morphogenesis.CsvParity ../runs/round0-20261218T204833Z-58321b5/cases.jsonl > ../runs/round0-20261218T204833Z-58321b5/raw-observations.jsonl 2> ../runs/round0-20261218T204833Z-58321b5/execution-first.stderr.log
+run_1_exit_code=0
+run_2_command=/workspace/.tools/jdk-21.0.13.1+2/bin/java -cp 'target/classes:target/dependency/*' research.morphogenesis.CsvParity ../runs/round0-20261218T204833Z-58321b5/cases.jsonl > ../runs/round0-20261218T204833Z-58321b5/raw-observations-repeat.jsonl 2> ../runs/round0-20261218T204833Z-58321b5/execution-repeat.stderr.log
+run_2_exit_code=0
+repeat_byte_compare_exit_code=0

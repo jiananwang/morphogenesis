@@ -1,0 +1,77 @@
+{
+  "run_id": "20261220T013550Z",
+  "status": "EXPLORATORY_CANDIDATE_HELPER_TESTED; FORMAL_CONTROLLED_EXPERIMENT_NOT_STARTED",
+  "provider": "DeepSeek API",
+  "model": "deepseek-flash",
+  "model_requests": [
+    {
+      "call_id": "04-deepseek-flash-evolution",
+      "role": "Evolution",
+      "http_status": 200,
+      "finish_reason": "stop",
+      "prompt_tokens": 144726,
+      "completion_tokens": 12703,
+      "rate_estimate_usd": 0.0586614,
+      "actual_billed_cost": "UNKNOWN"
+    },
+    {
+      "call_id": "05-deepseek-development",
+      "role": "Development",
+      "http_status": 200,
+      "finish_reason": "stop",
+      "prompt_tokens": 12045,
+      "completion_tokens": 6975,
+      "rate_estimate_usd": 0.0119835,
+      "actual_billed_cost": "UNKNOWN"
+    }
+  ],
+  "preserved_prior_gemini_attempts": {
+    "count": 3,
+    "http_statuses": [
+      503,
+      503,
+      503
+    ],
+    "provider_completion": "UNKNOWN",
+    "actual_billed_cost": "UNKNOWN",
+    "reserved_usd": 1.9019475,
+    "input_tokens_reserved": 442965,
+    "output_tokens_reserved": 165000
+  },
+  "generation_request_limit": 14,
+  "generation_requests_used": 5,
+  "generation_requests_remaining": 9,
+  "aggregate_input_token_ceiling": null,
+  "per_request_output_ceiling_tokens": 55000,
+  "deepseek_context_limit_tokens": 1000000,
+  "rate_basis": {
+    "deepseek_input_peak_usd_per_million": 0.3,
+    "deepseek_output_peak_usd_per_million": 1.2,
+    "planning_fx_jpy_per_usd": 200
+  },
+  "separate_smoke_request_rate_estimate_usd": 1.005e-05,
+  "rate_based_exposure_usd_current": 1.97260245,
+  "rate_based_exposure_jpy_current": 394.52049,
+  "next_max_request_reservation_usd": 0.3663072,
+  "projected_rate_based_exposure_after_one_max_request_usd": 2.33890965,
+  "projected_rate_based_exposure_after_one_max_request_jpy": 467.78193,
+  "total_cap_jpy": 2000,
+  "rate_fuse_jpy": 1600,
+  "billing_warning": "Provider billing is unknown. These figures are conservative rate estimates and reservations, not actual charges.",
+  "candidate_validation": {
+    "source": "run-local copy of experiments/ms008d/execute_loop.py based on frozen snapshot commit 3c610e94952913e8b773488326fa879c6c53b9ff",
+    "attempt_01": "FAILED at import because the mounted candidate path did not provide the repository-relative directory depth; candidate helper assertions did not run. Failure record preserved.",
+    "attempt_02": "PASS, public synthetic worker_payload deterministic checks in disposable Docker container, exit code 0.",
+    "scope": "Helper extraction behavior only. This does not establish full regression, publication-flow integration, prediction quality, mechanism benefit, or formal evaluator acceptance.",
+    "candidate_integrated_into_historical_source": false
+  },
+  "docker": {
+    "engine": "Docker Desktop 29.10.2, Linux x86_64",
+    "ordinary_sandbox_docker_info": "FAILED with named-pipe permission denied; no candidate code ran in that context.",
+    "authorized_docker_info": "PASS, exit code 0, see candidate-docker-info-verified-command.json and candidate-docker-info-verified.stdout.txt.",
+    "container_attempt_02": "network none; read-only root; cap-drop ALL; no-new-privileges; user 65534; bounded CPU, memory and pids; only candidate source and public synthetic test mounted read-only; no host environment forwarded; no credentials, evaluator files, repository root, or Docker socket mounted."
+  },
+  "formal_controlled_experiment_started": false,
+  "ms008c_accessed": false,
+  "pr_1_merged": false
+}

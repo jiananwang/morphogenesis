@@ -1,0 +1,84 @@
+{
+  "run_id": "20261219T100915Z-netretry1",
+  "status": "SUSPENDED_AFTER_ONE_INCOMPLETE_FEEDBACK_BOUNDARY",
+  "reason": "Worker prompt omitted the literal C0 contract and adapter identities; worker explicitly detected missing task context. Evolution introspection requested an existing evidence retrieval but chose SUSPEND. No candidate was published and no second task ran.",
+  "command": "python3 -B experiments/ms008d/execute_loop.py --approved-cap-jpy 500 --run-id 20261219T100915Z-netretry1",
+  "process_exit_code": 1,
+  "model": "gemini-helium",
+  "reasoning": "HIGH",
+  "successful_generation_calls": 4,
+  "count_token_requests": 4,
+  "tokens": {
+    "input": 19779,
+    "cached_input": null,
+    "reasoning": 17079,
+    "visible_output": 11153
+  },
+  "rate_based_estimated_usd": 0.2414085,
+  "rate_based_estimated_jpy_at_200_per_usd": 48.2817,
+  "actual_billed_cost": "UNKNOWN",
+  "human_attention": "UNKNOWN",
+  "java_replays": {
+    "count": 2,
+    "byte_identical": true
+  },
+  "call_records": [
+    {
+      "call": "01-worker-predict",
+      "input_tokens": 320,
+      "cached_input_tokens": null,
+      "reasoning_tokens": 1549,
+      "visible_output_tokens": 898,
+      "estimated_usd": 0.0188325,
+      "actual_billed_cost": null,
+      "actual_billed_status": "UNKNOWN",
+      "elapsed_seconds": 9.996602291997988,
+      "model_version": "gemini-helium",
+      "response_id": "41cma8_GFtKw0PEP__-bmAY",
+      "finish_reason": "STOP"
+    },
+    {
+      "call": "02-worker-review",
+      "input_tokens": 1436,
+      "cached_input_tokens": null,
+      "reasoning_tokens": 1684,
+      "visible_output_tokens": 2065,
+      "estimated_usd": 0.0302715,
+      "actual_billed_cost": null,
+      "actual_billed_status": "UNKNOWN",
+      "elapsed_seconds": 13.86233348499809,
+      "model_version": "gemini-helium",
+      "response_id": "7lcma-39MrqnjdoPqtPVqAg",
+      "finish_reason": "STOP"
+    },
+    {
+      "call": "03-knowledge-evolution",
+      "input_tokens": 6625,
+      "cached_input_tokens": null,
+      "reasoning_tokens": 6299,
+      "visible_output_tokens": 4550,
+      "estimated_usd": 0.091305,
+      "actual_billed_cost": null,
+      "actual_billed_status": "UNKNOWN",
+      "elapsed_seconds": 40.31691266699636,
+      "model_version": "gemini-helium",
+      "response_id": "_Fcma4npOvqB0PEP8tzZwAU",
+      "finish_reason": "STOP"
+    },
+    {
+      "call": "04-evolution-introspection",
+      "input_tokens": 11398,
+      "cached_input_tokens": null,
+      "reasoning_tokens": 7547,
+      "visible_output_tokens": 3640,
+      "estimated_usd": 0.1009995,
+      "actual_billed_cost": null,
+      "actual_billed_status": "UNKNOWN",
+      "elapsed_seconds": 43.579372251995665,
+      "model_version": "gemini-helium",
+      "response_id": "JVgma4aPOYPfsNYPyfOO2Ao",
+      "finish_reason": "STOP"
+    }
+  ],
+  "decision_artifact": "experiments/ms008d/runs/20261219T100915Z-netretry1/evolution/MS008D-E1/cycle-1/disposition.json"
+}

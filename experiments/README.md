@@ -1,4 +1,6 @@
-# Initial Experiments — Proposed, Not Yet Run
+# Initial Experiments
+
+See the [MS003 audit protocol and executable checks](ms003/README.md) for the Exp-01 snapshot profile and the archived Round 0 replay. Controlled rounds remain pending.
 
 These experiments test the open hypotheses in the [project README](../README.md), under the [Law](../LAW.md), [Attractor](../ATTRACTOR.md) and [local evolution protocol](../MORPHOGENESIS.md). Use public, appropriately licensed targets and isolated evaluation environments. The thresholds below are pre-specified experimental warning or falsification lines, not measured results or universal guarantees.
 
@@ -8,6 +10,21 @@ These experiments test the open hypotheses in the [project README](../README.md)
 | --- | --- | --- |
 | [Exp-01 — Parity dumbbell](exp-01-parity-dumbbell/PLAN.md) | Adversarial case generation, deterministic execution and diff judgment | Blind behavioral mutations after Round 3 |
 | [Exp-02 — Horizontal drift](exp-02-horizontal-drift/PLAN.md) | Structurally homologous components and inherited variation rules | Sealed historical fixes and unpublished injected probes |
+
+## Knowledge evolution milestones
+
+| Milestone | Status | Research surface |
+| --- | --- | --- |
+| [MS007A — Retrospective measurement audit](ms007a/README.md) | Complete | Historical verdict semantics, provenance and scoring audit |
+| [MS007B — Knowledge consumption pilot](ms007b/README.md) | Partial / suspended | A/B/C1/C2/C3 knowledge representation comparison |
+| [MS007C — Continuation diagnostic](ms007c/gemini-resume/RESULTS.md) | Complete exploratory repeat | Repeated fresh workload, Gemini predictions/reviews and costs |
+| [MS008A — Knowledge attribution](ms008a/README.md) | Offline analysis complete | Case-level reconstruction, attribution and candidate mutations |
+| [MS008B — Knowledge mutation](ms008b/PLAN.md) | Prepared, not executed | Versioned mutation operations and candidate C4 |
+| [MS008C — Independent blind validation](ms008c/PREREGISTRATION.md) | Proposed, not frozen or executed | A/C1/C3/C4 blind comparison protocol |
+| [MS008D — Feedback and recursive introspection](ms008d/README.md) | Exploratory feedback boundaries complete; E2 knowledge-payload contamination documented | Adapter-aware rescoring, feedback and recursive introspection |
+| [MS008E — Cross-model transfer](ms008e/PLAN.md) | Prepared, not executed | Future cross-model knowledge transfer, including DeepSeek |
+| [MS009A — Baseline and evaluation freeze](ms009a/README.md) | Prepared; no MS009 model calls | Frozen MS008D starting tree, public evidence inventory and preflight commitments |
+| [MS009B — Diagnosis and candidate variation](ms009b/README.md) | Prepared; budget approved, candidate sandbox required | Evidence-grounded evolution, candidate implementation, paired A/B tasks and inheritance |
 
 ## Hypotheses and falsification lines
 
@@ -51,4 +68,4 @@ python experiments/schemas/validate_jsonl.py experiments/schemas/evolution.schem
 
 Exit codes: 0 for valid input, 1 for invalid records, 2 for CLI, schema or I/O errors. Specify `is_failure_trace` explicitly; use a null `failure_category` for ordinary events. Schema defaults are annotations, not automatic field insertion. Use null `wake_up_condition` where no wake-up is needed; suspension requires a non-null trigger. `budget.max_tokens` may be omitted or null to disable the optional loose safety fuse; a non-negative integer configures it. The `cost.tokens_in` and `cost.tokens_out` fields remain required telemetry. The schemas enforce record structure, not cross-record identity, referential integrity, budget arithmetic, append-only history, evidence truth or authorization. Those constraints require run-level checks and independent adjudication.
 
-No experiments, runtime implementation or results are included in this plan.
+See the linked milestone for verification results.

@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/workspace/.tools/round0-python/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "experiments/schemas",
+    "-v"
+  ],
+  "cwd": "/workspace/morphogenesis",
+  "previous_attempt": null
+}

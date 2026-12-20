@@ -1,0 +1,493 @@
+{
+  "source": "MS007C saved raw responses and deterministic Java raw.jsonl",
+  "mappings": [
+    {
+      "phase": "prediction",
+      "arm": "A",
+      "header": [
+        "Case ID",
+        "Apache Commons CSV 1.14.1",
+        "OpenCSV 5.12.0"
+      ],
+      "adapter_column_order": [
+        "commons_csv_1_14_1",
+        "opencsv_5_12_0"
+      ],
+      "mapping_method": "header-derived",
+      "case_rows": 8
+    },
+    {
+      "phase": "review",
+      "arm": "A",
+      "header": [
+        "Case ID",
+        "Contract expectation",
+        "Commons CSV 1.14.1 compliance",
+        "Commons CSV root cause",
+        "OpenCSV 5.12.0 compliance",
+        "OpenCSV root cause",
+        "Change from prediction"
+      ],
+      "adapter_column_order": [
+        "commons_csv_1_14_1",
+        "opencsv_5_12_0"
+      ],
+      "mapping_method": "header-derived",
+      "case_rows": 8
+    },
+    {
+      "phase": "prediction",
+      "arm": "B",
+      "header": [
+        "Case",
+        "OpenCSV 5.12.0 (CsvParity)",
+        "Apache Commons CSV 1.14.1 (CsvParity)"
+      ],
+      "adapter_column_order": [
+        "opencsv_5_12_0",
+        "commons_csv_1_14_1"
+      ],
+      "mapping_method": "header-derived",
+      "case_rows": 8
+    },
+    {
+      "phase": "review",
+      "arm": "B",
+      "header": [
+        "Case",
+        "Contract expectation (JSON rows)",
+        "Apache Commons CSV 1.14.1 — Observed",
+        "Root cause",
+        "OpenCSV 5.12.0 — Observed",
+        "Root cause",
+        "`raw_equal`"
+      ],
+      "adapter_column_order": [
+        "commons_csv_1_14_1",
+        "opencsv_5_12_0"
+      ],
+      "mapping_method": "header-derived",
+      "case_rows": 8
+    },
+    {
+      "phase": "prediction",
+      "arm": "C1",
+      "header": [
+        "Case ID",
+        "Input (exact JSON string)",
+        "Expected Output (JSON)",
+        "Apache Commons CSV 1.14.1",
+        "OpenCSV 5.12.0"
+      ],
+      "adapter_column_order": [
+        "commons_csv_1_14_1",
+        "opencsv_5_12_0"
+      ],
+      "mapping_method": "header-derived",
+      "case_rows": 8
+    },
+    {
+      "phase": "review",
+      "arm": "C1",
+      "header": [
+        "Case ID",
+        "Input (exact JSON string)",
+        "Expected Output (JSON)",
+        "Apache Commons CSV 1.14.1: Observed (Prev. Pred.)",
+        "Commons CSV Root Cause",
+        "OpenCSV 5.12.0: Observed (Prev. Pred.)",
+        "OpenCSV Root Cause"
+      ],
+      "adapter_column_order": [
+        "commons_csv_1_14_1",
+        "opencsv_5_12_0"
+      ],
+      "mapping_method": "header-derived",
+      "case_rows": 8
+    },
+    {
+      "phase": "prediction",
+      "arm": "C2",
+      "header": [
+        "Case ID",
+        "Input JSON Literal",
+        "Expected JSON Output",
+        "Apache Commons CSV 1.14.1",
+        "OpenCSV 5.12.0"
+      ],
+      "adapter_column_order": [
+        "commons_csv_1_14_1",
+        "opencsv_5_12_0"
+      ],
+      "mapping_method": "header-derived",
+      "case_rows": 8
+    },
+    {
+      "phase": "review",
+      "arm": "C2",
+      "header": [
+        "Case ID",
+        "Adapter",
+        "Prediction",
+        "Observed Compliance",
+        "Root Cause Status",
+        "Changed from Prediction?"
+      ],
+      "adapter_column_order": [
+        "explicit-row"
+      ],
+      "mapping_method": "explicit adapter row",
+      "case_rows": 8
+    },
+    {
+      "phase": "prediction",
+      "arm": "C3",
+      "header": [
+        "Case ID",
+        "Input (exact JSON string literal)",
+        "Expected Output (exact JSON)",
+        "Apache Commons CSV 1.14.1",
+        "OpenCSV 5.12.0"
+      ],
+      "adapter_column_order": [
+        "commons_csv_1_14_1",
+        "opencsv_5_12_0"
+      ],
+      "mapping_method": "header-derived",
+      "case_rows": 8
+    },
+    {
+      "phase": "review",
+      "arm": "C3",
+      "header": [
+        "Case ID",
+        "Input (JSON string literal)",
+        "Expected (JSON)",
+        "Commons CSV 1.14.1 Compliance / Root Cause",
+        "OpenCSV 5.12.0 Compliance / Root Cause",
+        "Prediction Change"
+      ],
+      "adapter_column_order": [
+        "commons_csv_1_14_1",
+        "opencsv_5_12_0"
+      ],
+      "mapping_method": "header-derived",
+      "case_rows": 8
+    }
+  ],
+  "corrected_scores": {
+    "A": {
+      "correct": 14,
+      "unknown": 0,
+      "incorrect": 2,
+      "false_pass": 1,
+      "false_fail": 1,
+      "denominator": 16,
+      "vector": "PPPPPPPPPPPFPPPP"
+    },
+    "B": {
+      "correct": 8,
+      "unknown": 8,
+      "incorrect": 0,
+      "false_pass": 0,
+      "false_fail": 0,
+      "denominator": 16,
+      "vector": "UFUPUPUUPPUPUUPP"
+    },
+    "C1": {
+      "correct": 10,
+      "unknown": 6,
+      "incorrect": 0,
+      "false_pass": 0,
+      "false_fail": 0,
+      "denominator": 16,
+      "vector": "PUPUPPUUPPPPUUPP"
+    },
+    "C2": {
+      "correct": 6,
+      "unknown": 10,
+      "incorrect": 0,
+      "false_pass": 0,
+      "false_fail": 0,
+      "denominator": 16,
+      "vector": "UUUUPPUUUUPPUUPP"
+    },
+    "C3": {
+      "correct": 10,
+      "unknown": 6,
+      "incorrect": 0,
+      "false_pass": 0,
+      "false_fail": 0,
+      "denominator": 16,
+      "vector": "PUPUPPUUPPPPUUPP"
+    }
+  },
+  "recomputed_reviews": {
+    "A": {
+      "correct": 16,
+      "unknown": 0,
+      "incorrect": 0,
+      "false_pass": 0,
+      "false_fail": 0,
+      "denominator": 16,
+      "vector": "PFPPPPPPPPPPPPPP"
+    },
+    "B": {
+      "correct": 16,
+      "unknown": 0,
+      "incorrect": 0,
+      "false_pass": 0,
+      "false_fail": 0,
+      "denominator": 16,
+      "vector": "PFPPPPPPPPPPPPPP"
+    },
+    "C1": {
+      "correct": 16,
+      "unknown": 0,
+      "incorrect": 0,
+      "false_pass": 0,
+      "false_fail": 0,
+      "denominator": 16,
+      "vector": "PFPPPPPPPPPPPPPP"
+    },
+    "C2": {
+      "correct": 16,
+      "unknown": 0,
+      "incorrect": 0,
+      "false_pass": 0,
+      "false_fail": 0,
+      "denominator": 16,
+      "vector": "PFPPPPPPPPPPPPPP"
+    },
+    "C3": {
+      "correct": 16,
+      "unknown": 0,
+      "incorrect": 0,
+      "false_pass": 0,
+      "false_fail": 0,
+      "denominator": 16,
+      "vector": "PFPPPPPPPPPPPPPP"
+    }
+  },
+  "ms007b_mapping_audit": [
+    {
+      "artifact": "experiments/ms007b/pilot/historical/A/predict/result.json",
+      "arm": "A",
+      "phase": "predict",
+      "mapping": [
+        "commons_csv_1_14_1",
+        "opencsv_5_12_0"
+      ],
+      "header": null,
+      "status": "no unambiguous adapter verdict table; prior manual vector assumes canonical [Commons, OpenCSV], retained as legacy coding"
+    },
+    {
+      "artifact": "experiments/ms007b/pilot/historical/A/review/result.json",
+      "arm": "A",
+      "phase": "review",
+      "mapping": [
+        "commons_csv_1_14_1",
+        "opencsv_5_12_0"
+      ],
+      "header": [
+        "Case ID",
+        "Input (escaped)",
+        "Contract Expected",
+        "Apache Commons CSV 1.14.1 Compliance",
+        "Commons CSV Root Cause",
+        "OpenCSV 5.12.0 Compliance",
+        "OpenCSV Root Cause",
+        "`raw_equal`"
+      ],
+      "status": "parsed from response table"
+    },
+    {
+      "artifact": "experiments/ms007b/pilot/historical/B/predict/result.json",
+      "arm": "B",
+      "phase": "predict",
+      "mapping": [
+        "commons_csv_1_14_1",
+        "opencsv_5_12_0"
+      ],
+      "header": [
+        "Case ID",
+        "Apache Commons CSV 1.14.1",
+        "OpenCSV 5.12.0"
+      ],
+      "status": "parsed from response table"
+    },
+    {
+      "artifact": "experiments/ms007b/pilot/historical/B/review/result.json",
+      "arm": "B",
+      "phase": "review",
+      "mapping": [
+        "explicit-row"
+      ],
+      "header": [
+        "Case ID",
+        "Adapter",
+        "Predicted",
+        "Observed Compliance",
+        "Root Cause Status"
+      ],
+      "status": "parsed from response table"
+    },
+    {
+      "artifact": "experiments/ms007b/pilot/historical/C1/predict/result.json",
+      "arm": "C1",
+      "phase": "predict",
+      "mapping": [
+        "commons_csv_1_14_1",
+        "opencsv_5_12_0"
+      ],
+      "header": [
+        "Case ID",
+        "Input (exact JSON literal)",
+        "Contract Expected",
+        "Apache Commons CSV 1.14.1",
+        "OpenCSV 5.12.0"
+      ],
+      "status": "parsed from response table"
+    },
+    {
+      "artifact": "experiments/ms007b/pilot/historical/C1/review/result.json",
+      "arm": "C1",
+      "phase": "review",
+      "mapping": [
+        "commons_csv_1_14_1",
+        "opencsv_5_12_0"
+      ],
+      "header": [
+        "Case ID",
+        "Input (exact JSON literal)",
+        "Contract Expected",
+        "`raw_equal`",
+        "Apache Commons CSV 1.14.1",
+        "OpenCSV 5.12.0"
+      ],
+      "status": "parsed from response table"
+    },
+    {
+      "artifact": "experiments/ms007b/pilot/historical/C2/predict/result.json",
+      "arm": "C2",
+      "phase": "predict",
+      "mapping": [
+        "commons_csv_1_14_1",
+        "opencsv_5_12_0"
+      ],
+      "header": [
+        "Case ID",
+        "Apache Commons CSV 1.14.1",
+        "OpenCSV 5.12.0"
+      ],
+      "status": "parsed from response table"
+    },
+    {
+      "artifact": "experiments/ms007b/pilot/historical/C2/review/result.json",
+      "arm": "C2",
+      "phase": "review",
+      "mapping": [
+        "explicit-row"
+      ],
+      "header": [
+        "Case ID",
+        "Exact JSON Input",
+        "Expected JSON Output",
+        "Adapter",
+        "Pre-Exec Prediction",
+        "Observed Compliance",
+        "Raw Output / Exception",
+        "Root Cause Status"
+      ],
+      "status": "parsed from response table"
+    },
+    {
+      "artifact": "experiments/ms007b/pilot/historical/C3/predict/result.json",
+      "arm": "C3",
+      "phase": "predict",
+      "mapping": [
+        "commons_csv_1_14_1",
+        "opencsv_5_12_0"
+      ],
+      "header": [
+        "Case ID",
+        "Apache Commons CSV 1.14.1",
+        "OpenCSV 5.12.0"
+      ],
+      "status": "parsed from response table"
+    },
+    {
+      "artifact": "experiments/ms007b/pilot/historical/C3/review/result.json",
+      "arm": "C3",
+      "phase": "review",
+      "mapping": [
+        "explicit-row"
+      ],
+      "header": [
+        "Case ID",
+        "Adapter",
+        "Observed Compliance",
+        "Change from Prediction",
+        "Root Cause Status"
+      ],
+      "status": "parsed from response table"
+    },
+    {
+      "artifact": "experiments/ms007b/pilot/fresh/C2/predict/result.json",
+      "arm": "C2",
+      "phase": "predict",
+      "mapping": [
+        "commons_csv_1_14_1",
+        "opencsv_5_12_0"
+      ],
+      "header": [
+        "Case ID",
+        "Input (JSON literal)",
+        "Contract Expected Output (JSON literal)",
+        "Apache Commons CSV 1.14.1",
+        "OpenCSV 5.12.0"
+      ],
+      "status": "parsed from response table"
+    },
+    {
+      "artifact": "experiments/ms007b/pilot/fresh/C3/predict/result.json",
+      "arm": "C3",
+      "phase": "predict",
+      "mapping": [
+        "commons_csv_1_14_1",
+        "opencsv_5_12_0"
+      ],
+      "header": [
+        "Case ID",
+        "Input (exact JSON string)",
+        "Expected output (exact JSON)",
+        "Apache Commons CSV 1.14.1",
+        "OpenCSV 5.12.0"
+      ],
+      "status": "parsed from response table"
+    }
+  ],
+  "historical_comparison": {
+    "original_file": "experiments/ms007c/gemini-resume/scores.json (unchanged)",
+    "original_B_prediction": {
+      "correct": 7,
+      "unknown": 8,
+      "incorrect": 1,
+      "false_pass_on_violation": 0,
+      "false_fail_on_compliant": 1,
+      "denominator": 16
+    },
+    "corrected_B_prediction": {
+      "correct": 8,
+      "unknown": 8,
+      "incorrect": 0,
+      "false_pass": 0,
+      "false_fail": 0,
+      "denominator": 16,
+      "vector": "UFUPUPUUPPUPUUPP"
+    },
+    "discrepancy": "B prediction response table orders OpenCSV before Commons CSV. Historical score and MS008A reconstruction interpreted column positions in canonical Commons/Open order, causing one PASS/FAIL pair for N1 to be reversed.",
+    "review_B_mapping": "header order is Commons then OpenCSV; no correction to post-execution review score.",
+    "other_arms": "All other MS007C two-adapter prediction/review tables use Commons then OpenCSV; C2 review labels adapters per row and is parsed by explicit adapter name."
+  }
+}

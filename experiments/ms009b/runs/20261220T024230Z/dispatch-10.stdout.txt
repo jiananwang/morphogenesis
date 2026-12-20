@@ -1,0 +1,1 @@
+{"call_id": "10-evolution-t1", "http_status": 200, "finish_reason": "stop", "prompt_tokens": 8247, "completion_tokens": 9871, "rate_estimate_usd": 0.0143193, "actual_billing": "UNKNOWN"}

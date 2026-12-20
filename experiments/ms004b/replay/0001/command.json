@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "experiments/exp-01-parity-dumbbell/runs/round0-20261218T204833Z-58321b5/commands.sh",
+    "-o",
+    "-Dmaven.repo.local=/workspace/.m2/repository"
+  ],
+  "cwd": "/workspace/morphogenesis",
+  "previous_attempt": null
+}

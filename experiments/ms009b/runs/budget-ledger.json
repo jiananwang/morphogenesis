@@ -1,0 +1,49 @@
+{
+  "approved_total_cap_jpy": 2000,
+  "rate_fuse_jpy": 1600,
+  "planning_fx_jpy_per_usd": 200,
+  "generation_calls_used": 3,
+  "input_tokens_reserved": 442965,
+  "output_tokens_reserved": 165000,
+  "estimated_usd": 0.0,
+  "reserved_usd": 1.9019475,
+  "actual_billed_cost": "UNKNOWN",
+  "calls": [
+    {
+      "call_id": "01-evolution-initial",
+      "arm": "PROCESS",
+      "role": "evolution-initial",
+      "status": "RESERVED",
+      "actual_billed_cost": "UNKNOWN"
+    },
+    {
+      "call_id": "02-evolution-resumption",
+      "arm": "PROCESS",
+      "role": "evolution-initial-resumption",
+      "status": "RESERVED",
+      "actual_billed_cost": "UNKNOWN"
+    },
+    {
+      "call_id": "03-evolution-explicit-continuation",
+      "arm": "PROCESS",
+      "role": "evolution-initial-continuation",
+      "status": "RESERVED",
+      "actual_billed_cost": "UNKNOWN"
+    }
+  ],
+  "arms": {
+    "A": {
+      "calls": 0,
+      "input_tokens_reserved": 0,
+      "output_tokens_reserved": 0
+    },
+    "B": {
+      "calls": 3,
+      "input_tokens_reserved": 442965,
+      "output_tokens_reserved": 165000
+    }
+  },
+  "max_total_counted_input_tokens_including_1024_per_call_overhead": 450000,
+  "max_per_arm_input_tokens": 450000,
+  "budget_amendment": "experiments/ms009b/runs/20261220T011308Z/OWNER_CONTINUATION_AMENDMENT.json"
+}

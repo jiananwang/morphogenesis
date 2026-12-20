@@ -1,0 +1,27 @@
+{
+  "model": "gemini-helium",
+  "responseId": "irola4-iGN6B0PEPgP-GyAY",
+  "start_unix": 1797634698.2670717,
+  "seconds": 1.5163848400115967,
+  "finish": "STOP",
+  "usage": {
+    "promptTokenCount": 152,
+    "candidatesTokenCount": 31,
+    "totalTokenCount": 329,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 152
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 31
+      }
+    ],
+    "thoughtsTokenCount": 146,
+    "serviceTier": "standard"
+  },
+  "text": "{\"own\":\"6817eb63935c4149693022ef\",\"other\":null}"
+}

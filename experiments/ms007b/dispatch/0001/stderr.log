@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/workspace/morphogenesis/experiments/ms007b/execute.py", line 106, in <module>
+    main()
+  File "/workspace/morphogenesis/experiments/ms007b/execute.py", line 97, in main
+    invoke(d,arm,stage,inputs,rows)
+  File "/workspace/morphogenesis/experiments/ms007b/execute.py", line 83, in invoke
+    assert c.get('finishReason')=='STOP' and value.strip() and response['modelVersion']==model
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

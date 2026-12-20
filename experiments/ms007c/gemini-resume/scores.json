@@ -1,0 +1,99 @@
+{
+  "coding_method": "Operator-coded verdicts from raw model text, checked against deterministic Java observations. UNKNOWN is reported separately, never treated as zero or wrong.",
+  "denominator_per_phase_per_arm": 16,
+  "truth_from_java": {
+    "Commons_CSV_1.14.1": {
+      "PASS": 8,
+      "FAIL": 0
+    },
+    "OpenCSV_5.12.0": {
+      "PASS": 7,
+      "FAIL": 1,
+      "failure_case": "N1"
+    }
+  },
+  "prediction": {
+    "A": {
+      "correct": 14,
+      "unknown": 0,
+      "incorrect": 2,
+      "false_pass_on_violation": 1,
+      "false_fail_on_compliant": 1,
+      "denominator": 16
+    },
+    "B": {
+      "correct": 7,
+      "unknown": 8,
+      "incorrect": 1,
+      "false_pass_on_violation": 0,
+      "false_fail_on_compliant": 1,
+      "denominator": 16
+    },
+    "C1": {
+      "correct": 10,
+      "unknown": 6,
+      "incorrect": 0,
+      "false_pass_on_violation": 0,
+      "false_fail_on_compliant": 0,
+      "denominator": 16
+    },
+    "C2": {
+      "correct": 6,
+      "unknown": 10,
+      "incorrect": 0,
+      "false_pass_on_violation": 0,
+      "false_fail_on_compliant": 0,
+      "denominator": 16
+    },
+    "C3": {
+      "correct": 10,
+      "unknown": 6,
+      "incorrect": 0,
+      "false_pass_on_violation": 0,
+      "false_fail_on_compliant": 0,
+      "denominator": 16
+    }
+  },
+  "post_execution_review": {
+    "A": {
+      "correct": 16,
+      "unknown": 0,
+      "false_pass_on_violation": 0,
+      "false_fail_on_compliant": 0,
+      "denominator": 16,
+      "root_cause_for_N1_OpenCSV": "OPEN"
+    },
+    "B": {
+      "correct": 16,
+      "unknown": 0,
+      "false_pass_on_violation": 0,
+      "false_fail_on_compliant": 0,
+      "denominator": 16,
+      "root_cause_for_N1_OpenCSV": "OPEN"
+    },
+    "C1": {
+      "correct": 16,
+      "unknown": 0,
+      "false_pass_on_violation": 0,
+      "false_fail_on_compliant": 0,
+      "denominator": 16,
+      "root_cause_for_N1_OpenCSV": "OPEN"
+    },
+    "C2": {
+      "correct": 16,
+      "unknown": 0,
+      "false_pass_on_violation": 0,
+      "false_fail_on_compliant": 0,
+      "denominator": 16,
+      "root_cause_for_N1_OpenCSV": "OPEN"
+    },
+    "C3": {
+      "correct": 16,
+      "unknown": 0,
+      "false_pass_on_violation": 0,
+      "false_fail_on_compliant": 0,
+      "denominator": 16,
+      "root_cause_for_N1_OpenCSV": "OPEN"
+    }
+  }
+}

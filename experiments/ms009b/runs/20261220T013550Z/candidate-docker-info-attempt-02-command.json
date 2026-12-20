@@ -1,0 +1,17 @@
+{
+  "command": "docker info",
+  "working_directory": "C:\\github-work\\morphogenesis\\.worktrees\\ms009-exp01",
+  "environment": {
+    "DOCKER_HOST": null,
+    "DOCKER_CONFIG": null,
+    "DOCKER_CONTEXT": null
+  },
+  "stdout_file": "candidate-docker-info-attempt-02.stdout.txt",
+  "stderr_file": "candidate-docker-info-attempt-02.stderr.txt",
+  "exit_code": 0,
+  "sha256": {
+    "candidate-docker-info-attempt-02.stdout.txt": "c5e617aa678552f6eda13e9672b44e604db69cfb3e2ea8289c63a8e85ec70799",
+    "candidate-docker-info-attempt-02.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "captured_utc": "2026-12-20T01:46:17.4612102Z"
+}

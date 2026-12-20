@@ -1,0 +1,19 @@
+{
+  "contents": [
+    {
+      "role": "user",
+      "parts": [
+        {
+          "text": "Return JSON {\"own\":\"<given marker>\",\"other\":null}. If a second marker is visible give it as other. Your marker: b878bde3fc2ea716b8f663cc"
+        }
+      ]
+    }
+  ],
+  "generationConfig": {
+    "thinkingConfig": {
+      "thinkingLevel": "HIGH"
+    },
+    "maxOutputTokens": 512,
+    "responseMimeType": "application/json"
+  }
+}

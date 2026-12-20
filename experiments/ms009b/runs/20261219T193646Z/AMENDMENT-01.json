@@ -1,0 +1,13 @@
+{
+  "amendment": "MS009B-PREFLIGHT-20261219T193646Z-01",
+  "status": "APPEND_ONLY_HASH_CORRECTION",
+  "reason": "The stdout/stderr files were normalized to UTF-8 without BOM and LF line endings after the initial preflight.json was written. The initial stderr hash therefore refers to the pre-normalized representation.",
+  "authoritative_capture_encoding": "UTF-8 without BOM, LF line endings",
+  "authoritative_stdout_sha256": "7bf51789d6f8a9fe50c9a1ea49da6e4d128bc2f57e64c0d1f9ca0438b71a6291",
+  "authoritative_stderr_sha256": "e9133cf10b02b0b91c8b119848513db0ac541e7c3c19681266939e4b9952f7cc",
+  "supersedes": [
+    "preflight.json stderr_sha256"
+  ],
+  "candidate_execution": false,
+  "model_requests": 0
+}

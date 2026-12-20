@@ -1,0 +1,26 @@
+{
+  "milestone": "MOR-MS009B",
+  "run_id": "20261219T195431Z",
+  "status": "DOCKER_INFO_PASS",
+  "command": "docker info",
+  "shell": "PowerShell",
+  "working_directory": "C:\\github-work\\morphogenesis\\.worktrees\\ms009-exp01",
+  "timestamp_reference_utc": "2026-12-19T19:54:31Z",
+  "environment": {
+    "os": "Windows",
+    "docker_cli_version": "29.10.2",
+    "docker_context": "desktop-linux",
+    "elevated": true,
+    "credential_values_recorded": false
+  },
+  "stdout_file": "docker-info.stdout.txt",
+  "stdout_encoding": "UTF-8 without BOM, LF line endings",
+  "stdout_sha256": "c5e617aa678552f6eda13e9672b44e604db69cfb3e2ea8289c63a8e85ec70799",
+  "stderr_file": "docker-info.stderr.txt",
+  "stderr_encoding": "UTF-8 without BOM, LF line endings",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "exit_code": 0,
+  "candidate_code_executed": false,
+  "model_requests_made": 0,
+  "private_materials_accessed": false
+}

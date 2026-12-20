@@ -1,0 +1,15 @@
+{
+  "cap_jpy": 500,
+  "fx_jpy_per_usd": 200,
+  "cap_usd": 2.5,
+  "rate_fuse_usd": 2.0,
+  "prior_estimated_usd": 0.2414085,
+  "estimated_usd": 0.061539,
+  "estimated_jpy": 12.3078,
+  "actual_billed_cost": null,
+  "actual_billed_status": "UNKNOWN; requires billing evidence",
+  "human_attention": "UNKNOWN",
+  "generation_calls": 2,
+  "model": "gemini-helium",
+  "reasoning": "HIGH"
+}
