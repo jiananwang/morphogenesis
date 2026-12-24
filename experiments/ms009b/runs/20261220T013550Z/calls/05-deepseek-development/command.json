@@ -1,0 +1,8 @@
+{
+  "command": "POST https://api.deepseek.com/chat/completions model=deepseek-flash max_tokens=55000; prompt=experiments/ms009b/runs/20261220T013550Z/prompts/development.txt; auth=Windows User DEEPSEEK_API_KEY (value omitted)",
+  "environment": {
+    "DEEPSEEK_API_KEY": "PRESENT_USER_SCOPE_VALUE_NOT_LOGGED"
+  },
+  "prompt_sha256": "723ccd59b5d9672fe0d93c901ab3627a8d63194d3c583acd19618469a5b96e18",
+  "api_key_value_included": false
+}

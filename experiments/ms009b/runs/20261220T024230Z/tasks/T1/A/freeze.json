@@ -1,0 +1,9 @@
+{
+  "arm": "A",
+  "task_id": "T1",
+  "prediction_source_call": "experiments/ms009b/runs/20261220T024230Z/calls/06-working-predict-t1-a",
+  "prediction_sha256": "a2f1430f6b6faa1142fa5b82aaf0a463ef5b180a0d928cb931a6c374fba01de5",
+  "prompt_sha256": "476010f7c56380c7ec41111b6a23c245ca587eebc86990a883aa9e3221f4c5dd",
+  "cases_sha256": "350fbe9420d730a70aae82884a877928029c54fb45a1fb570055a8b30db8aa59",
+  "prediction_frozen_before_java": true
+}

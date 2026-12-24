@@ -1,0 +1,11 @@
+{
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "command": "python experiments/ms009b/dispatch.py --run-id 20261220T011308Z --call-id 03-evolution-explicit-continuation --arm PROCESS --role evolution-initial-continuation --prompt-role EVOLUTION --prompt experiments/ms009b/runs/20261220T011308Z/prompts/evolution-initial.txt",
+  "environment": {
+    "PYTHONUTF8": "1",
+    "GEMINI_API_KEY": "PRESENT_NOT_READ_OR_RECORDED",
+    "MS009_MATERIALS_DIR": "experiments/ms009b/public-materials"
+  },
+  "exit_code": 1,
+  "stderr_sha256": "1a1c0114a819fc36855aec75263aeb3ca411fd54a35fb6fb8ea3eb6ae2dd7902"
+}

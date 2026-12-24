@@ -1,0 +1,47 @@
+test_amended_budget_retains_failure_reservation_and_authorizes_one_resume_attempt (test_ms009_preflight.MS009PreflightTests.test_amended_budget_retains_failure_reservation_and_authorizes_one_resume_attempt) ... ok
+test_baseline_freeze_points_to_requested_start (test_ms009_preflight.MS009PreflightTests.test_baseline_freeze_points_to_requested_start) ... ok
+test_dispatch_and_prompt_sources_are_syntax_valid (test_ms009_preflight.MS009PreflightTests.test_dispatch_and_prompt_sources_are_syntax_valid) ... ok
+test_dispatch_fails_closed_without_owner_approval (test_ms009_preflight.MS009PreflightTests.test_dispatch_fails_closed_without_owner_approval) ... ok
+test_evidence_packet_is_hashed_and_contains_no_future_fixture_ids (test_ms009_preflight.MS009PreflightTests.test_evidence_packet_is_hashed_and_contains_no_future_fixture_ids) ... FAIL
+test_historical_source_inventory_excludes_reserved_material (test_ms009_preflight.MS009PreflightTests.test_historical_source_inventory_excludes_reserved_material) ... FAIL
+test_prompt_audit_rejects_private_fixture_and_allows_task_scoped_worker (test_ms009_preflight.MS009PreflightTests.test_prompt_audit_rejects_private_fixture_and_allows_task_scoped_worker) ... ok
+test_public_material_manifest_preserves_prior_commitments (test_ms009_preflight.MS009PreflightTests.test_public_material_manifest_preserves_prior_commitments) ... FAIL
+test_resource_envelope_math_and_full_output_no_retry (test_ms009_preflight.MS009PreflightTests.test_resource_envelope_math_and_full_output_no_retry) ... ok
+
+======================================================================
+FAIL: test_evidence_packet_is_hashed_and_contains_no_future_fixture_ids (test_ms009_preflight.MS009PreflightTests.test_evidence_packet_is_hashed_and_contains_no_future_fixture_ids)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\github-work\morphogenesis\.worktrees\ms009-exp01\tests\test_ms009_preflight.py", line 33, in test_evidence_packet_is_hashed_and_contains_no_future_fixture_ids
+    self.assertEqual(hashlib.sha256(packet_path.read_bytes()).hexdigest(), freeze['history_evidence_packet']['sha256'])
+AssertionError: '4c193899a4d55e97e1ed5632a622df9764ef34741729c1c50c3fdcd549fe8fdb' != 'd7e1c22e1af2c72a0f7444dd0475ba443d7dcc789a54a4e39a7fccb44be413ca'
+- 4c193899a4d55e97e1ed5632a622df9764ef34741729c1c50c3fdcd549fe8fdb
++ d7e1c22e1af2c72a0f7444dd0475ba443d7dcc789a54a4e39a7fccb44be413ca
+
+
+======================================================================
+FAIL: test_historical_source_inventory_excludes_reserved_material (test_ms009_preflight.MS009PreflightTests.test_historical_source_inventory_excludes_reserved_material)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\github-work\morphogenesis\.worktrees\ms009-exp01\tests\test_ms009_preflight.py", line 27, in test_historical_source_inventory_excludes_reserved_material
+    self.assertEqual(hashlib.sha256(data).hexdigest(), row['sha256'], row['path'])
+AssertionError: 'beba166582121569e2ceb848315a3dcfd53f478e01619e0afe845113f6f9a9b1' != '1889def243250d05c54524684f91103ef86dffc37be05b66a946cbd6c9ef5961'
+- beba166582121569e2ceb848315a3dcfd53f478e01619e0afe845113f6f9a9b1
++ 1889def243250d05c54524684f91103ef86dffc37be05b66a946cbd6c9ef5961
+ : experiments/ms005/MANIFEST.sha256
+
+======================================================================
+FAIL: test_public_material_manifest_preserves_prior_commitments (test_ms009_preflight.MS009PreflightTests.test_public_material_manifest_preserves_prior_commitments)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\github-work\morphogenesis\.worktrees\ms009-exp01\tests\test_ms009_preflight.py", line 112, in test_public_material_manifest_preserves_prior_commitments
+    self.assertEqual(hashlib.sha256((materials / name).read_bytes()).hexdigest(), digest)
+AssertionError: '02a81ac4eff5c83d764ee9b63d8956c0c1615faa3546f11e8490ed500aedd439' != 'b4f3ee2287b7c728a6be5218a1590931616d8bf161a751cc6028df487f75248c'
+- 02a81ac4eff5c83d764ee9b63d8956c0c1615faa3546f11e8490ed500aedd439
++ b4f3ee2287b7c728a6be5218a1590931616d8bf161a751cc6028df487f75248c
+
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.025s
+
+FAILED (failures=3)

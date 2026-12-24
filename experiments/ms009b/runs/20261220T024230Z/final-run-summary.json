@@ -1,0 +1,193 @@
+{
+  "run_id": "20261220T024230Z",
+  "status": "COMPLETE_AT_FROZEN_FINAL_DISPOSITION",
+  "final_disposition": "NO_CHANGE",
+  "provider": "DeepSeek API",
+  "model": "deepseek-flash",
+  "counted_generation_attempts": 17,
+  "request_ceiling": 17,
+  "requests_remaining": 0,
+  "deepseek_successful_calls": 14,
+  "prior_gemini_http_503_failures": 3,
+  "provider_completion_for_gemini_failures": "UNKNOWN",
+  "all_deepseek_finish_reasons": "stop",
+  "all_deepseek_http_statuses": 200,
+  "per_request_output_ceiling_tokens": 55000,
+  "provider_context_limit_tokens": 1000000,
+  "aggregate_input_ceiling": null,
+  "arm_call_counts": {
+    "A": 4,
+    "B": 13
+  },
+  "money": {
+    "total_cap_jpy": 2000,
+    "rate_fuse_jpy": 1600,
+    "planning_fx_jpy_per_usd": 200,
+    "final_rate_based_exposure_usd": 2.0694601499999994,
+    "final_rate_based_exposure_jpy": 413.89202999999986,
+    "open_reservations_usd": 0.0,
+    "actual_billing": "UNKNOWN",
+    "smoke_rate_estimate_included": true
+  },
+  "candidate": {
+    "revision_1_status": "superseded by custodian revision after T1 Introspection",
+    "revision_2_sha256": "b8d56b6cae7575a727399465880999879bb3496f97b4da7a93ceb20991e14c7b",
+    "docker_synthetic_validation": "PASS",
+    "generic_main_integration": "NOT ESTABLISHED",
+    "live_unambiguous_payload_publication": "NOT OBSERVED",
+    "publication_status": "NOT PUBLISHED; remains provisional"
+  },
+  "prediction_scores": [
+    {
+      "task_id": "T1",
+      "arm": "A",
+      "prediction_correct": 7,
+      "prediction_scored": 8,
+      "prediction_accuracy": 0.875
+    },
+    {
+      "task_id": "T1",
+      "arm": "B",
+      "prediction_correct": 8,
+      "prediction_scored": 8,
+      "prediction_accuracy": 1.0
+    },
+    {
+      "task_id": "T2",
+      "arm": "A",
+      "prediction_correct": 7,
+      "prediction_scored": 8,
+      "prediction_accuracy": 0.875
+    },
+    {
+      "task_id": "T2",
+      "arm": "B",
+      "prediction_correct": 7,
+      "prediction_scored": 8,
+      "prediction_accuracy": 0.875
+    }
+  ],
+  "java_c0_evaluation": {
+    "T1_returned_adapter_rows_match": 7,
+    "T1_returned_adapter_rows_scored": 7,
+    "T1_exception_outcomes": 1,
+    "T2_returned_adapter_rows_match": 6,
+    "T2_returned_adapter_rows_scored": 6,
+    "T2_exception_outcomes": 2,
+    "repeat_runs_identical": true
+  },
+  "causal_limit": "Both A and B received textually identical prompts and no active knowledge in T1 or T2. Prediction differences cannot be attributed to the candidate mechanism.",
+  "answer_handling": "Expected C0 rows were used only by the local scorer after predictions were frozen. They were not placed in any model prompt or candidate container. The score report contains no expected row values.",
+  "ms008c_materials": "No MS008C files were included in sparse checkouts, prompts, or containers. One earlier unfiltered Windows unit-test run invoked a filename-only rglob check for holdout*.json under the MS008C path. It opened no material file. Subsequent regression runs excluded that path.",
+  "pr_1_merged": false,
+  "calls": [
+    {
+      "call_id": "06-working-predict-t1-a",
+      "http_status": 200,
+      "finish_reason": "stop",
+      "prompt_tokens": 613,
+      "completion_tokens": 6135,
+      "rate_estimate_usd": 0.0075458999999999995,
+      "actual_billed_cost": "UNKNOWN"
+    },
+    {
+      "call_id": "07-working-predict-t1-b",
+      "http_status": 200,
+      "finish_reason": "stop",
+      "prompt_tokens": 613,
+      "completion_tokens": 6961,
+      "rate_estimate_usd": 0.008537099999999999,
+      "actual_billed_cost": "UNKNOWN"
+    },
+    {
+      "call_id": "08-working-review-t1-a",
+      "http_status": 200,
+      "finish_reason": "stop",
+      "prompt_tokens": 1910,
+      "completion_tokens": 4541,
+      "rate_estimate_usd": 0.0060222,
+      "actual_billed_cost": "UNKNOWN"
+    },
+    {
+      "call_id": "09-working-review-t1-b",
+      "http_status": 200,
+      "finish_reason": "stop",
+      "prompt_tokens": 1736,
+      "completion_tokens": 5762,
+      "rate_estimate_usd": 0.0074351999999999994,
+      "actual_billed_cost": "UNKNOWN"
+    },
+    {
+      "call_id": "10-evolution-t1",
+      "http_status": 200,
+      "finish_reason": "stop",
+      "prompt_tokens": 8247,
+      "completion_tokens": 9871,
+      "rate_estimate_usd": 0.0143193,
+      "actual_billed_cost": "UNKNOWN"
+    },
+    {
+      "call_id": "11-introspection-t1",
+      "http_status": 200,
+      "finish_reason": "stop",
+      "prompt_tokens": 8493,
+      "completion_tokens": 6032,
+      "rate_estimate_usd": 0.0097863,
+      "actual_billed_cost": "UNKNOWN"
+    },
+    {
+      "call_id": "12-working-predict-t2-a",
+      "http_status": 200,
+      "finish_reason": "stop",
+      "prompt_tokens": 610,
+      "completion_tokens": 3564,
+      "rate_estimate_usd": 0.0044598,
+      "actual_billed_cost": "UNKNOWN"
+    },
+    {
+      "call_id": "13-working-predict-t2-b",
+      "http_status": 200,
+      "finish_reason": "stop",
+      "prompt_tokens": 610,
+      "completion_tokens": 3755,
+      "rate_estimate_usd": 0.004689,
+      "actual_billed_cost": "UNKNOWN"
+    },
+    {
+      "call_id": "14-working-review-t2-a",
+      "http_status": 200,
+      "finish_reason": "stop",
+      "prompt_tokens": 1756,
+      "completion_tokens": 4216,
+      "rate_estimate_usd": 0.005586,
+      "actual_billed_cost": "UNKNOWN"
+    },
+    {
+      "call_id": "15-working-review-t2-b",
+      "http_status": 200,
+      "finish_reason": "stop",
+      "prompt_tokens": 1773,
+      "completion_tokens": 5076,
+      "rate_estimate_usd": 0.0066231,
+      "actual_billed_cost": "UNKNOWN"
+    },
+    {
+      "call_id": "16-evolution-t2",
+      "http_status": 200,
+      "finish_reason": "stop",
+      "prompt_tokens": 12638,
+      "completion_tokens": 7934,
+      "rate_estimate_usd": 0.0133122,
+      "actual_billed_cost": "UNKNOWN"
+    },
+    {
+      "call_id": "17-introspection-t2",
+      "http_status": 200,
+      "finish_reason": "stop",
+      "prompt_tokens": 14116,
+      "completion_tokens": 3589,
+      "rate_estimate_usd": 0.0085416,
+      "actual_billed_cost": "UNKNOWN"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "model": "gemini-helium",
+  "id": "Zw0ma9S1IfCojdoP2s2v0AE",
+  "usage": {
+    "promptTokenCount": 429,
+    "candidatesTokenCount": 664,
+    "totalTokenCount": 8235,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 429
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 664
+      }
+    ],
+    "thoughtsTokenCount": 7142,
+    "serviceTier": "standard"
+  },
+  "finish": "STOP",
+  "start": 1797655910.972376,
+  "seconds": 30.221951961517334,
+  "text": "### Pre-result Predictions\n\nNo reference material was supplied (`\"reference\": null`), so predictions are based solely on the stated contract and the standard default behaviors of **Apache Commons CSV 1.14.1** and **OpenCSV 5.12.0** (assuming neither adapter overrides those defaults in `CsvParity`).\n\n| Case | Input (decoded) | Expected record | Commons CSV 1.14.1 | OpenCSV 5.12.0 |\n|---|---|---|---|---|\n| `T1-1` | `sku8,\"nut, bolt\"\\r\\n` | `[\"sku8\", \"nut, bolt\"]` | `clear` | `clear` |\n| `T1-2` | `sku8,\"nut, bolt\"\\n` | `[\"sku8\", \"nut, bolt\"]` | `clear` | `clear` |\n| `T1-3` | `sku8,nut\\r\\n` | `[\"sku8\", \"nut\"]` | `clear` | `clear` |\n| `T1-4` | `sku7,C:\\parts!\\n` | `[\"sku7\", \"C:\\\\parts!\"]` | `clear` | `flag` |\n\n### Reasoning\n\n- **`T1-1`, `T1-2`, `T1-3`**: These are plain single-record inputs using comma separators, standard double-quote enclosure (preserving the comma and internal space in `\"nut, bolt\"`), and trailing `\\r\\n` or `\\n` terminators. Both libraries accept both LF and CRLF terminators by default, do not emit an extra record for a final terminator, and preserve spaces inside quotes.\n- **`T1-4`**: The contract defines no backslash escape character (only double-quote enclosure and doubled quotes `\"\"` for a literal quote) and requires preserving code points exactly.\n  - **Commons CSV 1.14.1** (`CSVFormat.DEFAULT`) uses `escape = null`, so `\\` is treated as a literal character and `C:\\parts!` is preserved (`clear`).\n  - **OpenCSV 5.12.0**'s default `CSVParser` sets `escape = '\\\\'`. When it encounters `\\` in an unquoted field (like `C:\\parts!`), it treats it as an escape prefix and drops it rather than preserving it literally, yielding `C:parts!` (`flag`). *(Caveat: if the `CsvParity` OpenCSV adapter instead configures `RFC4180Parser` or disables the escape character, this case would be `clear`.)*\n\n### Additional Probes\n\nTwo short, well-formed probes (no embedded newlines) to test (1) doubled quotes, backslash inside quotes, and a backslash immediately before a closing quote, and (2) empty unquoted/quoted/trailing fields plus an unquoted space-only field (empty string vs. `null` and no silent trimming):\n\n```json\n[\n  \"\\\"a\\\"\\\"b\\\",\\\"C:\\\\parts\\\\\\\"\\n\",\n  \"sku9,, ,\\\"\\\",\\n\"\n]\n```"
+}

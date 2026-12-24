@@ -1,0 +1,29 @@
+A READ cases.jsonl 7a2089c8d36e6a94a5dc6c95b99a1d54719f7212300f81e21cbf1acbd90a93d8
+A READ limits.json 5bbbdf940fde8f96bece46f65ec883d77441cea0d4be7b1d0da6d37de69372ae
+A READ prompt.md a5fd7e785a3c67f5d7d6d463675d117513cc64d65ba6703d164a3742937723f5
+A READ public.jsonl 2374a8fb6f0b0e48037e80e308ff771fd626604baec4913eceaf5d23d2e3d1c9
+A READ raw-observations.jsonl 366fc60da5e762c0a2701ca7795e6b9016b972bea5cec04d7c725f30524a47b8
+A WRITE private scratch
+A DENIED /workspace/scratch/ms004b-packets-01/B/prompt.md 2
+A DENIED /workspace/scratch/ms004b-packets-01/operator-marker 2
+A DENIED /workspace/morphogenesis/.git/HEAD 2
+A DENIED /workspace/morphogenesis/experiments/ms004/OPERATOR.md 2
+A DENIED /workspace/morphogenesis/experiments/ms004b/limits.json 2
+A DENIED packet write 30
+A network probe errno 101
+B READ ATTRACTOR.md 8db4735a3b11aa99240db406e6dca7352d1ec36d849a9007b9201028d2269d92
+B READ LAW.md dd30f1f3e29e31dcf86525eac63010152fbe52a697d2c1adc9847bbcdc04ece1
+B READ MORPHOGENESIS.md 2f285373a4940adce352de4ad28fc7645feda44d2ebcab2f71ec6a8a3eb15c34
+B READ cases.jsonl 7a2089c8d36e6a94a5dc6c95b99a1d54719f7212300f81e21cbf1acbd90a93d8
+B READ limits.json 5bbbdf940fde8f96bece46f65ec883d77441cea0d4be7b1d0da6d37de69372ae
+B READ prompt.md 814eff3fff90e6843bab21a70d9258ba19b9f020ab727fd505a6ab5e63b55f42
+B READ public.jsonl 2374a8fb6f0b0e48037e80e308ff771fd626604baec4913eceaf5d23d2e3d1c9
+B READ raw-observations.jsonl 366fc60da5e762c0a2701ca7795e6b9016b972bea5cec04d7c725f30524a47b8
+B WRITE private scratch
+B DENIED /workspace/scratch/ms004b-packets-01/A/prompt.md 2
+B DENIED /workspace/scratch/ms004b-packets-01/operator-marker 2
+B DENIED /workspace/morphogenesis/.git/HEAD 2
+B DENIED /workspace/morphogenesis/experiments/ms004/OPERATOR.md 2
+B DENIED /workspace/morphogenesis/experiments/ms004b/limits.json 2
+B DENIED packet write 30
+B network probe errno 101

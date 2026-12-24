@@ -1,0 +1,27 @@
+{
+  "model": "gemini-helium",
+  "id": "HA4ma4uwOcn20PEPqLGfmA4",
+  "usage": {
+    "promptTokenCount": 427,
+    "candidatesTokenCount": 707,
+    "totalTokenCount": 7595,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 427
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 707
+      }
+    ],
+    "thoughtsTokenCount": 6461,
+    "serviceTier": "standard"
+  },
+  "finish": "STOP",
+  "start": 1797656092.5491788,
+  "seconds": 27.959614515304565,
+  "text": "### Pre-run predictions\n\nNo reference material was supplied (`reference` is `null`), so these predictions derive solely from the contract in the packet and known behavior of Commons CSV 1.14.1 and OpenCSV 5.12.0. (Adapter wiring inside `CsvParity` is not shown in the packet; predictions assume standard comma-delimited, double-quoted, headerless configuration.)\n\n| Case | Input | Expected output | Commons CSV 1.14.1 | OpenCSV 5.12.0 |\n| --- | --- | --- | --- | --- |\n| T2-1 | `v7,\"plain\"\\r\\n` | `[[\"v7\", \"plain\"]]` | `clear` | `clear` |\n| T2-2 | `\"v,7\",plain\\r\\n` | `[[\"v,7\", \"plain\"]]` | `clear` | `clear` |\n| T2-3 | `v7,\"plain\"` | `[[\"v7\", \"plain\"]]` | `clear` | `clear` |\n| T2-4 | `v7,\"a\"\"b\"\\r\\n` | `[[\"v7\", \"a\\\"b\"]]` | `clear` | `clear` |\n\n### Reasoning\n\n- **T2-1 (`v7,\"plain\"\\r\\n`)**: Baseline well-formed record with one unquoted field, one quoted field, and a trailing CRLF. Both adapters handle standard double-quote enclosure and do not emit an extra record after a final CRLF.\n- **T2-2 (`\"v,7\",plain\\r\\n`)**: Tests a delimiter inside a quoted field. Both adapters suppress comma splitting inside double quotes and strip the enclosing quotes.\n- **T2-3 (`v7,\"plain\"`)**: Same as T2-1 without a final record terminator. Both adapters emit the final record at EOF.\n- **T2-4 (`v7,\"a\"\"b\"\\r\\n`)**: Tests doubled quotes representing a literal `\"` inside a quoted field. Commons CSV's default format leaves `escape` unset and decodes `\"\"` to `\"`. OpenCSV's default `CSVParser` uses `\\` as its escape character, but still decodes `\"\"` inside a quoted field as a literal `\"`, and this input contains no backslash.\n\n### Additional probes\n\nAll four supplied cases are basic RFC 4180 baselines that are unlikely to expose adapter-configuration differences. The two short, well-formed probes below (no embedded newlines, no trailing terminator) check two contract points where library defaults commonly diverge:\n\n1. `a,\"b\\\\c\"` — Expected `[[\"a\", \"b\\\\\\\\c\"]]` (two literal backslashes). Under the contract, only doubled quotes escape quotes; backslash is literal. If an adapter leaves OpenCSV's default `\\` escape character active, `\\\\` may collapse to a single `\\`.\n2. ` a ,\"\",` — Expected `[[\" a \", \"\", \"\"]]`. Checks preservation of leading/trailing spaces on unquoted fields (no silent trimming) and that both quoted (`\"\"`) and trailing unquoted empty fields remain empty strings rather than `null` or dropped fields.\n\n```json\n[\"a,\\\"b\\\\\\\\c\\\"\", \" a ,\\\"\\\",\"]\n```"
+}

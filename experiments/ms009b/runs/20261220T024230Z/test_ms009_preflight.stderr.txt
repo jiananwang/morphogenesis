@@ -1,0 +1,14 @@
+test_amended_budget_preserves_failures_and_authorizes_append_only_continuation (test_ms009_preflight.MS009PreflightTests.test_amended_budget_preserves_failures_and_authorizes_append_only_continuation) ... ok
+test_baseline_freeze_points_to_requested_start (test_ms009_preflight.MS009PreflightTests.test_baseline_freeze_points_to_requested_start) ... ok
+test_dispatch_and_prompt_sources_are_syntax_valid (test_ms009_preflight.MS009PreflightTests.test_dispatch_and_prompt_sources_are_syntax_valid) ... ok
+test_dispatch_fails_closed_without_owner_approval (test_ms009_preflight.MS009PreflightTests.test_dispatch_fails_closed_without_owner_approval) ... ok
+test_evidence_packet_is_hashed_and_contains_no_future_fixture_ids (test_ms009_preflight.MS009PreflightTests.test_evidence_packet_is_hashed_and_contains_no_future_fixture_ids) ... ok
+test_historical_source_inventory_excludes_reserved_material (test_ms009_preflight.MS009PreflightTests.test_historical_source_inventory_excludes_reserved_material) ... ok
+test_prompt_audit_rejects_private_fixture_and_allows_task_scoped_worker (test_ms009_preflight.MS009PreflightTests.test_prompt_audit_rejects_private_fixture_and_allows_task_scoped_worker) ... ok
+test_public_material_manifest_preserves_prior_commitments (test_ms009_preflight.MS009PreflightTests.test_public_material_manifest_preserves_prior_commitments) ... ok
+test_resource_envelope_math_and_full_output_no_retry (test_ms009_preflight.MS009PreflightTests.test_resource_envelope_math_and_full_output_no_retry) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.383s
+
+OK

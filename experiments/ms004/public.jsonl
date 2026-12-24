@@ -1,0 +1,8 @@
+{"case_id": "F-01", "input": "red,blue\n"}
+{"case_id": "F-02", "input": "7,猫\n"}
+{"case_id": "F-03", "input": "\"x,y\",z\n"}
+{"case_id": "F-04", "input": "\"a\"\"b\",c\n"}
+{"case_id": "F-05", "input": ",end\n"}
+{"case_id": "F-06", "input": "start,\n"}
+{"case_id": "F-07", "input": " a , b \r\n"}
+{"case_id": "F-08", "input": "a,b\nc,d\n"}

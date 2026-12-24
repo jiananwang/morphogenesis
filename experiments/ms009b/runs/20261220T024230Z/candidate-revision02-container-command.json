@@ -1,0 +1,58 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network=none",
+    "--read-only",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--user=65534:65534",
+    "--pids-limit=64",
+    "--memory=512m",
+    "--cpus=1",
+    "--tmpfs",
+    "/tmp:rw,noexec,nosuid,nodev,size=16m",
+    "--mount",
+    "type=bind,source=C:\\github-work\\morphogenesis\\.worktrees\\ms009-exp01\\experiments\\ms009b\\runs\\20261220T024230Z\\candidate-revision-02\\execute_loop.py,target=/usr/local/lib/python3.12/site-packages/execute_loop.py,readonly",
+    "--mount",
+    "type=bind,source=C:\\github-work\\morphogenesis\\.worktrees\\ms009-exp01\\experiments\\ms009b\\runs\\20261220T024230Z\\public-tests\\test_worker_payload_revision02.py,target=/tests/test_worker_payload_revision02.py,readonly",
+    "--env",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "--env",
+    "PYTHONHASHSEED=0",
+    "sha256:8a7e7cc04fd3e2bd787f7f24e22d5d119aa590d429b50c95dfe12b3abe52f48b",
+    "python",
+    "/tests/test_worker_payload_revision02.py"
+  ],
+  "working_directory": "C:\\github-work\\morphogenesis\\.worktrees\\ms009-exp01",
+  "container_environment": {
+    "PYTHONHASHSEED": "0",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "host_environment_forwarded": "none",
+  "network": "none",
+  "mounts": [
+    {
+      "read_only": true,
+      "target": "/usr/local/lib/python3.12/site-packages/execute_loop.py",
+      "source": "C:\\github-work\\morphogenesis\\.worktrees\\ms009-exp01\\experiments\\ms009b\\runs\\20261220T024230Z\\candidate-revision-02\\execute_loop.py"
+    },
+    {
+      "read_only": true,
+      "target": "/tests/test_worker_payload_revision02.py",
+      "source": "C:\\github-work\\morphogenesis\\.worktrees\\ms009-exp01\\experiments\\ms009b\\runs\\20261220T024230Z\\public-tests\\test_worker_payload_revision02.py"
+    }
+  ],
+  "image": "sha256:8a7e7cc04fd3e2bd787f7f24e22d5d119aa590d429b50c95dfe12b3abe52f48b",
+  "stdout_file": "candidate-revision02-container.stdout.txt",
+  "stderr_file": "candidate-revision02-container.stderr.txt",
+  "exit_code": 0,
+  "sha256": {
+    "candidate-revision02-container.stdout.txt": "cea1d97b8de47143d40259a315f71bffec5e3974daf65e4e0f21732591017f56",
+    "test_worker_payload_revision02.py": "e45428a8cde50018e1054f5c232b0553f88f06a9ea83a74beb6f8b8d12937b40",
+    "execute_loop.py": "b8d56b6cae7575a727399465880999879bb3496f97b4da7a93ceb20991e14c7b",
+    "candidate-revision02-container.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "captured_utc": "2026-12-20T03:05:24.9739382Z"
+}

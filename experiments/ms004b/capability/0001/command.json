@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import os, shutil, subprocess\nprint(\"standard provider key present\",any(os.getenv(k) for k in (\"OPENAI_API_KEY\",\"AZURE_OPENAI_API_KEY\",\"ANTHROPIC_API_KEY\",\"GEMINI_API_KEY\")))\nfor name in (\"codex\",\"openai\",\"ollama\",\"llama-cli\",\"bwrap\"):\n print(name,bool(shutil.which(name)))\nr=subprocess.run([\"codex\",\"login\",\"status\"],capture_output=True)\nprint(\"status return\",r.returncode,\"ChatGPT indicated\",b\"chatgpt\" in (r.stdout+r.stderr).lower())\nprint(subprocess.run([\"codex\",\"--version\"],capture_output=True,text=True).stdout.strip())"
+  ],
+  "cwd": "/workspace/morphogenesis",
+  "previous_attempt": null
+}

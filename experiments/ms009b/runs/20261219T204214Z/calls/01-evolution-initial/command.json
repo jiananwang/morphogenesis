@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "experiments/ms009b/dispatch.py",
+    "--run-id",
+    "20261219T204214Z",
+    "--call-id",
+    "01-evolution-initial",
+    "--arm",
+    "PROCESS",
+    "--role",
+    "evolution-initial",
+    "--prompt-role",
+    "EVOLUTION",
+    "--prompt",
+    "experiments/ms009b/runs/20261219T204214Z/prompts/evolution-initial.txt"
+  ],
+  "api_key_value_included": false
+}

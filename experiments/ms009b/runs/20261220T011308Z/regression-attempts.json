@@ -1,0 +1,42 @@
+[
+  {
+    "id": "regression-pending",
+    "command": "python -m unittest discover -s tests -v",
+    "result": "PASS",
+    "exit_code": 0,
+    "detail": "28 tests passed with continuation authorized pending final gates",
+    "stdout": "regression-pending.stdout.txt",
+    "stderr": "regression-pending.stderr.txt",
+    "command_record": "regression-pending-command.json"
+  },
+  {
+    "id": "regression-ready",
+    "command": "python -m unittest discover -s tests -v",
+    "result": "PASS",
+    "exit_code": 0,
+    "detail": "28 tests passed with activation READY before the third attempt",
+    "stdout": "regression-ready.stdout.txt",
+    "stderr": "regression-ready.stderr.txt",
+    "command_record": "regression-ready-command.json"
+  },
+  {
+    "id": "regression-post503",
+    "command": "python -m unittest discover -s tests -v",
+    "result": "PASS",
+    "exit_code": 0,
+    "detail": "28 tests passed after the third 503 and suspended status were recorded",
+    "stdout": "regression-post503.stdout.txt",
+    "stderr": "regression-post503.stderr.txt",
+    "command_record": "regression-post503-command.json"
+  },
+  {
+    "id": "regression-final",
+    "command": "python -m unittest discover -s tests -v",
+    "result": "PASS",
+    "exit_code": 0,
+    "detail": "28 tests passed after documenting the custodian-selected input ceilings",
+    "stdout": "regression-final.stdout.txt",
+    "stderr": "regression-final.stderr.txt",
+    "command_record": "regression-final-command.json"
+  }
+]

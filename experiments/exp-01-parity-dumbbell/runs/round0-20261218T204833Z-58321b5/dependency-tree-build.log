@@ -1,0 +1,16 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------< research.morphogenesis:exp01-csv-runner >---------------
+[INFO] Building exp01-csv-runner 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.8.1:tree (default-cli) @ exp01-csv-runner ---
+[INFO] Wrote dependency tree to: /workspace/morphogenesis/experiments/exp-01-parity-dumbbell/runs/round0-20261218T204833Z-58321b5/dependencies.txt
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.360 s
+[INFO] Finished at: 2026-12-18T20:56:57Z
+[INFO] ------------------------------------------------------------------------
+EXIT_CODE=0

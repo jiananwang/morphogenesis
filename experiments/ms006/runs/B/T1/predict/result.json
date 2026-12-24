@@ -1,0 +1,27 @@
+{
+  "model": "gemini-helium",
+  "id": "aA0ma6jhEKOln88Py9mSoQQ",
+  "usage": {
+    "promptTokenCount": 428,
+    "candidatesTokenCount": 842,
+    "totalTokenCount": 8927,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 428
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 842
+      }
+    ],
+    "thoughtsTokenCount": 7657,
+    "serviceTier": "standard"
+  },
+  "finish": "STOP",
+  "start": 1797655911.722504,
+  "seconds": 32.53374934196472,
+  "text": "### Predictions (Before Execution)\n\nNo reference material was supplied (`reference: []`), so these predictions rely solely on the contract, the supplied cases, and standard default behavior for **Apache Commons CSV 1.14.1** and **OpenCSV 5.12.0**. Because the `CsvParity` adapter configurations are not included in this packet, predictions assume default RFC-style/standard reader configurations (`CSVFormat.DEFAULT` / `RFC4180` for Commons CSV; default `CSVParser` for OpenCSV).\n\n| Case | Raw Input (decoded) | Expected (Contract) | Commons CSV 1.14.1 | OpenCSV 5.12.0 |\n| :--- | :--- | :--- | :--- | :--- |\n| **T1-1** | `sku8,\"nut, bolt\"\\r\\n` | `[[\"sku8\", \"nut, bolt\"]]` | `clear` | `clear` |\n| **T1-2** | `sku8,\"nut, bolt\"\\n` | `[[\"sku8\", \"nut, bolt\"]]` | `clear` | `clear` |\n| **T1-3** | `sku8,nut\\r\\n` | `[[\"sku8\", \"nut\"]]` | `clear` | `clear` |\n| **T1-4** | `sku7,C:\\parts!\\n` | `[[\"sku7\", \"C:\\\\parts!\"]]` | `clear` | `flag` |\n\n### Reasoning\n\n- **T1-1 (`sku8,\"nut, bolt\"\\r\\n`) & T1-2 (`sku8,\"nut, bolt\"\\n`)**: Both contain a single record with a standard quoted second field holding a comma and a single space, terminated by CRLF (`T1-1`) or LF (`T1-2`). Both libraries handle CRLF and LF terminators, drop the final record terminator without emitting an extra record, and preserve spaces inside quoted fields.\n- **T1-3 (`sku8,nut\\r\\n`)**: Simple unquoted two-field record with CRLF terminator. Both libraries are expected to match the contract.\n- **T1-4 (`sku7,C:\\parts!\\n`)**: The contract specifies double-quote enclosure and doubled quotes (`\"\"`) for literal quotes, with **no backslash escaping**.\n  - **Commons CSV 1.14.1 (`clear`)**: `CSVFormat.DEFAULT` and `CSVFormat.RFC4180` leave `escapeCharacter` disabled (`null`), so `\\` is treated as an ordinary literal character and `C:\\parts!` is preserved verbatim. (Only a non-default format that explicitly enables `\\` escaping would fail here.)\n  - **OpenCSV 5.12.0 (`flag`)**: OpenCSV's default `CSVParser` uses `\\` as its escape character (`DEFAULT_ESCAPE_CHARACTER = '\\\\'`). Under default `CSVParser` behavior, `\\` in `C:\\parts!` is consumed as an escape prefix rather than preserved literally, which can corrupt `C:\\parts!` into `C:parts!`. *(Caveat: if `CsvParity` explicitly configures `RFC4180Parser` or disables the escape character, OpenCSV would instead be `clear`.)*\n\n### Additional Probes\n\nTwo short, strictly well-formed single-record probes (no embedded newlines) to isolate:\n1. Backslash handling **inside quotes** (`\\\\` should stay two backslashes under the contract, versus collapsing to one backslash under an active `\\` escape character).\n2. Two contract clauses not exercised by `T1-1`–`T1-4`: an **empty field** (`\"\"`, not `null`) and **doubled-quote escaping** (`\"\"` -> `\"`).\n\n```json\n[\n  \"sku9,\\\"a\\\\\\\\b\\\"\",\n  \"sku9,,\\\"a\\\"\\\"b\\\"\"\n]\n```"
+}

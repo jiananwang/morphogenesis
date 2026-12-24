@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/morphogenesis/ms008b/mutation.schema.json",
+  "title": "Knowledge mutation proposal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["operation_id", "parent_version", "target_knowledge_ids", "operation_type", "evidence", "rationale", "proposed_change", "expected_benefit", "potential_harm", "validation_requirement", "rollback_condition"],
+  "properties": {
+    "operation_id": {"type":"string","minLength":1},
+    "parent_version": {"type":"string","minLength":1},
+    "target_knowledge_ids": {"type":"array","minItems":1,"uniqueItems":true,"items":{"type":"string"}},
+    "operation_type": {"enum":["KEEP","REFINE","SPLIT","MERGE","DEMOTE","RETIRE"]},
+    "evidence": {"type":"array","minItems":1,"items":{"type":"string"}},
+    "rationale": {"type":"string","minLength":1},
+    "proposed_change": {"type":"string","minLength":1},
+    "expected_benefit": {"type":"string","minLength":1},
+    "potential_harm": {"type":"string","minLength":1},
+    "validation_requirement": {"type":"string","minLength":1},
+    "rollback_condition": {"type":"string","minLength":1}
+  }
+}

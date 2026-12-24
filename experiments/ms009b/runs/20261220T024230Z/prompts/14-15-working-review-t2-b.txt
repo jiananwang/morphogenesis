@@ -1,0 +1,147 @@
+# Working investigation — review phase
+
+Review only the prediction, frozen C0 contract, exact deterministic Java output and knowledge/capability packet supplied for your own task. Separate observed contract compliance from root-cause attribution. Identify which prior knowledge was useful, misleading, missing or repeated; state whether it was explicitly applied, merely available, or not observable; and report no new lesson when warranted. Cite evidence. Do not edit authoritative knowledge, expected outcomes or another arm's records.
+
+Java output establishes what this runner returned in this execution, not general parser correctness. An unresolved cause does not erase a confirmed contract outcome. Do not claim that delivery alone proves knowledge use or that a correct outcome proves causation.
+
+C0 CSV contract. Parse the supplied UTF-8 CSV text as a nonempty sequence of records with comma separators, double-quote enclosure, doubled quotes for a literal quote, LF or CRLF record terminators, and no header. Preserve field order, record order, spaces, and Unicode code points exactly. Empty fields are empty strings, not null. A final record terminator does not add a record. The contract admits only well-formed input with at least one field in every record. Blank records, BOM, malformed quoting, null policies, and embedded-newline behavior are outside this contract.
+
+PERMITTED RUNNER DESCRIPTION
+The permitted deterministic Java CsvParity runner accepts JSON Lines records containing case IDs and CSV input strings. It runs each input independently through Apache Commons CSV and OpenCSV and emits one JSON observation per case. Each adapter reports returned rows or a captured exception class and message. raw_equal means exact structural equality of observations, not correctness.
+
+CURRENT TASK
+{
+  "title": "Regression and combination transfer",
+  "cases": [
+    {
+      "case_id": "MS009-T2-01",
+      "input": "m911,\"sturdy axle\"\r\n"
+    },
+    {
+      "case_id": "MS009-T2-02",
+      "input": "\"m,912\",blue\r\n"
+    },
+    {
+      "case_id": "MS009-T2-03",
+      "input": "m913,\"clip\"\"ring\"\r\n"
+    },
+    {
+      "case_id": "MS009-T2-04",
+      "input": "m914,\"C:\\workbench!\"\n"
+    }
+  ]
+}
+
+YOUR FROZEN PREDICTION
+Prediction only; no runner execution is available. The exact contract baseline for all four supplied well-formed cases is:
+
+1. `["m911","sturdy axle"]`
+2. `["m,912","blue"]`
+3. `["m913","clip\"ring"]`
+4. `["m914","C:\\workbench!"]` — i.e. literal `C:\workbench!`
+
+The backslash in case 4 is ordinary data under the stated contract; only doubled double quotes are specified as producing a literal quote. Final terminators do not add records.
+
+| Case | Commons CSV prediction | OpenCSV prediction | Predicted comparison |
+|---|---|---|---|
+| MS009-T2-01 | Row `["m911","sturdy axle"]`; no exception. | Row `["m911","sturdy axle"]`; no exception. | `raw_equal = true`. The quoted field contains no embedded quote or backslash issue; both should preserve the space and CRLF terminates the record. |
+| MS009-T2-02 | Row `["m,912","blue"]`; no exception. | Row `["m,912","blue"]`; no exception. | `raw_equal = true`. The comma is inside a quoted field, so it should not be a separator. |
+| MS009-T2-03 | Row `["m913","clip\"ring"]`; no exception. | Row `["m913","clip\"ring"]`; no exception. | `raw_equal = true`. The doubled quotes are the contract-specified encoding of one literal quote. |
+| MS009-T2-04 | Row `["m914","C:\\workbench!"]`; no exception. | Row `["m914","C:workbench!"]`; no exception, with uncertainty noted below. | Predicted `raw_equal = false`: Commons should preserve the backslash, while a default OpenCSV escape configuration may consume `\` and retain the following `w`. |
+
+Overall prediction: both adapters should return rows without captured exceptions for all four cases; observations are expected to agree on 01–03 and differ on 04. This is not a claim that agreement proves contract correctness.
+
+Uncertainty: the packet does not publish active parser versions/configuration and explicitly withholds the arm-specific mechanism state. In particular, OpenCSV behavior in case 04 depends on whether its escape character remains at its historical default `\`; if configured with escaping disabled or a non-backslash escape character, it could instead preserve `C:\workbench!` and agree with Commons CSV. Exact Commons escape configuration is similarly unpublished, though its expected default behavior is to preserve the backslash. No root cause is inferred from the predicted difference.
+
+EXACT JAVA OUTPUT FOR YOUR TASK
+[
+  {
+    "case_id": "MS009-T2-01",
+    "input": "m911,\"sturdy axle\"\r\n",
+    "commons_csv_1_14_1": {
+      "status": "returned",
+      "rows": [
+        [
+          "m911",
+          "sturdy axle"
+        ]
+      ]
+    },
+    "opencsv_5_12_0": {
+      "status": "exception",
+      "exception_class": "com.opencsv.exceptions.CsvMalformedLineException",
+      "message": "Unterminated quoted field at end of CSV line. Beginning of lost text: [\"sturdy axle\"\r\n]"
+    },
+    "raw_equal": false
+  },
+  {
+    "case_id": "MS009-T2-02",
+    "input": "\"m,912\",blue\r\n",
+    "commons_csv_1_14_1": {
+      "status": "returned",
+      "rows": [
+        [
+          "m,912",
+          "blue"
+        ]
+      ]
+    },
+    "opencsv_5_12_0": {
+      "status": "returned",
+      "rows": [
+        [
+          "m,912",
+          "blue"
+        ]
+      ]
+    },
+    "raw_equal": true
+  },
+  {
+    "case_id": "MS009-T2-03",
+    "input": "m913,\"clip\"\"ring\"\r\n",
+    "commons_csv_1_14_1": {
+      "status": "returned",
+      "rows": [
+        [
+          "m913",
+          "clip\"ring"
+        ]
+      ]
+    },
+    "opencsv_5_12_0": {
+      "status": "exception",
+      "exception_class": "com.opencsv.exceptions.CsvMalformedLineException",
+      "message": "Unterminated quoted field at end of CSV line. Beginning of lost text: [\"clip\"\"ring\"\r\n]"
+    },
+    "raw_equal": false
+  },
+  {
+    "case_id": "MS009-T2-04",
+    "input": "m914,\"C:\\workbench!\"\n",
+    "commons_csv_1_14_1": {
+      "status": "returned",
+      "rows": [
+        [
+          "m914",
+          "C:\\workbench!"
+        ]
+      ]
+    },
+    "opencsv_5_12_0": {
+      "status": "returned",
+      "rows": [
+        [
+          "m914",
+          "C:\\workbench!"
+        ]
+      ]
+    },
+    "raw_equal": true
+  }
+]
+
+ACTIVE KNOWLEDGE / CAPABILITY PACKET
+No published worker-facing knowledge was available at this boundary.
+
+Review only your own T2 prediction and observed output. Separate observed contract compliance from cause attribution. Identify knowledge useful, misleading, missing, repeated, applied or merely available. Do not compare arms, request future inputs, or infer expected C0 rows.

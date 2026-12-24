@@ -1,0 +1,7 @@
+{
+  "type": "RuntimeError",
+  "message": "Parser did not recognize markdown-bold labels **Expected check:** and **Existing public evidence path:** in the already completed introspection response.",
+  "generation_calls_made": 0,
+  "count_tokens_calls_made": 0,
+  "provider_completion": "not applicable; local parser failure"
+}

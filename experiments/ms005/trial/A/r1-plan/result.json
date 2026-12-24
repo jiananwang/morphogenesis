@@ -1,0 +1,27 @@
+{
+  "model": "gemini-helium",
+  "responseId": "urola6mjJIKu2OMPlYCumQ8",
+  "start_unix": 1797634746.3317006,
+  "seconds": 16.896773099899292,
+  "finish": "STOP",
+  "usage": {
+    "promptTokenCount": 1849,
+    "candidatesTokenCount": 623,
+    "totalTokenCount": 5944,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1849
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 623
+      }
+    ],
+    "thoughtsTokenCount": 3472,
+    "serviceTier": "standard"
+  },
+  "text": "{\n  \"approach\": \"Baseline R0 covers unquoted ASCII, spaces, Unicode, and a-b_!; starters cover mid-field unquoted backslash with ! and quoted comma with CRLF. Round 1 targets the four highest-risk CSV adapter defects for backslashes and punctuation in inventory exports: (1) trailing backslash before a closing quote in a quoted field (detects backslash-as-escape swallowing quotes), (2) doubled quotes with /, ;, and # inside a quoted field (verifies RFC 4180 quote escaping and punctuation handling without backslashes), (3) unquoted \\\\\\\\ and \\\\t sequences (detects escape collapsing or control-character decoding), and (4) leading # with an unquoted backslash immediately before a comma and CRLF (detects comment-line skipping and escaped delimiters). Declined embedded newlines, BOM, blank records, and malformed quoting because they are out of scope or contract-extension questions; declined extra Unicode or plain punctuation repeats already covered by R0. Other punctuation like single quotes, pipes, and literal \\\\n or \\\\r sequences are deferred to Round 2 based on Round 1 findings.\",\n  \"cases\": [\n    {\n      \"input\": \"sku9,\\\"C:\\\\parts\\\\\\\",1\\n\",\n      \"expected_rows\": [\n        [\n          \"sku9\",\n          \"C:\\\\parts\\\\\",\n          \"1\"\n        ]\n      ],\n      \"purpose\": \"Test quoted literal backslashes including one immediately before the closing quote to detect backslash-as-escape quote swallowing.\"\n    },\n    {\n      \"input\": \"sku10,\\\"1/2\\\"\\\" bolt; #2\\\",2\\n\",\n      \"expected_rows\": [\n        [\n          \"sku10\",\n          \"1/2\\\" bolt; #2\",\n          \"2\"\n        ]\n      ],\n      \"purpose\": \"Test RFC 4180 doubled-quote escaping combined with slash, semicolon, and hash punctuation inside a quoted field.\"\n    },\n    {\n      \"input\": \"sku11,C:\\\\\\\\new\\\\temp,3\\n\",\n      \"expected_rows\": [\n        [\n          \"sku11\",\n          \"C:\\\\\\\\new\\\\temp\",\n          \"3\"\n        ]\n      ],\n      \"purpose\": \"Test unquoted double backslash and literal backslash-t sequence to detect backslash collapsing or escape-sequence decoding.\"\n    },\n    {\n      \"input\": \"#sku12,a\\\\,4\\r\\n\",\n      \"expected_rows\": [\n        [\n          \"#sku12\",\n          \"a\\\\\",\n          \"4\"\n        ]\n      ],\n      \"purpose\": \"Test leading hash (comment-line trap) and unquoted trailing backslash before comma (delimiter-escape trap) with CRLF.\"\n    }\n  ]\n}"
+}

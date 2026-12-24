@@ -1,0 +1,31 @@
+{
+  "milestone": "MOR-MS009B",
+  "run_id": "20261219T193646Z",
+  "status": "SUSPEND_DOCKER_ENGINE_UNAVAILABLE",
+  "command": "docker info",
+  "shell": "PowerShell",
+  "working_directory": "C:\\github-work\\morphogenesis\\.worktrees\\ms009-exp01",
+  "environment": {
+    "os": "Windows",
+    "docker_cli_version": "29.6.1",
+    "docker_context": "desktop-linux",
+    "credential_values_recorded": false,
+    "captured_text_encoding": "UTF-8 without BOM, LF line endings"
+  },
+  "stdout_file": "docker-info.stdout.txt",
+  "stdout_sha256": "7bf51789d6f8a9fe50c9a1ea49da6e4d128bc2f57e64c0d1f9ca0438b71a6291",
+  "stderr_file": "docker-info.stderr.txt",
+  "stderr_sha256": "2ed017e0b43372859cb60cb341cdd4645ce8db7b2f2e75876c9dbc37d2e37498",
+  "exit_code": 1,
+  "candidate_code_executed": false,
+  "model_requests_made": 0,
+  "private_materials_accessed": false,
+  "timestamp_reference_utc": "2026-12-19T19:36:46Z",
+  "frozen_package_manifest_verification": {
+    "checked_git_blobs": 22,
+    "failures": 0,
+    "checkout_core_autocrlf": "true",
+    "note": "Working-copy hashes differ because of CRLF conversion; committed Git blob bytes match all listed SHA256 values."
+  },
+  "private_material_status": "NOT_PRESENT_IN_CHECKED_REPOSITORY; frozen commitment not yet verifiable without custodian-held files"
+}

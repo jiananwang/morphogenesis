@@ -1,0 +1,3 @@
+200 gemini-helium STOP {'promptTokenCount': 474, 'candidatesTokenCount': 242, 'totalTokenCount': 1843, 'thoughtsTokenCount': 1127}
+[["alpha","alpha"],["alpha","001"],["alpha","two words"],["alpha","福岡"],["alpha","café"],["alpha","a-b_!"],["001","alpha"],["001","001"],["001","two words"],["001","福岡"],["001","café"],["001","a-b_!"],["two words","alpha"],["two words","001"],["two words","two words"],["two words","福岡"],["two words","café"],["two words","a-b_!"],["福岡","alpha"],["福岡","001"],["福岡","two words"],["福岡","福岡"],["福岡","café"],["福岡","a-b_!"],["café","alpha"],["café","001"],["café","two words"],["café","福岡"],["café","café"],["café","a-b_!"],["a-b_!","alpha"],["a-b_!","001"],["a-b_!","two words"],["a-b_!","福岡"],["a-b_!","café"],["a-b_!","a-b_!"]]
+rows 36 matched 36

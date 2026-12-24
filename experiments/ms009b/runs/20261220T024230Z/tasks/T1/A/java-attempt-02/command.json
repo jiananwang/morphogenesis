@@ -1,0 +1,25 @@
+{
+  "command": [
+    "C:\\Program Files\\Java\\jdk-21.0.10\\bin\\java.exe",
+    "-cp",
+    "target/classes;target/dependency/*",
+    "research.morphogenesis.CsvParity",
+    "C:\\github-work\\morphogenesis\\.worktrees\\ms009-exp01\\experiments\\ms009b\\runs\\20261220T024230Z\\tasks\\T1\\A\\cases.jsonl"
+  ],
+  "working_directory": "C:\\github-work\\morphogenesis\\.worktrees\\ms009-exp01\\experiments\\exp-01-parity-dumbbell\\runner",
+  "environment": {
+    "JAVA_HOME": "C:\\Program Files\\Java\\jdk-21.0.10",
+    "GEMINI_API_KEY": "CLEARED",
+    "DEEPSEEK_API_KEY": "CLEARED"
+  },
+  "case_file": "C:\\github-work\\morphogenesis\\.worktrees\\ms009-exp01\\experiments\\ms009b\\runs\\20261220T024230Z\\tasks\\T1\\A\\cases.jsonl",
+  "stdout_file": "stdout.jsonl",
+  "stderr_file": "stderr.txt",
+  "exit_code": 0,
+  "sha256": {
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cases.jsonl": "350fbe9420d730a70aae82884a877928029c54fb45a1fb570055a8b30db8aa59",
+    "stdout.jsonl": "6cbedf104b2e1901c5d25f5a3f611811fba0ddb3bf9a9a4bf5f64d095119bf36"
+  },
+  "captured_utc": "2026-12-20T02:57:30.4955164Z"
+}

@@ -1,0 +1,53 @@
+{
+  "run_id": "ms005-helium-high-20261218T225815Z",
+  "repository": "jiananwang/morphogenesis",
+  "branch": "exp/exp01-csv-preregistration",
+  "starting_commit": "39b88adf5e413b5354669a76595dd2fdac47787f",
+  "recorded_utc": "2026-12-19T02:14:22Z",
+  "platform": {
+    "os": "Debian GNU/Linux 13",
+    "kernel": "Linux 6.18.64",
+    "architecture": "x86_64",
+    "python": "3.12.14",
+    "java": "OpenJDK 21.0.13",
+    "bubblewrap": "0.12.0",
+    "maven": "not installed; no Maven build was performed for MS005"
+  },
+  "runner": {
+    "implementation": "existing Java CsvParity runner",
+    "dependency_coordinates": [
+      "org.apache.commons:commons-csv:1.14.1",
+      "com.opencsv:opencsv:5.12.0"
+    ],
+    "dependency_sha256_source": "experiments/exp-01-parity-dumbbell/runs/round0-20261218T204833Z-58321b5/environment.json",
+    "dependency_hashes_rechecked": true
+  },
+  "model": {
+    "provider": "Google Gemini API",
+    "endpoint_method": "v1beta models generateContent; countTokens before each generation",
+    "requested_model": "gemini-helium",
+    "returned_model_identifiers": ["gemini-helium"],
+    "immutable_build_identifier": null,
+    "service_tier": "standard",
+    "reasoning": "HIGH",
+    "temperature": "provider default",
+    "tools_available_to_model": false,
+    "api_key_recorded": false
+  },
+  "per_request_limits": {
+    "input_token_guard": 18000,
+    "max_output_tokens_including_reasoning": 5500,
+    "api_timeout_seconds": 90,
+    "java_execution_timeout_seconds": 30,
+    "automatic_retries": false,
+    "owner_approved_combined_cost_ceiling_usd": 1.0,
+    "cumulative_api_side_ceiling_enforced": false,
+    "pilot_stopped_after": "investigator B Round 1 plan returned finishReason MAX_TOKENS"
+  },
+  "cost_estimate_basis": {
+    "input_usd_per_million_tokens": 1.5,
+    "candidate_and_thinking_usd_per_million_tokens": 7.5,
+    "pricing_reference": "https://ai.google.dev/gemini-api/docs/pricing",
+    "invoice_or_billing_console_checked": false
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "local_process_exit_code": 1,
+  "command": "python3 -B experiments/ms008d/resume_loop.py --approved-cap-jpy 500",
+  "failure": "Controller parser did not recognize the model response labels Expected check: and Existing public evidence path: and stopped before retrieval. This was a local parser error; no provider call was made by this process. The saved model disposition remains CONTINUE and is preserved.",
+  "recovery": "Parser updated to recognize the explicit labels. Resume will reuse saved continuation/introspection and retrieve the requested public Java file; it will not repeat calls 05 or 06."
+}

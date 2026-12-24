@@ -1,0 +1,2 @@
+worker_payload public deterministic checks passed
+publication-flow wiring and fail-closed synthetic integration checks passed

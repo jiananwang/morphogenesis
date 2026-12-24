@@ -1,0 +1,9 @@
+{
+  "command": "POST https://api.deepseek.com/chat/completions model=deepseek-flash max_tokens=55000 stream=false; prompt file experiments/ms009b/runs/20261220T013550Z/prompts/evolution-initial.txt; Authorization source=Windows User DEEPSEEK_API_KEY; credential value omitted",
+  "prompt_sha256": "97d8843650e2e21cfc1faf937eb58b44225d2940b0b4ff6fd308f0c923a9d229",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "exit_code": 0,
+  "http_status": 200,
+  "stdout_sha256": "9da8247d48f6d4dfe3afd2e47333f280c8a9cb199e51df0dd132b8b73a3e46b6",
+  "api_key_value_recorded": false
+}

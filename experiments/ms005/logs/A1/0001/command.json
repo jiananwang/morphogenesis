@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "pilot.py",
+    "A1"
+  ],
+  "cwd": "/workspace/morphogenesis/experiments/ms005",
+  "previous_attempt": null
+}

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/morphogenesis/experiments/schemas/validate_jsonl.py", line 73, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/workspace/morphogenesis/experiments/schemas/validate_jsonl.py", line 40, in main
+    validator = Draft202012Validator(schema, format_checker=required_formats())
+                                                            ^^^^^^^^^^^^^^^^
+NameError: name 'required_formats' is not defined

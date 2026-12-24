@@ -1,0 +1,11 @@
+{
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "exit_code": 0,
+  "stdout_sha256": "552f0f98a00e2e951e526d7646ee769ef044a9d6f54fc258fbed5bdd7b6151d3",
+  "environment": {
+    "DEEPSEEK_API_KEY": "PRESENT_USER_SCOPE_VALUE_NOT_READ_HERE",
+    "PYTHONUTF8": "1",
+    "MS009_MATERIALS_DIR": "experiments/ms009b/public-materials"
+  },
+  "command": "python experiments/ms009b/audit_prompt.py --role EVOLUTION experiments/ms009b/runs/20261220T013550Z/prompts/evolution-initial.txt"
+}

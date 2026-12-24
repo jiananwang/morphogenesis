@@ -1,0 +1,15 @@
+{
+  "run_id": "20261219T100915Z",
+  "status": "BLOCKED_BEFORE_NETWORK",
+  "command": "python3 -B experiments/ms008d/execute_loop.py --approved-cap-jpy 500",
+  "process_exit_code": 1,
+  "phase": "countTokens before first generation",
+  "error": {
+    "type": "URLError",
+    "message": "<urlopen error [Errno 1] Operation not permitted>",
+    "exit_status": "FAILED_OR_INTERRUPTED"
+  },
+  "model_generation_calls": 0,
+  "actual_billed_cost": "UNKNOWN (request did not reach provider)",
+  "human_attention": "UNKNOWN"
+}

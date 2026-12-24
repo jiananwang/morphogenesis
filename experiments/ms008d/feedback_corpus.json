@@ -1,0 +1,156 @@
+{
+  "corpus_id": "MS008D-public-development-corpus-v1",
+  "classification": "public development evidence; not an independent holdout",
+  "records": [
+    {
+      "id": "OBS-PASS-ROUND0",
+      "kind": "observation",
+      "summary": "Both CSV implementations passed all 36 public happy-path Round 0 cases.",
+      "evidence": [
+        "experiments/exp-01-parity-dumbbell/runs/round0-20261218T204833Z-58321b5/summary.json"
+      ],
+      "evidence_sha256": {
+        "experiments/exp-01-parity-dumbbell/runs/round0-20261218T204833Z-58321b5/summary.json": "f5aa7b837c523759dcb2fa40d4eb116ebdd4120eb9935036853c11daa5da2f82"
+      }
+    },
+    {
+      "id": "OBS-FAIL-MS007C-OPENCSV-N1",
+      "kind": "observation",
+      "summary": "MS007C deterministic Java output shows OpenCSV threw CsvMalformedLineException on N1; Commons returned the C0 row.",
+      "evidence": [
+        "experiments/ms007c/gemini-resume/runs/0001/java/raw.jsonl"
+      ],
+      "evidence_sha256": {
+        "experiments/ms007c/gemini-resume/runs/0001/java/raw.jsonl": "30a90acf0925bf92a95e0d9c45c96285bf0380db650b6eb90725e92a633f1d4a"
+      }
+    },
+    {
+      "id": "OBS-WRONG-PREDICTIONS-A",
+      "kind": "observation",
+      "summary": "Arm A made one false pass and one false fail in its MS007C prediction; both were corrected after execution review.",
+      "evidence": [
+        "experiments/ms007c/gemini-resume/runs/0001/predict/A/result.json",
+        "experiments/ms007c/gemini-resume/runs/0001/review/A/result.json"
+      ],
+      "evidence_sha256": {
+        "experiments/ms007c/gemini-resume/runs/0001/predict/A/result.json": "d39e67ea061c554367ad72c3388ec31eb3d19a68a97141a19f2ee41f70d6b057",
+        "experiments/ms007c/gemini-resume/runs/0001/review/A/result.json": "314a54c748c1bfcc70d137953015f4efd0220f6d65a446a9a15408bba7bb54e5"
+      }
+    },
+    {
+      "id": "OBS-ABSTENTION-B",
+      "kind": "observation",
+      "summary": "Arm B returned multiple UNKNOWN judgments; archived score included one wrong judgment before adapter-column correction.",
+      "evidence": [
+        "experiments/ms007c/gemini-resume/runs/0001/predict/B/result.json",
+        "experiments/ms008d/corrected_scores.json"
+      ],
+      "evidence_sha256": {
+        "experiments/ms007c/gemini-resume/runs/0001/predict/B/result.json": "1a0325346af816575b8e69893fafda0722a90a796dbeb32ca3c75b53543d6c82",
+        "experiments/ms008d/corrected_scores.json": "1be6b25138bc33c7ef556a48964afe27240fe77932b68e8a49d2c2e883ca133f"
+      }
+    },
+    {
+      "id": "OBS-C1-C3-IDENTICAL",
+      "kind": "observation",
+      "summary": "C1 and C3 produced identical case-level prediction labels on the MS007C repeated-fresh task; they differed on historical MS007B T2.",
+      "evidence": [
+        "experiments/ms007c/gemini-resume/runs/0001/predict/C1/result.json",
+        "experiments/ms007c/gemini-resume/runs/0001/predict/C3/result.json",
+        "experiments/ms007b/coding.json"
+      ],
+      "evidence_sha256": {
+        "experiments/ms007c/gemini-resume/runs/0001/predict/C1/result.json": "32e4c5c5a6cb3832fe29b11e415d48e471d6cc6db4309daab6352ffb4a54f81f",
+        "experiments/ms007c/gemini-resume/runs/0001/predict/C3/result.json": "3ee09f9d14282b32bc5d5e92a47e76dcf9f1072fb11162d95cafbcb372e6367b",
+        "experiments/ms007b/coding.json": "4ba9a662ba8dee2644ee968b51f796e00a3caf8d4bb653dac0e9b85b093234b2"
+      }
+    },
+    {
+      "id": "OBS-C2-UNKNOWN",
+      "kind": "observation",
+      "summary": "C2 produced more UNKNOWN decisions than C1/C3; historical and fresh denominators and exact labels are preserved in the MS008A case matrix.",
+      "evidence": [
+        "experiments/ms008a/judgment_matrix.csv"
+      ],
+      "evidence_sha256": {
+        "experiments/ms008a/judgment_matrix.csv": "3a307e98402c035bb249e01b87bc13ea79361b164e5c2ae2a5da6790403af7db"
+      }
+    },
+    {
+      "id": "OBS-REJECTED-EXACT-SHAPE",
+      "kind": "observation",
+      "summary": "A visible C2 explanation limited analogy to exact tested shapes; this is an observed response position, not a validated rule.",
+      "evidence": [
+        "experiments/ms007c/gemini-resume/runs/0001/predict/C2/result.json"
+      ],
+      "evidence_sha256": {
+        "experiments/ms007c/gemini-resume/runs/0001/predict/C2/result.json": "817e367fb0d1d70e966d7646c3b479d353e24f66626bbeecb128fc7b1994ddd5"
+      }
+    },
+    {
+      "id": "OBS-SCORING-DEFECT",
+      "kind": "observation",
+      "summary": "MS007C B prediction columns were OpenCSV then Commons CSV, contrary to the positional scoring assumption; additive corrected score is 8/16 correct, 8 UNKNOWN, 0 wrong.",
+      "evidence": [
+        "experiments/ms007c/gemini-resume/runs/0001/predict/B/result.json",
+        "experiments/ms008d/mapping_audit.json",
+        "experiments/ms008d/corrected_scores.json"
+      ],
+      "evidence_sha256": {
+        "experiments/ms007c/gemini-resume/runs/0001/predict/B/result.json": "1a0325346af816575b8e69893fafda0722a90a796dbeb32ca3c75b53543d6c82",
+        "experiments/ms008d/mapping_audit.json": "73d5b42097966895f52e147764f10aff15de4381712e38cb7068180e1f5fec52",
+        "experiments/ms008d/corrected_scores.json": "1be6b25138bc33c7ef556a48964afe27240fe77932b68e8a49d2c2e883ca133f"
+      }
+    },
+    {
+      "id": "OBS-OUTPUT-TRUNCATION",
+      "kind": "observation",
+      "summary": "MS007B C2 fresh prediction hit output cap and remains partial; missing judgments were not backfilled.",
+      "evidence": [
+        "experiments/ms007b/pilot/fresh/C2/predict/result.json",
+        "experiments/ms007b/coding.json"
+      ],
+      "evidence_sha256": {
+        "experiments/ms007b/pilot/fresh/C2/predict/result.json": "de47af7707acdbf5c81b6e0d238d04dbd98654e6c239e0e5929ada122fa7bdc5",
+        "experiments/ms007b/coding.json": "4ba9a662ba8dee2644ee968b51f796e00a3caf8d4bb653dac0e9b85b093234b2"
+      }
+    },
+    {
+      "id": "OBS-FAILED-ATTEMPT",
+      "kind": "observation",
+      "summary": "MS007C first dispatch failed after an API response due to an existing ledger path; a later attempt succeeded and both traces were retained.",
+      "evidence": [
+        "experiments/ms007c/gemini-resume/dispatch/0001/exit.txt",
+        "experiments/ms007c/gemini-resume/dispatch/0002/exit.txt"
+      ],
+      "evidence_sha256": {
+        "experiments/ms007c/gemini-resume/dispatch/0001/exit.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+        "experiments/ms007c/gemini-resume/dispatch/0002/exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    {
+      "id": "OBS-BUDGET-STOP-CONTEXT",
+      "kind": "observation",
+      "summary": "Earlier pilots used explicit budget fuses; rate estimates differ from owner-reported actual billing, which is not present as an invoice in evidence.",
+      "evidence": [
+        "experiments/ms007c/gemini-resume/runs/0001/budget-ledger.json",
+        "experiments/ms008d/cost_reconciliation.json"
+      ],
+      "evidence_sha256": {
+        "experiments/ms007c/gemini-resume/runs/0001/budget-ledger.json": "23c68264b9b998ad4a540c68aef492927ae4243b395a130168cf845ffa87d8eb",
+        "experiments/ms008d/cost_reconciliation.json": "33d87da4fd89ef1aa3a0b49f7bb10c4178739f44a561567417fcf19b02dd5263"
+      }
+    },
+    {
+      "id": "HYP-CACHE-LOWER-BILL",
+      "kind": "hypothesis",
+      "summary": "Provider caching might explain owner-reported lower billed charges; cached token/billing export evidence is unavailable.",
+      "evidence": [
+        "experiments/ms008d/cost_reconciliation.json"
+      ],
+      "evidence_sha256": {
+        "experiments/ms008d/cost_reconciliation.json": "33d87da4fd89ef1aa3a0b49f7bb10c4178739f44a561567417fcf19b02dd5263"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"all_passed": true, "checks": {"credential_environment_absent": true, "docker_socket_absent": true, "mounted_test_readable": true, "mounted_test_readonly": true, "network_interfaces_loopback_only": true, "outbound_network_denied": true, "private_host_path_absent": true, "rootfs_readonly": true, "scratch_tmpfs_writable": true, "test_mount_readonly": true}}

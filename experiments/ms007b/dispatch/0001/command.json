@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "execute.py"
+  ],
+  "cwd": "/workspace/morphogenesis/experiments/ms007b",
+  "previous_attempt": null
+}

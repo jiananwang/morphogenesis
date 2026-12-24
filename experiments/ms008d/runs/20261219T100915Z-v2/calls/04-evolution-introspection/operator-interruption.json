@@ -1,0 +1,9 @@
+{
+  "phase": "generateContent",
+  "local_process_exit_code": 130,
+  "interrupt": "operator sent Ctrl+C after observing the request remain pending; Python ended with KeyboardInterrupt while reading socket response",
+  "provider_response": "NONE_RECEIVED",
+  "provider_completion": "UNKNOWN",
+  "billing": "UNKNOWN; worst-case reservation retained",
+  "command": "python3 -B experiments/ms008d/execute_loop.py --approved-cap-jpy 500 --run-id 20261219T100915Z-v2 --protocol-dir protocol-v2"
+}

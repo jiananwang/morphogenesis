@@ -1,0 +1,17 @@
+{
+  "status": "proposal",
+  "model": "gpt-6.3-astra",
+  "reasoning_effort": "high",
+  "service": "standard",
+  "input_tokens": 200000,
+  "output_including_reasoning_tokens": 50000,
+  "calls": 8,
+  "wall_seconds": 1800,
+  "usd": 4,
+  "rounds": 5,
+  "new_cases_per_round": 20,
+  "followups_per_question": 2,
+  "tools": ["custodian-mediated CsvParity"],
+  "network": false,
+  "memory": false
+}

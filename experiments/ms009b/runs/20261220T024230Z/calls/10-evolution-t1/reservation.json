@@ -1,0 +1,11 @@
+{
+  "reservation_usd": 0.3663072,
+  "input_tokens_reserved": 1001024,
+  "output_tokens_reserved": 55000,
+  "basis": "DeepSeek peak rates and full 1,000,000-token input context",
+  "exposure_before_usd": 2.0021428499999994,
+  "projected_exposure_after_reservation_jpy": 473.69000999999986,
+  "total_cap_jpy": 2000,
+  "rate_fuse_jpy": 1600,
+  "actual_billing": "UNKNOWN"
+}

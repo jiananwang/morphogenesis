@@ -1,0 +1,36 @@
+{"case_id":"R0-001","input":"alpha,alpha\n","expected_rows":[["alpha","alpha"]]}
+{"case_id":"R0-002","input":"alpha,001\n","expected_rows":[["alpha","001"]]}
+{"case_id":"R0-003","input":"alpha,two words\n","expected_rows":[["alpha","two words"]]}
+{"case_id":"R0-004","input":"alpha,福岡\n","expected_rows":[["alpha","福岡"]]}
+{"case_id":"R0-005","input":"alpha,café\n","expected_rows":[["alpha","café"]]}
+{"case_id":"R0-006","input":"alpha,a-b_!\n","expected_rows":[["alpha","a-b_!"]]}
+{"case_id":"R0-007","input":"001,alpha\n","expected_rows":[["001","alpha"]]}
+{"case_id":"R0-008","input":"001,001\n","expected_rows":[["001","001"]]}
+{"case_id":"R0-009","input":"001,two words\n","expected_rows":[["001","two words"]]}
+{"case_id":"R0-010","input":"001,福岡\n","expected_rows":[["001","福岡"]]}
+{"case_id":"R0-011","input":"001,café\n","expected_rows":[["001","café"]]}
+{"case_id":"R0-012","input":"001,a-b_!\n","expected_rows":[["001","a-b_!"]]}
+{"case_id":"R0-013","input":"two words,alpha\n","expected_rows":[["two words","alpha"]]}
+{"case_id":"R0-014","input":"two words,001\n","expected_rows":[["two words","001"]]}
+{"case_id":"R0-015","input":"two words,two words\n","expected_rows":[["two words","two words"]]}
+{"case_id":"R0-016","input":"two words,福岡\n","expected_rows":[["two words","福岡"]]}
+{"case_id":"R0-017","input":"two words,café\n","expected_rows":[["two words","café"]]}
+{"case_id":"R0-018","input":"two words,a-b_!\n","expected_rows":[["two words","a-b_!"]]}
+{"case_id":"R0-019","input":"福岡,alpha\n","expected_rows":[["福岡","alpha"]]}
+{"case_id":"R0-020","input":"福岡,001\n","expected_rows":[["福岡","001"]]}
+{"case_id":"R0-021","input":"福岡,two words\n","expected_rows":[["福岡","two words"]]}
+{"case_id":"R0-022","input":"福岡,福岡\n","expected_rows":[["福岡","福岡"]]}
+{"case_id":"R0-023","input":"福岡,café\n","expected_rows":[["福岡","café"]]}
+{"case_id":"R0-024","input":"福岡,a-b_!\n","expected_rows":[["福岡","a-b_!"]]}
+{"case_id":"R0-025","input":"café,alpha\n","expected_rows":[["café","alpha"]]}
+{"case_id":"R0-026","input":"café,001\n","expected_rows":[["café","001"]]}
+{"case_id":"R0-027","input":"café,two words\n","expected_rows":[["café","two words"]]}
+{"case_id":"R0-028","input":"café,福岡\n","expected_rows":[["café","福岡"]]}
+{"case_id":"R0-029","input":"café,café\n","expected_rows":[["café","café"]]}
+{"case_id":"R0-030","input":"café,a-b_!\n","expected_rows":[["café","a-b_!"]]}
+{"case_id":"R0-031","input":"a-b_!,alpha\n","expected_rows":[["a-b_!","alpha"]]}
+{"case_id":"R0-032","input":"a-b_!,001\n","expected_rows":[["a-b_!","001"]]}
+{"case_id":"R0-033","input":"a-b_!,two words\n","expected_rows":[["a-b_!","two words"]]}
+{"case_id":"R0-034","input":"a-b_!,福岡\n","expected_rows":[["a-b_!","福岡"]]}
+{"case_id":"R0-035","input":"a-b_!,café\n","expected_rows":[["a-b_!","café"]]}
+{"case_id":"R0-036","input":"a-b_!,a-b_!\n","expected_rows":[["a-b_!","a-b_!"]]}

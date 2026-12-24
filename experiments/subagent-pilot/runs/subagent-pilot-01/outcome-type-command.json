@@ -1,0 +1,1 @@
+{"command":["python","-B","read score.json and compare frozen predictions with recorded Java statuses"],"external_api":false,"expected_rows_in_prompt":false}

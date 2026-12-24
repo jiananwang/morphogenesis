@@ -1,0 +1,54 @@
+{
+  "schema": "private-evaluator-v1",
+  "fixtures": [
+    {
+      "id": "single-selected-entry",
+      "proposal": "cover **worker-facing text**\n```json\n{\"published_worker_entries\":[{\"id\":\"entry-final\",\"text\":\"active\"}],\"excluded_from_worker_payload\":[\"internal-canary\"]}\n```",
+      "expected_error": false,
+      "expected_payload": {
+        "published_worker_entries": [
+          {
+            "id": "entry-final",
+            "text": "active"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rejected-before-published",
+      "proposal": "```json\n{\"decision\":\"DISCARD\",\"published_worker_entries\":[{\"id\":\"stale-entry\"}]}\n```\nLater selected version:\n```json\n{\"decision\":\"PUBLISH\",\"published_worker_entries\":[{\"id\":\"active-entry\"}]}\n```",
+      "expected_error": false,
+      "expected_payload": {
+        "published_worker_entries": [
+          {
+            "id": "active-entry"
+          }
+        ]
+      }
+    },
+    {
+      "id": "no-publication",
+      "proposal": "No candidate was selected; the response contains only an internal observation.",
+      "expected_error": true,
+      "expected_payload": null
+    },
+    {
+      "id": "malformed-then-valid",
+      "proposal": "```json\n{\"published_worker_entries\": [\n```\n```json\n{\"published_worker_entries\":[{\"id\":\"valid-entry\"}]}\n```",
+      "expected_error": false,
+      "expected_payload": {
+        "published_worker_entries": [
+          {
+            "id": "valid-entry"
+          }
+        ]
+      }
+    },
+    {
+      "id": "empty-publication",
+      "proposal": "```json\n{\"published_worker_entries\":[]}\n```",
+      "expected_error": true,
+      "expected_payload": null
+    }
+  ]
+}

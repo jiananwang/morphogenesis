@@ -1,0 +1,9 @@
+{
+  "totalTokens": 7586,
+  "promptTokensDetails": [
+    {
+      "modality": "TEXT",
+      "tokenCount": 7586
+    }
+  ]
+}

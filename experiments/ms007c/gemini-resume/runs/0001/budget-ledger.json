@@ -1,0 +1,12 @@
+{
+  "cap_jpy": 500,
+  "fx_jpy_per_usd": 200,
+  "cap_usd": 2.5,
+  "prior_ms007b_estimated_usd": 0.7993815,
+  "new_usage_estimated_usd": 0.7593480000000001,
+  "rates_usd_per_million": {
+    "input": 1.5,
+    "output_including_thinking": 7.5
+  },
+  "remaining_usd": 0.9412704999999999
+}

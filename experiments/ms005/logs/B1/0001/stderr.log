@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspace/morphogenesis/experiments/ms005/pilot.py", line 210, in <module>
+    investigate(sys.argv[1][0], int(sys.argv[1][1:]))
+  File "/workspace/morphogenesis/experiments/ms005/pilot.py", line 186, in investigate
+    plan = invoke(arm, f"r{number}-plan", prompt + """
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/morphogenesis/experiments/ms005/pilot.py", line 105, in invoke
+    assert record["model"] == model and record["finish"] == "STOP"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,15 @@
+{
+  "approved_total_cap_usd": 1.0,
+  "prior_success_estimate_usd": 0.127785,
+  "reserve_for_prior_unmetered_402_usd": 0.2,
+  "B_plan_actual_estimate_usd": 0.042747,
+  "report_input_guard_tokens": 18000,
+  "report_output_limit_tokens": 55000,
+  "report_worst_case_usd": 0.4395,
+  "combined_worst_case_usd": 0.810032,
+  "fits_authorized_limit": true,
+  "rates_usd_per_million": {
+    "input": 1.5,
+    "candidate_and_thinking": 7.5
+  }
+}

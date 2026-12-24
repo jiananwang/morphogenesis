@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/workspace/morphogenesis/experiments/ms007c/gemini-resume/execute.py", line 136, in <module>
+    call(RUN / "predict" / arm, json.loads((specdir / f"{arm}.predict.request.json").read_text()))
+  File "/workspace/morphogenesis/experiments/ms007c/gemini-resume/execute.py", line 82, in call
+    save(LEDGER_PATH, LEDGER)
+  File "/workspace/morphogenesis/experiments/ms007c/gemini-resume/execute.py", line 40, in save
+    with path.open("x", encoding="utf-8") as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: '/workspace/morphogenesis/experiments/ms007c/gemini-resume/runs/0001/budget-ledger.json'

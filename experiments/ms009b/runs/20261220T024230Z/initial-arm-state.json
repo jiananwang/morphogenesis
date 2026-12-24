@@ -1,0 +1,12 @@
+{
+  "T1": {
+    "A": {
+      "active_knowledge": "NONE"
+    },
+    "B": {
+      "active_knowledge": "NONE",
+      "reason": "The candidate requires explicit published_worker_entries. The initial Evolution visible response had no fenced JSON worker-entry payload, so nothing is activated before T1."
+    }
+  },
+  "arm_prompts_are_textually_identical": true
+}

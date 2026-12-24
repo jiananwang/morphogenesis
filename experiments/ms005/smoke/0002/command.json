@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import urllib.request as u,urllib.error,json,os,sys\nclass N(u.HTTPRedirectHandler):\n def redirect_request(self,*args):return None\ndef call(prompt):\n data=dict(contents=[dict(role='user',parts=[dict(text=prompt)])],generationConfig=dict(thinkingConfig=dict(thinkingLevel='HIGH'),maxOutputTokens=512))\n r=u.Request(\"https://generativelanguage.googleapis.com/v1beta/models/gemini-helium:generateContent\",data=json.dumps(data).encode(),headers={\"x-goog-api-key\":(os.getenv(\"GEMINI_API_KEY\") or os.getenv(\"GOOGLE_API_KEY\")).strip(),\"Content-Type\":\"application/json\"})\n try:\n  with u.build_opener(N).open(r,timeout=25) as q:\n   d=json.load(q)\n   c=d.get(\"candidates\",[{}])[0]\n   print(q.status,d.get(\"modelVersion\"),c.get(\"finishReason\"),{k:v for k,v in d.get(\"usageMetadata\",{}).items() if type(v)==int})\n   return ''.join(p.get('text','') for p in c.get('content',{}).get('parts',[]) if not p.get('thought')).strip()\n except urllib.error.HTTPError as e:\n  body=e.read().lower()\n  print(e.code,[k for k in ['quota','billing','invalid_argument','permission_denied','thinking','not_found','interactions','resource_exhausted','unsupported','prepay','balance','payment','credits','spend limit','project','disabled','tier'] if k.encode() in body])\n  sys.exit(1)\n except Exception as e:print(type(e).__name__);sys.exit(2)\nprint(\"OK matched\",call(\"Reply with exactly OK.\")==\"OK\")"
+  ],
+  "cwd": "/workspace/morphogenesis",
+  "previous_attempt": "0001"
+}

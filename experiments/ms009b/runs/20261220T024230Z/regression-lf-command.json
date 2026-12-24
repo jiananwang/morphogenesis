@@ -1,0 +1,15 @@
+{
+  "command": "python -m unittest discover -s tests -v",
+  "working_directory": "C:\\github-work\\morphogenesis\\.worktrees\\ms009-regression-e63b9b4",
+  "environment": {
+    "PYTHONUTF8": "1",
+    "sparse_checkout_excludes": "experiments/ms008c/**",
+    "GEMINI_API_KEY": "CLEARED",
+    "core_autocrlf": "false",
+    "DEEPSEEK_API_KEY": "CLEARED"
+  },
+  "stdout_file": "regression-lf.stdout.txt",
+  "stderr_file": "regression-lf.stderr.txt",
+  "exit_code": null,
+  "sha256": {}
+}

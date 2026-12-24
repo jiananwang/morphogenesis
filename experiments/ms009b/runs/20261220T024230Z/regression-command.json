@@ -1,0 +1,16 @@
+{
+  "command": "python -m unittest discover -s tests -v",
+  "working_directory": "C:\\github-work\\morphogenesis\\.worktrees\\ms009-exp01",
+  "environment": {
+    "DEEPSEEK_API_KEY": "NOT_READ",
+    "GEMINI_API_KEY": "NOT_READ",
+    "PYTHONUTF8": "1"
+  },
+  "stdout_file": "regression.stdout.txt",
+  "stderr_file": "regression.stderr.txt",
+  "exit_code": 1,
+  "sha256": {
+    "regression.stderr.txt": "5b7fc335133e315297886998f5c256b2b8549113ac50530b1e5d04527f0359d4",
+    "regression.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

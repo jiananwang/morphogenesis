@@ -1,0 +1,27 @@
+{
+  "model": "gemini-helium",
+  "responseId": "v7ola6yuIY_M0PEP5bunyQY",
+  "start_unix": 1797634751.3880606,
+  "seconds": 22.47663426399231,
+  "finish": "MAX_TOKENS",
+  "usage": {
+    "promptTokenCount": 2833,
+    "candidatesTokenCount": 430,
+    "totalTokenCount": 8333,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2833
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 430
+      }
+    ],
+    "thoughtsTokenCount": 5070,
+    "serviceTier": "standard"
+  },
+  "text": "{\"approach\":\"Starters cover an unquoted single backslash before letters/punctuation and a quoted comma with CRLF, leaving escape-character semantics, quote doubling, comment/delimiter punctuation, whitespace preservation, and empty fields unobserved. This batch targets four well-formed risks: (1) a trailing backslash immediately before a closing quote to expose backslash-as-escape parsing that swallows field boundaries; (2) doubled backslashes and literal backslash-n/t sequences in quoted and unquoted fields to detect escape collapsing or unescaping; (3) RFC 4180 doubled quotes with hash/semicolon/apostrophe punctuation, a trailing empty field, and CRLF; (4) quoted leading/trailing spaces, unquoted semicolon/apostrophe, an empty quoted field, and a second record beginning with # to detect trimming, empty-to-null conversion, or comment skipping without masking record 1. Declined: malformed inputs (e.g., lone quote after backslash), embedded newlines, BOM, and blank lines because they lie outside the current contract scope. Also declined placing # on a single-record test so comment skipping cannot hide other field signals.\",\"cases\":[{\"input\":\"a1,\\\"C:\\\\dir\\\\\\\",ok\\n\",\"expected_rows\":[[\"a1\",\"C:\\\\dir\\\\\",\"ok\"]],\"purpose\":\"Test whether a literal backslash immediately before a closing quote is mistakenly treated as escaping the quote and swallowing the following field.\"},{\"input\":\"a2,\\\"p\\\\\\\\n\\\",q\\\\t\\\\\\\\r\\n\",\"expected_rows\":[[\"a2\",\"p\\\\\\\\n\",\"q\\\\t\\\\\\\\r\"]],\"purpose\":\"Test whether doubled backslashes collapse or literal backslash-n/t/r sequences unescape in quoted and unquoted fields.\"},{\"input\":\"a3,\\\"6\\\"\\\" #1; 'a'\\\",\\r\\n\",\"expected_rows\":[[\"a3\",\"6\\\" #1; 'a'\",\"\"]],\"purpose\":\"Test doubled-quote escaping with hash, semicolon, and apostrophe punctuation, trailing empty field preservation as empty string, and CRLF.\"},{\"input\":\"a4,\\\""
+}

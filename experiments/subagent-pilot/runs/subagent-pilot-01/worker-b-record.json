@@ -1,0 +1,12 @@
+{
+  "arm": "B",
+  "role": "WORKER",
+  "received_utc": "2026-12-20T12:52:50Z",
+  "agent_type": "default",
+  "fork_turns": "none",
+  "external_api_used": false,
+  "response_sha256": "904e29d8083c55567b4134ba75d9e96e5eeb336b0dce988d32443f7bfdaeba3d",
+  "response_json_valid": true,
+  "expected_c0_accessed_before_freeze": false,
+  "tool_calls_observed": 0
+}

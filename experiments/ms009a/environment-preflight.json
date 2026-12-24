@@ -1,0 +1,24 @@
+{
+  "network_policy": "unrestricted/enforced at the current Cloud environment boundary",
+  "bubblewrap": {
+    "command": "bwrap --unshare-all --ro-bind / / --dev /dev --proc /proc --tmpfs /tmp true",
+    "result": "FAILED",
+    "stderr": "bwrap: loopback: Failed to create NETLINK_ROUTE socket: Operation not permitted"
+  },
+  "landlock": {
+    "probe": "Temporary C probe compiled and executed; source and binary were removed after the preflight",
+    "result": "FAILED",
+    "stderr": "offline-sandbox: Landlock unavailable: Function not implemented"
+  },
+  "container_runtime": {
+    "probe": "docker info",
+    "result": "UNAVAILABLE",
+    "stderr": "permission denied while trying to connect to the docker API"
+  },
+  "credential_handling": {
+    "Gemini key": "runtime binding is present in the parent environment; value never read into output or artifact",
+    "candidate prompt": "no credentials supplied",
+    "candidate process": "must be launched with a strict allowlisted environment; implementation unverified"
+  },
+  "disposition": "Candidate execution cannot yet be certified as both filesystem-isolated and network-disabled. This is an activation blocker unless an approved sandbox with those properties is supplied. No generated code has been run."
+}

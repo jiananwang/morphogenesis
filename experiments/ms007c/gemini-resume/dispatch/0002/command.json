@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "execute.py"
+  ],
+  "cwd": "/workspace/morphogenesis/experiments/ms007c/gemini-resume",
+  "previous_attempt": "0001"
+}

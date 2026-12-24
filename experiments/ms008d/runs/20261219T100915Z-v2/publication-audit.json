@@ -1,0 +1,23 @@
+{
+  "audit_id": "MS008D-PUBLICATION-AUDIT-001",
+  "historical_artifacts_modified": false,
+  "worker_record_knowledge_version": "published-v01",
+  "actual_request_sha256": "fa46366d466b5efb4a84df37de2b6f5a9c79bd643f6d822641818de776b85a65",
+  "actual_worker_prompt_chars": 23509,
+  "expected_curated_artifact": "published-v01.md",
+  "observed_payload_markers": {
+    "MS008D-KE-CYCLE1-PROP-001-REV1": true,
+    "KE-HYP-001": true,
+    "OBS-BUDGET-STOP-CONTEXT": true
+  },
+  "disposition": "PUBLICATION_INTEGRITY_FAILURE_FOR_CURATION_CLAIM",
+  "finding": "The E2 prompt was assembled from complete evolution/introspection responses (continuation plus cycle-2 proposal), not from a worker-only extraction. It contained superseded draft, internal hypothesis and operational/budget notes despite model proposal text saying those were excluded. The worker knowledge_version label is therefore inaccurate as a description of actual prompt payload. Preserve this as an observed harness defect; do not reinterpret E2 as a clean curated-knowledge transfer test.",
+  "impact": "E2 prediction accuracy and explicit citations are observed, but cannot be attributed specifically to the intended curated domain entry; the comparison is confounded by the broader evolution context.",
+  "next_required_correction": "Before any future paid worker task, construct and hash an explicit worker-only payload from the published_worker_entries field; record its exact bytes and verify excluded material is absent. Do not revise the archived E2 prompt or result.",
+  "evidence": [
+    "calls/09-e2-worker-predict/request.json",
+    "tasks/MS008D-E2/worker-record.json",
+    "published-v01.md",
+    "evolution/MS008D-E1/cycle-2/proposal.json"
+  ]
+}

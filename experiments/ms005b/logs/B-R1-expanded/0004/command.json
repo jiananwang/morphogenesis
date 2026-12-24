@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "finish_b_report.py"
+  ],
+  "cwd": "/workspace/morphogenesis/experiments/ms005b",
+  "previous_attempt": "0003"
+}

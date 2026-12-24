@@ -1,0 +1,15 @@
+{
+  "model": "gemini-helium",
+  "reasoning": "HIGH",
+  "max_output_tokens_per_generation_request": 55000,
+  "generation_attempt_ceiling_total": 16,
+  "generation_attempts_used_before_continuation": 8,
+  "approved_total_jpy": 500,
+  "rate_based_fuse_jpy": 400,
+  "planning_fx_jpy_per_usd": 200,
+  "rate_input_usd_per_million": 1.5,
+  "rate_output_including_reasoning_usd_per_million": 7.5,
+  "dynamic_reservations": "Do not send a request unless the full 55,000-token output ceiling can be reserved under remaining rate fuse.",
+  "actual_billing": "UNKNOWN; estimated rates are not invoices.",
+  "small_cap_retry": "PROHIBITED; on MAX_TOKENS preserve and suspend."
+}

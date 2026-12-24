@@ -1,0 +1,6 @@
+{
+  "decision": "SUSPEND",
+  "cycle": 1,
+  "expected_new_information_or_verification": "Retrieve the full deterministic Java output for MS007C (`OBS-FAIL-MS007C-OPENCSV-N1`) to verify: (1) the exact literal escaped input(s) for `N1` and any other cases in that run; (2) the exact adapter identifiers/versions and Commons CSV output row(s); (3) OpenCSV's exact `exception_class` and `message`; (4) whether `N1` shares `\\r\\n`, trailing quoted-field position, in-quote space/comma, or embedded newline features with `E1-1`/`E1-2` (directly testing whether `K-OBS-001`'s juxtaposition of `N1` and `E1-1` is informative or misleading, and narrowing or refuting `HYP-E1-CRLF`, `HYP-E1-EOF-QUOTE`, and `HYP-E1-SPACE`); and (5) verifying file integrity against the corpus SHA-256 `30a90acf0925bf92a95e0d9c45c96285bf0380db650b6eb90725e92a633f1d4a`.",
+  "expected_evidence_path": "experiments/ms007c/gemini-resume/runs/0001/java/raw.jsonl"
+}

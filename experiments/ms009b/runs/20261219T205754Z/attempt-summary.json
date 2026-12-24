@@ -1,0 +1,15 @@
+{
+  "provider_completion": "UNKNOWN for both attempts",
+  "generation_attempt_limit": 14,
+  "next_action": "No additional call is authorized by the one-attempt resumption amendment",
+  "no_retry": true,
+  "failed_calls": [
+    "experiments/ms009b/runs/20261219T204214Z/calls/01-evolution-initial/request-error.json",
+    "experiments/ms009b/runs/20261219T205754Z/calls/02-evolution-resumption/request-error.json"
+  ],
+  "reserved_usd": 1.267965,
+  "run_id": "20261219T205754Z",
+  "final_status": "SUSPEND",
+  "actual_billed_cost": "UNKNOWN",
+  "generation_attempts": 2
+}
